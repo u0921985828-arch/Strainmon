@@ -1957,6 +1957,17 @@ var MOVIL_V = null
 
 var ult_app := ""
 
+# La pantalla del móvil (70 × 100 en (5, 9) de la carcasa) y su rejilla de aplicaciones
+const MV_PANT_W := 70
+const MV_COLS := 3
+const MV_ICO := 18     # el icono de cada aplicación
+const MV_PX := 22      # el paso entre columnas
+const MV_PY := 23      # el paso entre filas, como mucho
+const MV_BARRA := 9    # la barra de estado de la carcasa
+const MV_BARRA_T := 11 # la barra de estado con el tiempo dentro
+const MV_TIEMPO := 14  # el bloque del tiempo en grande
+const MV_PIE := 95     # donde empieza la barra de inicio
+
 const APP_MOVIL := {"Llamar": "llamar", "Pedir a Kiko": "kiko", "Mensajes": "sms", "Gente": "gente", "Plantilla": "plantilla", "Banca": "banca",
 	"Tienda online": "tienda", "Calendario": "cal", "Mapa": "mapa", "Pisos": "pisos"}
 

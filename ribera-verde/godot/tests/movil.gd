@@ -73,6 +73,35 @@ func _corre() -> void:
 	var x0: int = (J.SW - 80) >> 1
 	chk(R.all(func(r): return typeof(r[0]) == TYPE_STRING or (int(r[0]) >= x0 and int(r[0]) + int(r[2]) <= x0 + 80)), "todo dentro del móvil")
 	chk(J.desc_movil(V).begins_with("Mensajes") and J.desc_movil(V).contains("2 mensajes"), "la descripción: %s" % J.desc_movil(V))
+	# 3b · con diez aplicaciones (Pisos), todo dentro de la pantalla del teléfono (lo dijo el usuario: el mapa se salía al chasis)
+	var ops10 := ["Llamar", "Pedir a Kiko", "Mensajes", "Gente", "Plantilla", "Pisos", "Banca", "Tienda online", "Calendario", "Mapa"]
+	for cuantas in [4, 7, 9, 10]:
+		var ops2: Array = ops10.slice(0, cuantas)
+		var V2 := {"ops": ops2, "i": cuantas - 1}
+		var R2: Array = J.rects_movil(V2)
+		var y0: int = maxi(2, (J.alto_libre() - 120) >> 1)
+		var sx: int = ((J.SW - 80) >> 1) + 5
+		var sy: int = y0 + 9
+		var dentro := true
+		for r in R2:
+			if typeof(r[0]) == TYPE_STRING:
+				if r[1] == "mv-movil":
+					continue
+				var im = Atlas.foto_misc(r[1])
+				dentro = dentro and int(r[2]) >= sx and int(r[3]) >= sy and int(r[2]) + im.c.get_width() <= sx + J.MV_PANT_W and int(r[3]) + im.c.get_height() <= sy + 100
+			else:
+				dentro = dentro and int(r[0]) >= sx and int(r[1]) >= sy and int(r[0]) + int(r[2]) <= sx + J.MV_PANT_W and int(r[1]) + int(r[3]) <= sy + 100
+		chk(dentro, "con %d aplicaciones, todo dentro de la pantalla" % cuantas)
+		chk(R2.any(func(r): return typeof(r[0]) != TYPE_STRING and r[4] == "#f8d040"), "el marco del último icono con %d" % cuantas)
+	# la última fila a medias, centrada, y el tiempo en la barra con cuatro filas
+	var V10 := {"ops": ops10, "i": 0}
+	var R10: Array = J.rects_movil(V10)
+	var ic := R10.filter(func(r): return typeof(r[0]) == TYPE_STRING and r[1] != "mv-movil")
+	chk(ic.size() == 10, "diez iconos (%d)" % ic.size())
+	chk(int(ic[9][2]) == int(ic[0][2]) + J.MV_PX, "la última fila, centrada")
+	chk(bool(J.mv_geo(10)[2]) and not bool(J.mv_geo(9)[2]), "el tiempo, a la barra con cuatro filas")
+	V10.i = 7
+	chk(J.mueve_movil(V10, "down") and V10.i == 9, "abajo a la última fila a medias (%d)" % V10.i)
 	# la ficha de la variedad (1.51): el grupo, la hoja y la lámina
 	var Vf := {"l": ["thai", "rif"], "i": 0}
 	chk(J.desc_ficha(Vf).begins_with("Sativa") and J.desc_ficha(Vf).contains("caídas"), "la ficha de la Thai: %s" % J.desc_ficha(Vf))
@@ -86,6 +115,9 @@ func _corre() -> void:
 		J.MOVIL_V = {"ops": ops, "i": 2}
 		J._dlg_fijo(J.desc_movil(J.MOVIL_V), "MÓVIL")
 		await foto(dir, "pantalla")
+		J.MOVIL_V = {"ops": ops10, "i": 9}   # las diez, con el tiempo en la barra
+		J._dlg_fijo(J.desc_movil(J.MOVIL_V), "MÓVIL")
+		await foto(dir, "pantalla10")
 		J.MOVIL_V = null
 		for k in ["thai", "rif", "hawai"]:   # 1.51: la ficha de la variedad con su hoja (Genoteca)
 			J.FICHA_V = {"l": [k], "i": 0}

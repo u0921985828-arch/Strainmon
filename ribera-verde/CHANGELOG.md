@@ -1,3 +1,15 @@
+## La pantalla del móvil, bien planteada
+
+- Lo dijo el usuario: «la app que ejerce de mapa está fuera de la pantalla, está en el chasis del móvil». La rejilla era
+  de 3 × 3 fija y, con diez aplicaciones (Pisos, desde el primer envío por mar), la décima se pintaba por debajo de la
+  pantalla, encima de la carcasa.
+- Ahora la rejilla sale del número de aplicaciones (`mv_filas`, `mv_geo`, `mv_x` en `src/movil.gd`): las filas que hagan
+  falta, el paso y el margen calculados para que todo caiga dentro de los 70 × 100 de la pantalla, y la última fila a
+  medias, centrada. Con cuatro filas o más, el tiempo de fuera deja el centro y se va pequeño a la barra de estado,
+  que crece a 11 px con la hora, el icono del tiempo, los °C, la cobertura y la batería (`_barra_estado`); con tres
+  filas o menos, todo sigue como estaba. ▼ desde la última fila llena baja al último icono.
+- Prueba `tests/movil.gd` (32): con 4, 7, 9 y 10 aplicaciones, ni un rectángulo ni un sprite fuera de la pantalla.
+
 # Cambios
 
 ## WordPress 1.7.8

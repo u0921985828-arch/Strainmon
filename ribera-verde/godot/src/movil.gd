@@ -69,7 +69,9 @@ func desc_movil(V: Dictionary) -> String:
 
 func mueve_movil(V: Dictionary, b: String) -> bool:
 	var n: int = V.ops.size()
-	var j: int = V.i + {"left": -1, "right": 1, "up": -3, "down": 3}.get(b, 0)
+	var j: int = V.i + {"left": -1, "right": 1, "up": -MV_COLS, "down": MV_COLS}.get(b, 0)
+	if b == "down" and j >= n and V.i / MV_COLS < mv_filas(n) - 1:
+		j = n - 1   # la última fila a medias: se baja al último icono
 	if j < 0 or j >= n or j == V.i:
 		return false
 	V.i = j
@@ -129,32 +131,73 @@ func _cifras(o: Array, x: int, y: int, t: String, c: String, k := 1) -> int:
 		x += 4 * k
 	return x
 
+# La rejilla de la pantalla (lo dijo el usuario: «la app que ejerce de mapa está fuera de la pantalla, en el chasis»): las filas
+# salen del número de aplicaciones y todo cae dentro de la pantalla del teléfono. Con cuatro filas o más, el tiempo de fuera
+# deja el centro y se va, pequeño, a la barra de estado.
+func mv_filas(n: int) -> int:
+	return maxi(1, int(ceil(n / float(MV_COLS))))
+
+# [la fila de arriba, el paso entre filas, el tiempo en la barra de estado]
+func mv_geo(n: int) -> Array:
+	var f := mv_filas(n)
+	var grande := f <= 3
+	var top: int = (MV_BARRA + MV_TIEMPO) if grande else MV_BARRA_T
+	var disp: int = MV_PIE - top
+	var paso: int = MV_PY if f < 2 else clampi((disp - MV_ICO - 4) / (f - 1), MV_ICO + 1, MV_PY)
+	var y0: int = top + maxi(2, (disp - (MV_ICO + paso * (f - 1))) >> 1)
+	return [y0, paso, not grande]
+
+# la x del icono q (la última fila, centrada si va a medias)
+func mv_x(q: int, n: int) -> int:
+	var fila: int = q / MV_COLS
+	var cnt: int = mini(MV_COLS, n - fila * MV_COLS)
+	return ((MV_PANT_W - (cnt - 1) * MV_PX - MV_ICO) >> 1) + (q % MV_COLS) * MV_PX
+
+func _barra_estado(o: Array, sx: int, sy: int, alta: bool) -> void:
+	var yb := sy + (3 if alta else 2)
+	if alta:
+		o.append([sx, sy, MV_PANT_W, MV_BARRA_T, "#0a1e14"])
+	_cifras(o, sx + 3, yb, reloj_txt(), "#d8f0e0")
+	var xc: int = sx + (49 if alta else 47)
+	for q in 4:   # la cobertura y la batería
+		o.append([xc + q * 2, yb + 4 - q, 1, q + 1, "#d8f0e0"])
+	var xb: int = sx + (59 if alta else 57)
+	o.append_array([[xb, yb, 9, 5, "#d8f0e0"], [xb + 1, yb + 1, 7, 3, "#0a1e14"], [xb + 1, yb + 1, 5, 3, "#7cd08a"], [xb + 9, yb + 1, 1, 3, "#d8f0e0"]])
+	if not alta:
+		return
+	var Ti := Datos.tiempo(int(S.day), int(S.min))   # 1.52: el tiempo de fuera, aquí en pequeño
+	var tt := str(Ti.t)
+	var w := 13 + 2 + _ancho_cifras(tt, 1) + 4
+	var x: int = sx + 21 + maxi(0, (xc - 1 - (sx + 21) - w) >> 1)
+	_icono_tiempo(o, x, sy + 1, Ti.k)
+	x = _cifras(o, x + 15, yb, tt, "#e8f8ec", 1)
+	o.append_array([[x, yb, 3, 1, "#e8f8ec"], [x, yb + 2, 3, 1, "#e8f8ec"], [x, yb + 1, 1, 1, "#e8f8ec"], [x + 2, yb + 1, 1, 1, "#e8f8ec"]])   # °
+
 func rects_movil(V: Dictionary) -> Array:
 	var o := []
+	var n: int = V.ops.size()
+	var G := mv_geo(n)
 	var x0: int = (SW - 80) >> 1
 	var y0: int = maxi(2, (alto_libre() - 120) >> 1)
 	o.append(["@", "mv-movil", x0, y0])
 	var sx := x0 + 5
 	var sy := y0 + 9
-	_cifras(o, sx + 3, sy + 2, reloj_txt(), "#d8f0e0")
-	for q in 4:   # la cobertura y la batería
-		o.append([sx + 47 + q * 2, sy + 6 - q, 1, q + 1, "#d8f0e0"])
-	o.append_array([[sx + 57, sy + 2, 9, 5, "#d8f0e0"], [sx + 58, sy + 3, 7, 3, "#0a1e14"], [sx + 58, sy + 3, 5, 3, "#7cd08a"], [sx + 66, sy + 3, 1, 3, "#d8f0e0"]])
-	if Datos.CAL:   # 1.52: la hora ya está en el HUD; en grande, el tiempo de fuera con su dibujo
-		var Ti := Datos.tiempo(int(S.day), int(S.min))
-		var tt := str(Ti.t)
-		var w := 13 + 4 + _ancho_cifras(tt, 2) + 5
-		var x := sx + ((70 - w) >> 1)
-		_icono_tiempo(o, x, sy + 11, Ti.k)
-		x = _cifras(o, x + 17, sy + 10, tt, "#e8f8ec", 2)
-		o.append_array([[x, sy + 10, 3, 1, "#e8f8ec"], [x, sy + 12, 3, 1, "#e8f8ec"], [x, sy + 11, 1, 1, "#e8f8ec"], [x + 2, sy + 11, 1, 1, "#e8f8ec"]])   # °
-	else:
-		var hh := reloj_txt()
-		_cifras(o, sx + ((70 - 34) >> 1), sy + 10, hh, "#e8f8ec", 2)
+	_barra_estado(o, sx, sy, bool(G[2]))
+	if not G[2]:
+		if Datos.CAL:   # 1.52: la hora ya está en el HUD; en grande, el tiempo de fuera con su dibujo
+			var Ti := Datos.tiempo(int(S.day), int(S.min))
+			var tt := str(Ti.t)
+			var w := 13 + 4 + _ancho_cifras(tt, 2) + 5
+			var x := sx + ((MV_PANT_W - w) >> 1)
+			_icono_tiempo(o, x, sy + 11, Ti.k)
+			x = _cifras(o, x + 17, sy + 10, tt, "#e8f8ec", 2)
+			o.append_array([[x, sy + 10, 3, 1, "#e8f8ec"], [x, sy + 12, 3, 1, "#e8f8ec"], [x, sy + 11, 1, 1, "#e8f8ec"], [x + 2, sy + 11, 1, 1, "#e8f8ec"]])   # °
+		else:
+			_cifras(o, sx + ((MV_PANT_W - 34) >> 1), sy + 10, reloj_txt(), "#e8f8ec", 2)
 	var ns: int = S.sms.size()
-	for q in V.ops.size():
-		var x: int = sx + 4 + (q % 3) * 22
-		var y: int = sy + 23 + (q / 3) * 23
+	for q in n:
+		var x: int = sx + mv_x(q, n)
+		var y: int = sy + int(G[0]) + (q / MV_COLS) * int(G[1])
 		o.append(["@", "mv-" + str(APP_MOVIL.get(V.ops[q], "sms")), x, y])
 		if V.ops[q] == "Mensajes" and ns:
 			o.append_array([[x + 12, y - 2, 7, 7, "#2a2a34"], [x + 13, y - 1, 5, 5, "#e03838"]])
