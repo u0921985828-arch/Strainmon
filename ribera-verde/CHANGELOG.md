@@ -1,3 +1,19 @@
+## La destreza en el gesto de cultivo
+
+- Lo pidió el usuario: «cómo podríamos mejorar la experiencia de juego». El plano de detalle de cada acción (1.54) se
+  veía pero no se jugaba: A solo lo cerraba antes de tiempo, así que regar, abonar, esquejar o cosechar daban siempre
+  lo mismo. Ahora el gesto se hace mejor o peor y el resultado lo nota la planta.
+- Cuatro gestos llevan pulso (`GESTO_PULSO`, `GESTO_VENT` en `src/trama.gd`: regar .55, abonar .5, esqueje .5 y
+  cosechar .6, con una ventana de ±.11 del gesto). Debajo del plano de 144 × 96 sale una barra con su ventana en verde
+  y un cursor que corre (`_pulso_rects` en `src/eventos.gd`); A marca el momento y el gesto sigue (ya no lo corta), B
+  lo deja. De ahí sale `gesto_nota`: 1 si cae en la ventana, 0 si no, .5 si no se pulsa, que es lo neutro: quien pasa
+  de largo juega como antes.
+- `Cultivo.pulso_mult` (`PULSO` = .96 · 1 · 1.08) la convierte en juego: regar bien da +2 de salud y a destiempo −1;
+  la dosis de abono se aprovecha más o menos (`p.fv`/`p.fq`, tope 1); el esqueje limpio deja −3 de salud en la madre
+  en vez de −5, y el torpe −7; y la cosecha sale con más o menos gramos. Nada de esto se acumula: es por gesto.
+- Con el oráculo del HTML (`J.oraculo`) y sin `Datos.CAL`, sin destreza: las cifras de siempre.
+- Prueba `tests/pulso.gd`.
+
 ## La pantalla del móvil, bien planteada
 
 - Lo dijo el usuario: «la app que ejerce de mapa está fuera de la pantalla, está en el chasis del móvil». La rejilla era

@@ -2187,6 +2187,11 @@ const GESTO_SON := {"regar": [[150, "agua"], [550, "agua"]], "tratar": [[250, "a
 	"fumar": [[100, "chispa"]], "vender": [[600, "coin"]], "pagar": [[200, "tick"], [400, "tick"], [600, "tick"], [800, "tick"], [1000, "coin"]],
 	"revista": [[200, "tick"], [700, "tick"]]}
 
+# el pulso del gesto: dónde cae el momento bueno (fracción del gesto) y cuánto dura la ventana (a los dos lados).
+# A marca mientras el plano está abierto; de lo bien que caiga sale `gesto_nota` (eventos.gd) y, con ella, Cultivo.pulso_mult
+const GESTO_PULSO := {"regar": .55, "abonar": .5, "esqueje": .5, "cosechar": .6}
+const GESTO_VENT := .11
+
 # ---------- (lo pidió el usuario: «eso no son sprites en condiciones en el mismo estilo que los muebles del juego»): el plano de
 # cerca, 144 × 96 a escala de la vista C, compuesto con los sprites de tools/sprites/a-mano/gestos.py (la planta, la maceta y la pared
 # de la carpa, de la vista C); entradas ['@', sprite, x, y, recorte] que pinta.gd recorta al panel

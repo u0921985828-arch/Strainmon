@@ -1586,6 +1586,8 @@ func rects_acceso(V: Dictionary, now: float) -> Array:
 		_gs = Rect2i((SW - GS_W) >> 1, (SH - GS_H) >> 1, GS_W, GS_H)
 		R.append([_gs.position.x - 2, _gs.position.y - 2, GS_W + 4, GS_H + 4, "#26262e"])
 		_gesto_rects(R, V, t)
+		if float(V.get("pu", -1.0)) >= 0.0:   # la destreza: la barra del pulso debajo del plano
+			_pulso_rects(R, V, t)
 		return R
 	R.append([x0 - 2, y0 - 2, ACC_W + 4, ACC_H + 4, "#26262e"])
 	match k:
@@ -1823,12 +1825,15 @@ func gesto(k: String, o := {}) -> void:
 	if not Datos.CAL or not GESTOS.has(k):
 		return
 	var pl := gesto_planta(gp, gsid)
+	gesto_nota = .5
 	if gancho_acceso.is_valid():
 		gancho_acceso.call(k, str(o.get("m", "")), true)
 		if gancho_gesto.is_valid():
 			gancho_gesto.call(k, pl)
 		return
-	var V := {"k": k, "c": str(o.get("m", "")), "ok": true, "t0": M.reloj, "pl": pl, "tab": bool(o.get("tab", false)), "sol": gesto_sol()}
+	var pu: bool = GESTO_PULSO.has(k) and not oraculo   # con el oráculo del HTML, sin destreza: las cifras no se mueven
+	var V := {"k": k, "c": str(o.get("m", "")), "ok": true, "t0": M.reloj, "pl": pl, "tab": bool(o.get("tab", false)), "sol": gesto_sol(),
+		"pu": float(GESTO_PULSO[k]) if pu else -1.0, "vt": GESTO_VENT, "ma": -1.0}
 	var pr := Motor.Prom.new()
 	var st := {"fuera": false}
 	var cierra := func():
@@ -1843,11 +1848,37 @@ func gesto(k: String, o := {}) -> void:
 				sfx(nm_), float(s[0]))
 	ACCESO_V = V
 	push(func(b: String):
+		if pu and b == "A" and float(V.ma) < 0.0:   # con pulso, A marca el momento y el gesto sigue; B lo deja
+			V.ma = (M.reloj - float(V.t0)) / float(GESTOS[k])
+			sfx("tick")
+			return
 		if b == "A" or b == "B":
 			cierra.call())
 	M.timeout(cierra, float(GESTOS[k]) + 200)
 	await Motor.espera(pr)
 	ACCESO_V = null
+	if pu:
+		var m := float(V.ma)
+		gesto_nota = .5 if m < 0.0 else (1.0 if absf(m - float(V.pu)) <= GESTO_VENT else 0.0)
+
+# la barra del pulso, debajo del plano del gesto: la ventana buena en verde oscuro, el cursor que corre y la marca de A
+func _pulso_rects(R: Array, V: Dictionary, t: float) -> void:
+	var w := GS_W - 24
+	var x := _gs.position.x + 12
+	var y := _gs.position.y + GS_H + 4
+	var ms := float(GESTOS[str(V.k)])
+	var c := float(V.pu)
+	var vt := float(V.get("vt", GESTO_VENT))
+	var m := float(V.ma)
+	var col := "#58d080" if m < 0.0 or absf(m - c) <= vt else "#d05858"
+	R.append([x - 1, y - 1, w + 2, 8, "#26262e"])
+	R.append([x, y, w, 6, "#15151a"])
+	R.append([x + int(round(maxf(0.0, c - vt) * w)), y, maxi(2, int(round(2.0 * vt * w))), 6, "#2e6a40"])
+	R.append([x + mini(w - 2, int(round(clampf(t / ms, 0.0, 1.0) * w))), y, 2, 6, col])
+	if m >= 0.0:
+		R.append([x + mini(w - 2, int(round(m * w))), y - 1, 2, 8, col])
+
+var gesto_nota := .5   # la destreza del último gesto: 1 acierto, .5 sin pulsar, 0 fallo (Cultivo.pulso_mult)
 
 var gancho_gesto := Callable()   # (tipo, pl) · las pruebas miran la planta del gesto
 

@@ -626,6 +626,12 @@ static func ra_g(p: Dictionary) -> float:
 		x *= float(Datos.carga().RAREZAS.r.doble.g2)
 	return x
 
+# la destreza del gesto (GESTO_PULSO en trama.gd): lo que suma o resta hacerlo bien. 1 acierto, .5 sin pulsar, 0 fallo
+const PULSO := [.96, 1.0, 1.08]
+
+static func pulso_mult(n: float) -> float:
+	return float(PULSO[0]) if n < .25 else (float(PULSO[2]) if n > .75 else float(PULSO[1]))
+
 # el techo del THC de una cosecha, el mismo en casa, en la nave y en KAIA (antes solo lo miraba la casa, y una mesa de
 # Jack Herer podía salir al 45 %)
 const THC_TOPE := 35.0

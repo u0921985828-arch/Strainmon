@@ -399,9 +399,10 @@ func sacar_esqueje(i: int, hu = null) -> void:
 	S.esquejes.append({"sid": p.sid, "f": p.f if p.get("f") else roll_feno(p.sid), "dia": S.day})
 	if not p.get("f"):
 		p.f = S.esquejes[-1].f
-	p.health = max(1, p.health - 5)
 	gesto_p = p
 	await gesto("esqueje")   # 1.54
+	# la destreza del gesto: el corte limpio deja menos herida en la madre
+	p.health = max(1, p.health - (5 if not Datos.CAL else (3 if gesto_nota > .75 else (7 if gesto_nota < .25 else 5))))
 	sfx("sel")
 	await say(T("Cortas una punta de la {s}{e} y la pones a enraizar.\nPlántala antes del {d}: es la misma planta.", {"s": s.n, "e": nom_planta(p.f), "d": Datos.fd(S.day + esq_dias() + 1, S.day)}))
 	if carro_ya():
@@ -479,6 +480,8 @@ func pot_action(i: int, hu = null) -> void:
 		gesto_p = p
 		await accion("regar", {"id": "vfx-gotas", "x": v[0], "y": v[1] - 6})
 		p.water = 100
+		if Datos.CAL:   # la destreza del gesto: un riego bien dado cuida la planta; uno a destiempo la estresa
+			p.health = clampf(float(p.health) + (2.0 if gesto_nota > .75 else (-1.0 if gesto_nota < .25 else 0.0)), 1.0, 100.0)
 		S.flags.gRiego = 1
 		cuenta("riego")
 		sfx("sel")
@@ -721,6 +724,12 @@ func abonar(p: Dictionary, veg_k: Array) -> void:
 		S.flags.gFlor = 1
 	gesto_p = p
 	await gesto("abonar")   # 1.54
+	if Datos.CAL:   # la destreza del gesto: la dosis bien echada se aprovecha más
+		var pm := Cultivo.pulso_mult(gesto_nota)
+		if veg:
+			p.fv = minf(1.0, float(p.fv) * pm)
+		else:
+			p.fq = minf(1.0, float(p.fq) * pm)
 	sfx("sel")
 	var pk := I18n.v(String(D.PRODUCTOS[k].n)).to_upper()
 	var t := T("Echas una dosis de {p}. Crecerá más deprisa.", {"p": pk}) if veg else T("Echas una dosis de {p}. Dará más cosecha.", {"p": pk})
@@ -873,6 +882,8 @@ func harvest(i: int, hu = null) -> void:
 	var v: Array = hu.v if hu else pos_plaza(i)
 	gesto_p = p
 	await accion("cosechar")
+	if Datos.CAL:   # la destreza del gesto: cortar en su punto da más peso
+		g = int(round(float(g) * Cultivo.pulso_mult(gesto_nota)))
 	await accion("oler", {"id": "vfx-brillo", "x": v[0], "y": v[1] - 12})
 	var sc := semillas_cosecha(p)
 	var cria: bool = sc.cria
