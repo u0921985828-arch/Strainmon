@@ -3206,9 +3206,6 @@ func rutina_neg_abierto(_k: String) -> bool:   # → rutina.gd
 func rutina_neg_txt(_k: String) -> String:   # → rutina.gd
 	return ""
 
-func rutina_neg_de(_mapa: String) -> String:   # → rutina.gd
-	return ""
-
 func rutina_talk(_id: String) -> void:   # → rutina.gd
 	pass
 

@@ -729,7 +729,12 @@ func _mundo() -> void:
 	if J.D.ZONAS.has(S.map):
 		_vistas()
 	for e in J.ents:
-		list.append([e.py, _pj.bind(e, e.look, false, float(e.get("dur", 320.0)))])
+		var sn := String(e.get("sent", ""))   # la rutina por horas: sentado en su mueble, como el protagonista
+		if sn != "":
+			list.append([e.y * 16 + (1 if sn == "sur" or e.get("sk") in J.TABURETES else -1),
+				_sentado.bind(Atlas.grupo_look(e.look), sn, int(e.x), int(e.y), e.get("sk"), false)])
+		else:
+			list.append([e.py, _pj.bind(e, e.look, false, float(e.get("dur", 320.0)))])
 	if Datos.CAL and S.map != J.GARAJE:   # MAESTRO [3]: los tuyos, en el aparcamiento de la parada, sin nadie
 		var ak: Array = J.aparcados(S.map)
 		var pl: Array = J.plazas_parque(S.map) if ak.size() else []
@@ -2343,24 +2348,28 @@ const SENT_MESA := "teclea"   # i18n-no
 const SENT_TABURETE := [".akka....akka.", ".akka....akka.", ".akla....alka.", ".akka....akka.", ".akka....akka.", ".ahha....ahha.", ".aaaa....aaaa."]
 const TABURETE_SUBE := 5
 func _pj_sentado() -> void:
-	var gr = J.grupo_pj()
+	_sentado(J.grupo_pj(), String(J.SENT.d), int(J.SENT.x), int(J.SENT.y), J.SENT.get("k"), true)
+
+# sentado: el protagonista y, con la rutina por horas, los muñecos que se sientan de verdad (el socio del club en su sofá)
+func _sentado(gr, dn: String, sx: int, sy: int, k, isP: bool) -> void:
 	if not gr:
 		return
-	var tab: bool = J.SENT.d == "norte" and J.SENT.get("k") in J.TABURETES
-	var mesa: bool = J.SENT.d == "norte" and not tab and J.sent_mesa()
-	var f = frame_sentado(gr, mesa)
+	var tab: bool = dn == "norte" and k in J.TABURETES
+	var mesa: bool = isP and dn == "norte" and not tab and J.sent_mesa()
+	var f = frame_sentado(gr, mesa, "north" if dn == "norte" else "south")
 	if f == null:
 		return
-	f = J.ropa_c(J.epi_c(f), gr)
+	if isP:
+		f = J.ropa_c(J.epi_c(f), gr)
 	var c: Image = f.c
-	var g: Array = J.sent_geo(J.SENT.get("k"))
+	var g: Array = J.sent_geo(k)
 	var sube: int = 9 - int(g[1])   # 1.55.3: lo que sube la cadera desde la de pie (la 9 de la casilla), por asiento (SENT_GEO)
-	var clave := "%d|%s|%d|%s" % [c.get_instance_id(), J.SENT.d + str(tab), sube, str(J.SENT.get("k")) if mesa else ""]
+	var clave := "%d|%s|%d|%s" % [c.get_instance_id(), dn + str(tab), sube, str(k) if mesa else ""]
 	var im: Image = _sent_img.get(clave)
 	if im == null:
 		var y0: int = int(f.cel.ancla[1])   # la fila de los pies; la cadera, 6 más arriba (y0 - 6, el cinturón)
 		im = Image.create(c.get_width(), c.get_height() + 8, false, c.get_format())
-		if J.SENT.d == "sur":
+		if dn == "sur":
 			# de frente (1.50; 1.55.3, a la altura de su asiento): el torso con la cadera en el cojín y las piernas dobladas de
 			# SENT_PIERNAS: muslos, espinillas hasta el suelo (tantas como haga falta) y zapatillas, con los pies donde de pie
 			im.blit_rect(c, Rect2i(0, 0, c.get_width(), y0 - 5), Vector2i(0, 0))
@@ -2387,14 +2396,14 @@ func _pj_sentado() -> void:
 			# (delante del ordenador, el del fotograma «teclea», con los brazos ya puestos)
 			im.blit_rect(c, Rect2i(0, 0, c.get_width(), y0 - 5), Vector2i(0, 0))
 		_sent_img[clave] = im
-	var xp: int = J.SENT.x * 16 - Datos.jsround(cam.x) + 8 + int(g[0])
-	var yp: int = J.SENT.y * 16 - Datos.jsround(cam.y) + 15 - (TABURETE_SUBE if tab else sube)
+	var xp: int = sx * 16 - Datos.jsround(cam.x) + 8 + int(g[0])
+	var yp: int = sy * 16 - Datos.jsround(cam.y) + 15 - (TABURETE_SUBE if tab else sube)
 	_img(im, Datos.jsround(xp - f.cel.ancla[0]), Datos.jsround(yp - f.cel.ancla[1]))
 
 # el fotograma del protagonista sentado: delante del ordenador, el de SENT_MESA (si el grupo lo tiene); si no, el base
-func frame_sentado(gr, mesa: bool):
+func frame_sentado(gr, mesa: bool, d4 := ""):
 	var f = Atlas.frame_de(gr, SENT_MESA, "north", 0, {"i": 0}) if mesa else null
-	return f if f else Atlas.frame_de(gr, "base", DIR4[J.P.dir], 0, {"i": 0})
+	return f if f else Atlas.frame_de(gr, "base", d4 if d4 != "" else DIR4[J.P.dir], 0, {"i": 0})
 
 # las piernas de frente para n filas, de la cadera al suelo: los dos muslos, las espinillas que hagan falta y las zapatillas
 static func piernas_sentado(n: int) -> Array:

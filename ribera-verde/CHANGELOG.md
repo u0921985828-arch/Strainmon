@@ -23,7 +23,30 @@
   muñeco), busca la casilla libre más cercana dentro de lo que se anda y no repite ninguna.
 - Fuera `tests/historia.gd`, la última prueba contra el HTML, congelado en la 1.37: sus 91 diferencias no eran fallos,
   eran lo que Godot lleva de más. `tests/historia.json` se queda, que lo lee `tests/ftue.gd`.
-- Prueba `tests/rutinas.gd` (488): cada muñeco, a la hora media de cada tramo, en una casilla libre, alcanzable
+- Repaso tras la revisión por ataque (siete hallazgos, cuatro graves):
+  - **El reloj.** Un día son ocho minutos de verdad, así que la rutina no puede aplicarse solo al entrar al mapa: con
+    `tick_minute` (en `rutina.gd`, sobre el de `granja.gd`), en cuanto cambia el conjunto de tramos de este mapa
+    (`rutina_firma`) se rehace la gente en el sitio, sin salir ni volver a entrar. El corrillo de las 19:00 aparece
+    delante de ti y a las 22:00 se va solo.
+  - **Los socios se sientan de verdad.** Antes se quedaban de pie al lado del sofá mientras el diálogo decía
+    «siéntate»: ahora el tramo lleva su ancla (`anc`, `sent`, `sd`) y el muñeco va EN la casilla del asiento, con el
+    dibujo de sentado del protagonista (`_sentado` en `pinta.gd`, de `_pj_sentado`, con `SENT_GEO`,
+    `piernas_sentado` y el taburete). Hablarle, sentarte tú al lado o que no te deje su sitio: como con cualquiera.
+  - **Y por eso ya no pisa ORDENAR EL LOCAL.** La casilla del asiento se busca en el mapa ya montado (`_asiento`),
+    no en los datos: si mueves el sofá, el socio se sienta donde lo hayas puesto.
+  - **Nadie sella un paso.** Al elegir casilla, tanto el generador (`alcanza`, `primera`, con las semillas del mapa)
+    como el juego (`_casilla` con `_alcance_pj`, que mira el mapa en vivo con su atrezo) comprueban que ocuparla no
+    deja ninguna otra casilla sin acceso. Los sentados, además, no quitan paso: están sobre su mueble.
+  - **El horario no miente.** `abre`, `cierra` y `pausa` salen de los tramos del empleado (ya no se escriben a mano),
+    así que la persiana y quien está dentro dicen lo mismo; a la hora de comer el aviso dice cuándo vuelve, con el
+    nombre del negocio (`rutina_neg_abierto`, `rutina_neg_txt`). Fuera `rutina_neg_de`, que no lo llamaba nadie.
+  - **Las horas punta se notan.** Cuatro o cinco personas por tanda en vez de una o dos, y al pararles dicen lo de su
+    hora y su sitio (`RUTINA.punta.charla`, `rutina_talk`), no la frase de relleno.
+  - **En inglés también.** Los veintisiete textos nuevos, en `godot/i18n/partes/rutina.csv`.
+- Prueba `tests/rutinas.gd` (622, antes 488): además de lo de arriba, el reloj corriendo dentro del mapa, que la
+  gente de la rutina no quita acceso a ninguna casilla en dieciséis mapas y horas, el socio siguiendo a su sofá
+  cuando se mueve, la hora de comer de cada negocio y las frases de la punta.
+- Lo que ya comprobaba: cada muñeco, a la hora media de cada tramo, en una casilla libre, alcanzable
   andando y sin nadie encima; los horarios de los seis negocios; el panadero de día y no de noche; el del taller
   comiendo en el club; los socios sentados, de pie y fuera; los corrillos y la punta solo en su franja; y los de
   siempre, a cualquier hora.
