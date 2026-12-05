@@ -1878,7 +1878,6 @@ func _pulso_rects(R: Array, V: Dictionary, t: float) -> void:
 	if m >= 0.0:
 		R.append([x + mini(w - 2, int(round(m * w))), y - 1, 2, 8, col])
 
-var gesto_nota := .5   # la destreza del último gesto: 1 acierto, .5 sin pulsar, 0 fallo (Cultivo.pulso_mult)
 
 var gancho_gesto := Callable()   # (tipo, pl) · las pruebas miran la planta del gesto
 

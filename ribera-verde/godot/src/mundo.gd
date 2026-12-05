@@ -2813,6 +2813,8 @@ const GESTO_DE := {"regar": "regar", "plantar": "plantar", "sembrar": "sembrar",
 func gesto(_k: String, _o := {}) -> void:   # trama (1.54)   → eventos.gd
 	pass
 
+var gesto_nota := .5   # la destreza del último gesto (eventos.gd): 1 acierto, .5 sin pulsar, 0 fallo (Cultivo.pulso_mult)
+
 # la planta (S.pots[i]) o la variedad (sid) del próximo gesto: sale tal como es (tamaño, fase, colores, daños) o con sus colores
 var gesto_p = null
 var gesto_sid := ""
