@@ -1740,6 +1740,9 @@ func npc_talk(d: Dictionary) -> void:
 	if d.id == "setero":   # 1.51
 		await talk_setero()
 		return
+	if d.id.begins_with("co_") or d.id.begins_with("pu_"):   # la vida por horas (rutina.gd)
+		await rutina_talk(String(d.id))
+		return
 	if d.id.begins_with("bi_"):   # Bilbao por dentro (ciudad.gd)
 		await talk_ciudad(d.id)
 		return
@@ -3183,6 +3186,31 @@ func talk_ciudad(_id: String) -> void:   # → ciudad.gd
 
 func ciudad_npcs(_mapa: String) -> Array:   # → ciudad.gd
 	return []
+
+# la vida por horas (rutina.gd): la gente con rutina, los corrillos y la hora punta
+func rutina_pos(_d: Dictionary) -> Dictionary:   # → rutina.gd
+	return {}
+
+func rutina_ok(_d: Dictionary) -> bool:   # → rutina.gd
+	return true
+
+func rutina_npcs(_mapa: String) -> Array:   # → rutina.gd
+	return []
+
+func rutina_fuma(_mapa: String, _id: String) -> bool:   # → rutina.gd
+	return false
+
+func rutina_neg_abierto(_k: String) -> bool:   # → rutina.gd
+	return true
+
+func rutina_neg_txt(_k: String) -> String:   # → rutina.gd
+	return ""
+
+func rutina_neg_de(_mapa: String) -> String:   # → rutina.gd
+	return ""
+
+func rutina_talk(_id: String) -> void:   # → rutina.gd
+	pass
 
 func funcion_teatro() -> void:   # → ciudad.gd
 	pass

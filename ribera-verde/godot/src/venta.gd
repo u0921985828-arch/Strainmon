@@ -751,6 +751,9 @@ func entra_local(d: Dictionary):
 			atras_puerta()
 			await say(K("Cerrado. En el cristal, el cartel de SE TRASPASA."))
 			return
+		var av := rutina_neg_txt(gk[1])   # la vida por horas: fuera del horario entras con tu llave, pero sin el empleado
+		if av != "":
+			toast(av, 3000.0)
 	elif t == "vip":   # MAESTRO [9]: los clubs VIP de la ciudad (metro.gd)
 		if not await vip_puerta(gk[1]):
 			return
@@ -1295,6 +1298,10 @@ func con_encargada(t: String, k: String) -> String:
 # Los demás socios de cada club (GENTE_CLUB)
 func talk_gente_club(k: String, j: int):
 	var e = ents.filter(func(x): return x.id == "cg%d" % (j + 1))
+	if rutina_fuma(String(S.map), "cg%d" % (j + 1)):   # la vida por horas: en el sofá, fumándose uno
+		await say(pick([K("—Siéntate, que me queda medio."), K("—Este sabe a pino. Lo cultiva el de la vitrina."),
+			K("—Un rato aquí y me voy, que mañana trabajo.")]), K("SOCIA") if Datos.CAL and e.size() and mujer_look(e[0].look) else K("SOCIO"))
+		return
 	await say(con_encargada(D.GENTE_CLUB[(int(S.day) + j + D.CLUBS.keys().find(k)) % D.GENTE_CLUB.size()], k), K("SOCIA") if Datos.CAL and e.size() and mujer_look(e[0].look) else K("SOCIO"))
 
 # el sprite de lo que cambia en los locales (1.34, spriteLocal de 11j-locales): el secadero del bajo, con setas o vacío, y la carpa de

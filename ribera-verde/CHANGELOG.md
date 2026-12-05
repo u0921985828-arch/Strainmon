@@ -1,3 +1,33 @@
+## La vida en la calle y en los locales
+
+- Lo pidió el usuario: «no hay más cosas que mejorar… más humanamente, detalles». La gente estaba plantada en su
+  casilla a las tres de la mañana igual que a mediodía. Ahora cada uno tiene su hora: `D.RUTINA`, de
+  `tools/rutina.py`, y la lógica en `godot/src/rutina.gd` (entre `ciudad.gd` y `hilo.gd`), siempre con `Datos.CAL`.
+- Rutina por tramos (`RUTINA.npc`, por `"<mapa>|<id>"`): fuera de todos sus tramos el muñeco no está, y dentro de
+  uno se pone en su casilla mirando a donde toca (`rutina_pos`, `rutina_ok` desde `npc_cond`, el recolocado al final
+  de `build_ents`). Si al montar el mapa esa casilla ha dejado de estar libre, se coge la más cercana que valga
+  (`_casilla`), así que ni los hitos de las plazas ni los muebles del estilo del club dejan a nadie encima de algo.
+- Los seis negocios abren y cierran (`RUTINA.neg`): la panadera enciende el horno a las 6:30 y está en el mostrador
+  de 7:00 a 14:00; el del taller, en el elevador por la mañana y en el foso por la tarde, y de 13:30 a 15:30 se va a
+  comer al club de su pueblo (un tramo con `map`, que lo saca de su local y lo mete en el otro mapa, `rutina_npcs`);
+  el tabernero prepara la cafetera a las 10:00 y abre la barra a las 11:00; el lavadero, la quesería y la lavandería,
+  con su turno de mañana y de tarde. El local es tuyo, así que entras con tu llave a cualquier hora, pero fuera del
+  horario sale el aviso de la persiana (`rutina_neg_txt`, `rutina_neg_abierto`, el toast de `entra_local`).
+- Los socios de cada club se sientan, se fuman uno y se van (`RUTINA.npc` de los `cg*`, con `fuma`): `cg1` en el sofá
+  de 12:00 a 17:00 y luego de pie en la vitrina, `cg2` por la tarde-noche y `cg3` a mediodía; de madrugada el club se
+  queda vacío. Sentado, lo que dice es otra cosa (`rutina_fuma` en `talk_gente_club`).
+- Cuatro corrillos de dos o tres vecinos que se paran a hablar entre ellos a la caída de la tarde, cada uno con sus
+  frases (`RUTINA.corrillo`, `rutina_talk`), y siete tandas de gente de más a primera hora y a la salida, repartidas
+  por el mapa (`RUTINA.punta`).
+- Las casillas no se escriben a mano: `tools/rutina.py` parte de un ancla (un mueble del mapa o la casilla del propio
+  muñeco), busca la casilla libre más cercana dentro de lo que se anda y no repite ninguna.
+- Fuera `tests/historia.gd`, la última prueba contra el HTML, congelado en la 1.37: sus 91 diferencias no eran fallos,
+  eran lo que Godot lleva de más. `tests/historia.json` se queda, que lo lee `tests/ftue.gd`.
+- Prueba `tests/rutinas.gd` (488): cada muñeco, a la hora media de cada tramo, en una casilla libre, alcanzable
+  andando y sin nadie encima; los horarios de los seis negocios; el panadero de día y no de noche; el del taller
+  comiendo en el club; los socios sentados, de pie y fuera; los corrillos y la punta solo en su franja; y los de
+  siempre, a cualquier hora.
+
 ## La destreza en el gesto de cultivo
 
 - Lo pidió el usuario: «cómo podríamos mejorar la experiencia de juego». El plano de detalle de cada acción (1.54) se

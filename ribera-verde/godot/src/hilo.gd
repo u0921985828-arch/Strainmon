@@ -4,7 +4,7 @@
 # con la abuela Txaro, y juntos dicen dónde enterró la tía su Haze del 98: en la huerta de detrás del garaje. Allí se decide qué
 # hacer con la verdad: contarla en la asociación, ir a por Baltasar o guardártela. S.hilo = {p: paso, tr: {trozo: día}, cor: lo que
 # te paras con la gente, el: la elección, d: día de cada paso}. Cadena: … → copa → ciudad → hilo → retencion → juego.
-extends "res://src/ciudad.gd"
+extends "res://src/rutina.gd"
 
 const HILO := {"ch": 3, "semilla": "silver", "n": 5, "lamb": 3, "baltasar": 3000, "vela": 50, "rep": 5, "confia": 15}   # i18n-no
 const TROZOS := ["miren", "serora", "txaro"]   # i18n-no
