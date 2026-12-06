@@ -690,7 +690,17 @@ func robo_darko():
 	S.money -= e
 	sfx("bad")
 	await say(K("Te despierta un portazo. La cerradura está forzada y el piso, revuelto."))
+	# la escena (lo pidió el usuario: «escenas en el propio mapa programadas como historia»): Darko entra por la puerta,
+	# cruza el piso hasta donde duermes y se va por donde vino, con la cámara en él en vez de en ti
+	var puerta: Array = [5, 7]   # la única salida del piso (exits de datos.json)
+	var darko := escena_npc("escena_darko", puerta[0], puerta[1], "darko", "up")
+	escena_camara(darko)
+	await escena_ruta(darko, [[5, 4]])
+	await wait(500)
 	await say(T("Se han llevado {x}. La caja de detrás del diploma sigue cerrada.", {"x": lo_que(e, g, r)}) if S.get("caja") else T("Se han llevado {x}.", {"x": lo_que(e, g, r)}))
+	await escena_ruta(darko, [puerta])
+	escena_quita(darko)
+	escena_camara_jugador()
 	await talk(K("SMS · DARKO"), [K("Te dije que esto no se acababa ahí.")])
 	if not S.get("caja"):
 		await say(K("Si la tía guardaba sus cosas en algún sitio, ahora te vendría bien saber dónde."))

@@ -1,3 +1,24 @@
+## Escenas dirigidas: el robo de Darko, en movimiento
+
+- Lo pidió el usuario: «escenas en el propio mapa programadas como historia», «RPG clásico con movimiento». Hasta
+  ahora toda la historia era solo texto (`say`/`talk`); el robo de Darko decía «te despierta un portazo» sin que
+  nadie se viera. Primitivas nuevas en `godot/src/calle.gd` para contar algo moviendo gente por el mapa, sin que el
+  jugador tenga mandos mientras dura (ya está dentro de `run()`):
+  - `escena_paso(e, x1, y1)` / `escena_anda(e, x1, y1)`: una entidad anda, casilla a casilla en línea recta, con la
+    animación de siempre; manual (no depende de `update_ents`, que con `Datos.oraculo` no se llama nunca, así anda
+    igual en el juego de verdad y en las pruebas).
+  - `escena_camara(e)` / `escena_camara_jugador()`: la cámara se fija en una entidad en vez de seguir al jugador
+    (`CAM_FOCO` en `mundo.gd`, leído por `camara()` en `pinta.gd`).
+  - `escena_npc(id, x, y, look, dir)` / `escena_quita(e)`: un NPC que no vive en ese mapa se añade a `ents` solo
+    para la escena y se quita al terminar.
+- El robo de Darko (`robo_darko`, `godot/src/policia.gd`): tras el portazo, Darko entra por la puerta del piso, la
+  cámara se fija en él, cruza hasta donde duermes, se cuenta lo robado, y se va por donde vino antes del SMS; la
+  cámara vuelve al jugador. El dinero y la flor que se lleva, igual que antes.
+- Prueba `tests/escena_robo.gd` (13 comprobaciones, 0 fallos): antes y después de la escena Darko no está en el
+  mapa y la cámara sigue al jugador; el robo se ejecuta sin bloquearse; el dinero y la flor bajan lo esperado; el
+  texto del portazo y el SMS salen; `escena_anda`, aislada, pasa de verdad por la casilla intermedia (no salta de
+  golpe al destino) y llega a donde toca.
+
 ## La vida en la calle y en los locales
 
 - Lo pidió el usuario: «no hay más cosas que mejorar… más humanamente, detalles». La gente estaba plantada en su

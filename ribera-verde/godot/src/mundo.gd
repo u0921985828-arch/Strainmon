@@ -38,6 +38,9 @@ var MAPS := {}
 var P := {"x": 0, "y": 0, "px": 0.0, "py": 0.0, "dir": "down", "moving": false, "fx": 0, "fy": 0, "t": 0.0, "dur": 240.0, "parity": 0,
 	"hold": 0.0, "chain": false, "bumpT": -1e9, "act": null, "pisT": 0.0}
 
+# las escenas dirigidas (calle.gd, escena_camara): mientras no es null, la cámara sigue a esta entidad en vez de al jugador
+var CAM_FOCO = null   # una entidad de `ents` (o cualquier Dictionary con px, py), o null para seguir a P
+
 var vfx: Array = []    # efectos en marcha (01b-arte lanzarVfx): {id, x, y, t0, capa, sube}
 
 func _ready() -> void:

@@ -126,6 +126,61 @@ func bajar_escalera(x: int, y: int) -> void:
 	S.y = P.y
 	S.dir = P.dir
 
+# ───────────────────────── escenas dirigidas (cutscenes): un NPC anda por el mapa sin que el jugador lo controle ─────────────────────────
+# Para contar algo con movimiento en vez de solo texto (el robo de Darko, y las que se vayan añadiendo). La animación es manual
+# (no depende de `update_ents`, que con `oraculo` no se llama nunca: así la escena anda igual en el juego de verdad y en las
+# pruebas). `e` es una entidad de `ents` (o el propio `P`); la ruta se elige a mano, por un pasillo libre de muebles (sin
+# detección de obstáculos: si hace falta rodear algo, la ruta lleva los puntos intermedios).
+func escena_paso(e: Dictionary, x1: int, y1: int) -> void:
+	var x0: int = int(e.x); var y0: int = int(e.y)
+	if x0 == x1 and y0 == y1:
+		return
+	e.dir = "right" if x1 > x0 else "left" if x1 < x0 else ("down" if y1 > y0 else "up")
+	var dur: float = paso_ms()
+	var t := 0.0
+	e.fx = x0; e.fy = y0; e.moving = true
+	while true:
+		var k := minf(1.0, t / dur)
+		e.px = lerpf(x0, x1, k) * 16.0
+		e.py = lerpf(y0, y1, k) * 16.0
+		e.t = t
+		if k >= 1.0:
+			break
+		await wait(16)
+		t += 16.0
+	e.x = x1; e.y = y1; e.fx = x1; e.fy = y1; e.moving = false
+
+# una ruta: lista de [x, y], cada tramo en línea recta, casilla a casilla
+func escena_anda(e: Dictionary, x1: int, y1: int) -> void:
+	var x0: int = int(e.x); var y0: int = int(e.y)
+	while x0 != x1 or y0 != y1:
+		var nx: int = x0 + signi(x1 - x0) if x0 != x1 else x0
+		var ny: int = y0 + signi(y1 - y0) if y0 != y1 else y0
+		await escena_paso(e, nx, ny)
+		x0 = nx; y0 = ny
+
+# una ruta entera: lista de [x, y] en orden; cada tramo, recto (por x o por y). Para esperar un momento sin andar, el mismo punto.
+func escena_ruta(e: Dictionary, pasos: Array) -> void:
+	for p in pasos:
+		await escena_anda(e, int(p[0]), int(p[1]))
+
+# la cámara se fija en una entidad (o un punto en casillas) en vez de seguir al jugador, mientras dura la escena
+func escena_camara(e) -> void:
+	CAM_FOCO = e
+
+func escena_camara_jugador() -> void:
+	CAM_FOCO = null
+
+# un NPC que no vive en el mapa (su NPCDEF está en otro, o no tiene): se añade a `ents` solo para la escena y se quita al
+# terminar; nunca pisa a uno que ya estuviera (comprueba antes con ent_at). `look` es la clave de D.LOOKS (o LOOKS directamente).
+func escena_npc(id: String, x: int, y: int, look: String, dir := "down") -> Dictionary:
+	var e := mk_ent({"id": id, "x": x, "y": y, "look": look, "dir": dir, "wander": 0})
+	ents.append(e)
+	return e
+
+func escena_quita(e: Dictionary) -> void:
+	ents.erase(e)
+
 # un tramo de la escalera, de la x a0 a la a1 (en casillas) por la fila y, hundiéndose de h0 a h1 px, al paso de andar
 func _escalon(a0: float, y: int, a1: float, h0: int, h1: int) -> void:
 	var dur: float = paso_ms()

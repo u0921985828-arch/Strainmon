@@ -629,8 +629,9 @@ func _fondo_ancho(img: Image, cortes = null) -> void:
 func camara() -> Vector2i:
 	var m: Dictionary = J.MAPS[J.S.map]
 	var o: bool = J.ORDEN != null and J.ORDEN.mapa == J.S.map   # 1.37: al ordenar, sobre la pieza (12d-orden)
-	var cx: float = (J.ORDEN.x * 16.0 if o else J.P.px) + 8 - J.SW / 2.0
-	var cy: float = (J.ORDEN.y * 16.0 if o else J.P.py) + 8 - SH / 2.0
+	var foco: Dictionary = J.P if J.CAM_FOCO == null else J.CAM_FOCO   # una escena dirigida fija la cámara en otra entidad
+	var cx: float = (J.ORDEN.x * 16.0 if o else foco.px) + 8 - J.SW / 2.0
+	var cy: float = (J.ORDEN.y * 16.0 if o else foco.py) + 8 - SH / 2.0
 	var mw: int = m.w * 16
 	var mh: int = m.h * 16
 	cx = (mw - J.SW) / 2.0 if mw <= J.SW else clampf(cx, 0, mw - J.SW)
