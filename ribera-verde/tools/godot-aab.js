@@ -16,7 +16,8 @@
        válido»), así que al final se comprueba siempre con apksigner que verifica.
     4. bundletool (BUNDLETOOL=…jar) saca el APK universal; se comprueba la alineación de 16 KB (zipalign -c -P 16 y los LOAD de
        cada .so) y targetSdkVersion 36 con aapt2 dump badging.
-  Sale: dist/landrace-hunters.aab (Play, con la marca «tienda»: la demo) y dist/landrace-hunters.apk (sin ella, sin el bloqueo).   Uso: node tools/godot-aab.js
+  Sale: dist/landrace-hunters.aab (Play, con la marca «tienda» y Datos.PLAY = true: la demo y el contenido reducido) y
+  dist/landrace-hunters.apk (sin la marca y con Datos.PLAY = false: el juego entero, el que se entrega por el chat).   Uso: node tools/godot-aab.js
 */
 const { execFileSync } = require('child_process');
 const fs = require('fs');
@@ -95,17 +96,24 @@ if (!fs.existsSync(path.join(GD, 'android', 'build', 'build.gradle'))) args.push
 // igual sin ella, del que sale el APK universal (como WordPress, sin el bloqueo). export_presets.cfg vuelve a como estaba
 const PRE = path.join(GD, 'export_presets.cfg'), pre0 = fs.readFileSync(PRE, 'utf8');
 if (!/^custom_features=""$/m.test(pre0)) throw new Error('export_presets.cfg: se espera custom_features="" en el preset Android');
-function exporta(dest, marca) {
+// el APK (lo que se entrega por el chat, nunca Play) con Datos.PLAY = false: el juego entero, con setas y Txomin (lo pidió el
+// usuario: su partida avanzada perdía el bajo de las setas porque Datos.PLAY = true, de serie, lo vacía en migrate()). El AAB
+// de Play sigue con el valor de repo (true); DATOS.gd vuelve a como estaba.
+const DATOSGD = path.join(GD, 'src', 'datos.gd'), datosgd0 = fs.readFileSync(DATOSGD, 'utf8');
+const PLAY_RE = /^static var PLAY := true$/m;
+if (!PLAY_RE.test(datosgd0)) throw new Error('src/datos.gd: se espera «static var PLAY := true» en el preset de PLAY');
+function exporta(dest, marca, play) {
   fs.writeFileSync(PRE, pre0.replace(/^custom_features=""$/m, `custom_features="${marca}"`));
+  if (!play) fs.writeFileSync(DATOSGD, datosgd0.replace(PLAY_RE, 'static var PLAY := false'));
   let log = '';
   try { log = run(GODOT, [...args, '--export-release', 'Android', dest], { env }); }
   catch (e) { log = (e.stdout || '') + (e.stderr || ''); }
-  finally { fs.writeFileSync(PRE, pre0); }
+  finally { fs.writeFileSync(PRE, pre0); fs.writeFileSync(DATOSGD, datosgd0); }
   if (!fs.existsSync(dest)) { console.error(log.slice(-6000)); throw new Error('Godot no ha exportado el AAB'); }
   iconos(dest);
 }
-exporta(crudo, 'tienda');
-exporta(libre, '');
+exporta(crudo, 'tienda', true);
+exporta(libre, '', false);
 
 // 2 · iconos nítidos en el AAB (webp sin pérdida, al tamaño que dejó Godot)
 function iconos(crudo) {
