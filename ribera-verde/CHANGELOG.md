@@ -1,3 +1,11 @@
+## Escenas dirigidas: Delroy viene a tu encuentro
+
+- Segunda escena con las mismas primitivas (`escena_de`, nueva en `godot/src/calle.gd`, busca el NPC de verdad del
+  mapa por su id en vez de crear uno). Al entrar en la asociación la vez en que Delroy puede revelarse
+  (`entra_aso`, `godot/src/nave.gd`), ya no se queda quieto junto a la foto de la tía esperando a que vayas tú: se
+  acerca andando, la cámara se fija en él, y entonces habla.
+- Prueba `tests/escena_delroy.gd` (9 comprobaciones, 0 fallos).
+
 ## Escenas dirigidas: el robo de Darko, en movimiento
 
 - Lo pidió el usuario: «escenas en el propio mapa programadas como historia», «RPG clásico con movimiento». Hasta

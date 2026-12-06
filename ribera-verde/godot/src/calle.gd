@@ -181,6 +181,13 @@ func escena_npc(id: String, x: int, y: int, look: String, dir := "down") -> Dict
 func escena_quita(e: Dictionary) -> void:
 	ents.erase(e)
 
+# el NPC de verdad del mapa (NPCDEF), para moverlo en una escena sin crear uno nuevo; {} si no está puesto ahora mismo
+func escena_de(id: String) -> Dictionary:
+	for e in ents:
+		if e.id == id:
+			return e
+	return {}
+
 # un tramo de la escalera, de la x a0 a la a1 (en casillas) por la fila y, hundiéndose de h0 a h1 px, al paso de andar
 func _escalon(a0: float, y: int, a1: float, h0: int, h1: int) -> void:
 	var dur: float = paso_ms()

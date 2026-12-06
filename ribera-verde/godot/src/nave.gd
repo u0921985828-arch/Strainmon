@@ -1201,6 +1201,13 @@ func entra_aso(d: Dictionary) -> void:
 	await warp(d)
 	if delroy_aqui() and not A.tio:
 		await say(K("Junto a la foto de la tía Maite, un hombre mayor con las rastas y la barba canas no te quita ojo."))
+		var delroy := escena_de("delroy")
+		if not delroy.is_empty():   # viene a tu encuentro (lo pidió el usuario: «escenas en el propio mapa programadas
+			escena_camara(delroy)   # como historia»): se acerca desde la foto de la tía, la cámara en él, y entonces habla
+			await escena_anda(delroy, 8, 6)
+			escena_camara_jugador()
+			await talk_delroy()
+			return
 
 func talk_delroy() -> void:
 	var A := aso()
