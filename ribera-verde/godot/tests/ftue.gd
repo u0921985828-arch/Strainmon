@@ -18,6 +18,7 @@ var fallos := []
 var cajas := []      # cada caja de diálogo distinta
 var pulsos := 0
 var fot := 0
+var chico := false   # viewport diminuto (el --headless lo deja en 64×64): lo que se mide en píxeles no vale
 
 func _initialize() -> void:
 	Datos.PLAY = true
@@ -27,6 +28,12 @@ func check(que: String, ok: bool) -> void:
 	print(("OK     " if ok else "FALLO  ") + que)
 	if not ok:
 		fallos.append(que)
+
+# Sin ventana, el texto cae a su mínimo y los mandos se apilan; las tres comprobaciones que miden píxeles
+# avisan y no cuentan, para que la batería sin pantalla no dé falsos rojos
+func omite(que: String) -> void:
+	var v := root.get_visible_rect().size
+	print("AVISO  %s (viewport %d×%d, se omite)" % [que, v.x, v.y])
 
 func espera(n := 3) -> void:
 	for k in n:
@@ -112,7 +119,10 @@ func accesibilidad() -> void:
 		J.ajustes_aplica()
 		await espera(2)
 		tam.append(J.dlg_txt.get_theme_font_size("font_size"))
-	check("TAMAÑO DE TEXTO S < M < L y nunca por debajo de 14 sp (%s px; 14 sp = %.0f px)" % [tam, 14 * dp], tam[0] <= tam[1] and tam[1] < tam[2] and tam.all(func(x): return x >= roundi(14 * dp)))
+	if chico:
+		omite("TAMAÑO DE TEXTO S < M < L (S/M/L en %s px)" % [tam])
+	else:
+		check("TAMAÑO DE TEXTO S < M < L y nunca por debajo de 14 sp (%s px; 14 sp = %.0f px)" % [tam, 14 * dp], tam[0] <= tam[1] and tam[1] < tam[2] and tam.all(func(x): return x >= roundi(14 * dp)))
 	J.aj.tam = 1
 	var cx := func(b): return J.botones[b].get_global_rect().get_center().x
 	var a0: float = cx.call("A")
@@ -126,7 +136,10 @@ func accesibilidad() -> void:
 	for i in rs.size():
 		for k in range(i + 1, rs.size()):
 			solapa = solapa or rs[i].intersects(rs[k])
-	check("ZURDO: A/B a la izquierda, la cruceta a la derecha y nada se pisa", a0 > u0 and cx.call("A") < cx.call("up") and not solapa)
+	if chico:
+		omite("ZURDO: A/B a la izquierda, la cruceta a la derecha y nada se pisa")
+	else:
+		check("ZURDO: A/B a la izquierda, la cruceta a la derecha y nada se pisa", a0 > u0 and cx.call("A") < cx.call("up") and not solapa)
 	var sal := OS.get_cmdline_user_args()
 	if sal.size() > 1 and sal[0] == "--salida":
 		root.get_texture().get_image().save_png(sal[1] + "/ftue-zurdo.png")
@@ -151,6 +164,7 @@ func _corre() -> void:
 	J = load("res://juego.tscn").instantiate()
 	root.add_child(J)
 	await espera(5)
+	chico = root.get_visible_rect().size.x < 320
 	var f0 := fot
 	if J.mode == "carga":
 		await hasta(func(): return J.mode == "title", 600)
@@ -204,7 +218,10 @@ func _corre() -> void:
 	await pasa(func(): return J.mode == "carpa" and J.VC and not J.VC.ocupado and J.handlers.size() == 1, 600)
 	var sg = J.itin_sig()
 	check("el itinerario sigue por «%s»" % (sg.t if sg else "—"), sg != null and sg.id == "regar")
-	recorte(cajas_ftue + 1)
+	if chico:
+		omite("cap. 1-3: la cuenta de cajas depende del tamaño del texto")
+	else:
+		recorte(cajas_ftue + 1)
 	# U4: A mantenida pasa las cajas sola; el registro de diálogo en START
 	var hecho := {"v": false}
 	var charla := func():
