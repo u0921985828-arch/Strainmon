@@ -1,7 +1,7 @@
 # Landrace Hunters (Godot) — U1/U2 de la fase 5 del plan de Google Play: con Datos.PLAY, de NUEVA PARTIDA a la primera semilla
-# plantada en menos de 90 s, jugado con los mandos desde la carga como una persona. Cuenta los fotogramas (con --fixed-fps 60,
-# 16,7 ms cada uno), las pulsaciones y las cajas de diálogo; el tiempo de una persona es el de la prueba más 2,5 s por caja
-# (leerla) y 0,4 s por pulsación. Comprueba también la flecha del objetivo (en el armario), que la carga ya no dura 3,6 s, el SMS
+# plantada en menos de 90 s, jugado con los mandos desde la carga como una persona. Cuenta el tiempo de juego (la suma de los
+# deltas de cada fotograma; con --fixed-fps 60, 16,7 ms por fotograma), las pulsaciones y las cajas de diálogo; el tiempo de una
+# persona es ese más 2,5 s por caja (leerla) y 0,4 s por pulsación. Comprueba también la flecha del objetivo (en el armario), que la carga ya no dura 3,6 s, el SMS
 # de Kiko, que Julen está en el piso y que el itinerario va por «Regar» al plantar.
 #   xvfb-run … godot --path godot --rendering-driver opengl3 --audio-driver Dummy --fixed-fps 60 --resolution 1560x720
 #     --script res://tests/ftue.gd [-- --salida <dir>]
@@ -19,6 +19,7 @@ var cajas := []      # cada caja de diálogo distinta
 var pulsos := 0
 var fot := 0
 var chico := false   # viewport diminuto (el --headless lo deja en 64×64): lo que se mide en píxeles no vale
+var tseg := 0.0      # segundos de juego: la suma de los deltas (con --fixed-fps 60 da lo mismo que fot/60; sin él, lo verdadero)
 
 func _initialize() -> void:
 	Datos.PLAY = true
@@ -39,6 +40,7 @@ func espera(n := 3) -> void:
 	for k in n:
 		fot += 1
 		await process_frame
+		tseg += root.get_process_delta_time()
 
 func hasta(f: Callable, n := 900) -> bool:
 	for k in n:
@@ -166,9 +168,10 @@ func _corre() -> void:
 	await espera(5)
 	chico = root.get_visible_rect().size.x < 320
 	var f0 := fot
+	var ts0 := tseg
 	if J.mode == "carga":
 		await hasta(func(): return J.mode == "title", 600)
-	check("la carga ya no dura 3,6 s (%.1f s)" % ((fot - f0) / 60.0), J.mode == "title" and (fot - f0) / 60.0 < 1.5)
+	check("la carga ya no dura 3,6 s (%.1f s)" % (tseg - ts0), J.mode == "title" and tseg - ts0 < 1.5)
 	await hasta(func(): return J.dlg.visible, 120)   # el aviso de edad, con su pregunta
 	await pasa(func(): return J.menu_box.visible, 600)
 	if J.menu_box.visible and J.m_items[0].label.begins_with("TENGO 18"):
@@ -176,6 +179,7 @@ func _corre() -> void:
 	await hasta(func(): return J.menu_box.visible and J.m_items.any(func(x): return x.label == "NUEVA PARTIDA"), 300)
 	check("NUEVA PARTIDA en el título", await elige("NUEVA PARTIDA"))
 	f0 = fot
+	ts0 = tseg
 	pulsos = 0
 	cajas.clear()
 	await pasa(func(): return J.menu_box.visible, 1200)
@@ -212,7 +216,7 @@ func _corre() -> void:
 	check("menú de semillas: ¿QUÉ PLANTAS?", J.m_o.get("title") == "¿QUÉ PLANTAS?")
 	await pulsa("A")
 	await hasta(func(): return S.pots.any(func(p): return p is Dictionary), 300)
-	var t := (fot - f0) / 60.0
+	var t := tseg - ts0
 	var persona := t + cajas.size() * LEER + pulsos * PULSAR
 	check("plantada: %.1f s de prueba · %d cajas · %d pulsaciones → %.0f s para una persona (≤ 90)" % [t, cajas.size(), pulsos, persona], S.pots.any(func(p): return p is Dictionary) and persona <= 90)
 	await pasa(func(): return J.mode == "carpa" and J.VC and not J.VC.ocupado and J.handlers.size() == 1, 600)
@@ -228,7 +232,7 @@ func _corre() -> void:
 		await J.talk("KIKO", ["Uno.", "Dos.", "Tres.", "Cuatro."])
 		hecho.v = true
 	charla.call()
-	var f1 := fot
+	var t1 := tseg
 	var e := InputEventKey.new()
 	e.keycode = KEY_Z
 	e.physical_keycode = KEY_Z
@@ -239,7 +243,7 @@ func _corre() -> void:
 	e2.pressed = false
 	Input.parse_input_event(e2)
 	await espera(3)
-	check("A mantenida: 4 cajas en %.1f s sin soltarla" % ((fot - f1) / 60.0), hecho.v and (fot - f1) / 60.0 < 3.0)
+	check("A mantenida: 4 cajas en %.1f s sin soltarla" % (tseg - t1), hecho.v and tseg - t1 < 3.0)
 	check("el registro guarda la charla", J.registro.size() >= 4 and J.registro[-1] == "KIKO: Cuatro.")
 	await pulsa("B")
 	await pasa(func(): return J.mode == "world" and J.is_free() and J.pending.is_empty() and not J.dlg.visible, 900)
