@@ -1898,7 +1898,7 @@ func raid_event():
 		S.sot.fr = []
 		S.sot.erase("gv")
 	music("redada")
-	var poli: Array = await escena_redada(casa)   # entran por la puerta, a la vista (calle.gd: escenas dirigidas)
+	var poli: Array = await escena_redada()   # entran por la puerta, a la vista (calle.gd: escenas dirigidas)
 	sfx("bad")
 	await say(K("REDADA. La policía entra en tu piso con una orden de registro."))
 	var lo := []
@@ -1925,43 +1925,42 @@ func raid_event():
 		escena_quita(e)
 	music(map_music())
 
-# La redada, a la vista (lo pidió el usuario: «escenas en el propio mapa programadas como historia»): dos agentes entran por la
-# puerta del piso, cruzan el salón y se quedan delante de las carpas mientras se cuenta; la cámara, con ellos, y después vuelve
-# al jugador. El estado ya está cambiado (como antes): la escena solo lo cuenta. Fuera de casa, no hay escena.
-func escena_redada(casa: bool) -> Array:
-	if not casa or S.map != "home" or not MAPS.has("home"):
+# Dos que entran por la puerta del piso y cruzan el salón hasta las carpas, a la vista, con la cámara en el primero: la redada
+# (los dos se quedan mientras se cuenta) y el embargo de Toño (se van con lo que se llevan, `vuelven`). Solo en el piso; en la
+# calle o en el camarote no hay escena. El estado ya está cambiado cuando se llama: la escena solo lo cuenta. Devuelve los que
+# deja en el mapa, para que quien llama los quite al acabar ([] cuando se han ido ya).
+func escena_visita(a_id: String, a_look: String, b_id: String, b_look: String, vuelven: bool) -> Array:
+	if S.map != "home":
 		return []
 	await fade(1)
-	var a := escena_npc("escena_poli1", 5, 7, "cop", "up")
-	var b := escena_npc("escena_poli2", 6, 7, "cop", "up")
+	var a := escena_npc(a_id, 5, 7, a_look, "up")
+	var b := escena_npc(b_id, 6, 7, b_look, "up")
 	escena_camara(a)
 	await fade(0)
 	await escena_ruta(a, [[5, 6], [5, 5], [5, 4]])
-	await escena_ruta(b, [[6, 6], [6, 5], [7, 4]])
-	escena_camara_jugador()
-	return [a, b]
-
-# El embargo de Toño, a la vista: entra con su hombre por la puerta, va al fondo del salón, espera y sale con lo que se lleva;
-# la cámara, con ellos, y después vuelve al jugador. La carpa ya no está en el mapa cuando se llama (embargo_aplica la quitó):
-# la escena cuenta el viaje, no el mueble.
-func escena_embargo() -> void:
-	if S.map != "home" or not MAPS.has("home"):
-		return
-	await fade(1)
-	var t := escena_npc("escena_tono", 5, 7, "tono", "up")
-	var g := escena_npc("escena_gorila", 6, 7, "gorila", "up")
-	escena_camara(t)
-	await fade(0)
-	await escena_ruta(t, [[5, 6], [5, 5], [5, 4]])
-	await escena_ruta(g, [[6, 6], [6, 5], [6, 4]])
+	await escena_ruta(b, [[6, 6], [6, 5], [6, 4]])
+	if not vuelven:
+		escena_camara_jugador()
+		return [a, b]
 	await wait(400)
-	await escena_ruta(t, [[5, 5], [5, 6], [5, 7]])
-	await escena_ruta(g, [[6, 5], [6, 6], [6, 7]])
+	await escena_ruta(a, [[5, 5], [5, 6], [5, 7]])
+	await escena_ruta(b, [[6, 5], [6, 6], [6, 7]])
 	await fade(1)
-	escena_quita(t)
-	escena_quita(g)
+	escena_quita(a)
+	escena_quita(b)
 	escena_camara_jugador()
 	await fade(0)
+	return []
+
+# la redada (lo pidió el usuario: «escenas en el propio mapa programadas como historia»): los dos agentes se quedan delante de
+# las carpas mientras se cuentan las plantas, los esquejes y la multa
+func escena_redada() -> Array:
+	return await escena_visita("escena_poli1", "cop", "escena_poli2", "cop", false)
+
+# el embargo: Toño y su hombre entran, van al fondo del salón y salen con lo que se llevan. La carpa ya no está en el mapa
+# (la quita embargo_aplica, sin tocar su orden): la escena cuenta el viaje, no el mueble.
+func escena_embargo() -> void:
+	await escena_visita("escena_tono", "tono", "escena_gorila", "gorila", true)
 
 func ending() -> void:
 	await fade(1)

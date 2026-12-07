@@ -13,8 +13,8 @@ var n := 0
 var fallos := []
 var visto := false
 var cam_ok := false
-var y_min := 99
-var vuelta_vista := false
+var fondo := false    # Toño llega al fondo del salón
+var salida := false   # y vuelve a salir por la puerta
 
 func _initialize() -> void:
 	Datos.PLAY = false
@@ -44,10 +44,6 @@ func _corre() -> void:
 	root.add_child(J)
 	M = J.M
 	J.S = e.S
-	J.S.ch = 7
-	J.S.money = 1000.0
-	J.S.carpas = [{"t": "p80", "foco": "sodio250"}, {"t": "m100", "foco": "led480"}, {"t": "m120", "foco": "cfl"}]
-	J.S.flags.embargo = false
 	J.oraculo = true
 	J.gancho_menu = func(_it, o): return o
 	J.gancho_texto = func(t, _nm): LOG.append(t)
@@ -61,7 +57,7 @@ func _corre() -> void:
 	# 1 · sin nada antes del embargo
 	chk(ent("escena_tono").is_empty() and ent("escena_gorila").is_empty(), "antes: no hay nadie de Toño en el piso")
 	chk(J.CAM_FOCO == null, "antes: la cámara sigue al jugador")
-	chk(J.S.carpas[2] != null and J.S.carpas[1] != null, "antes: están las dos carpas del fondo")
+	chk(J.S.carpas[1] != null and J.S.carpas[2] != null, "antes: están las dos carpas del fondo")
 	# 2 · el embargo entero, mirando el mapa mientras corre
 	var st := {"fin": false}
 	var co := func():
@@ -78,15 +74,16 @@ func _corre() -> void:
 			visto = true
 			if J.CAM_FOCO == t:
 				cam_ok = true
-			y_min = mini(y_min, int(t.y))
-			if y_min <= 4 and int(t.y) == 7:
-				vuelta_vista = true
+			if int(t.y) == 4:
+				fondo = true
+			if fondo and int(t.y) == 7:
+				salida = true
 	chk(st.fin, "el embargo se ejecuta sin bloquearse")
 	# 3 · Toño y su hombre, andando de verdad: entran, llegan al fondo y salen por la puerta
 	chk(visto, "durante: Toño está en el mapa")
 	chk(cam_ok, "durante: la cámara va con él")
-	chk(y_min == 4, "durante: llega al fondo del salón (fila 4): %d" % y_min)
-	chk(vuelta_vista, "durante: vuelve a salir por la puerta")
+	chk(fondo, "durante: llega al fondo del salón (fila 4)")
+	chk(salida, "durante: vuelve a salir por la puerta")
 	# 4 · el mapa queda como estaba
 	chk(ent("escena_tono").is_empty() and ent("escena_gorila").is_empty(), "después: ya no están")
 	chk(J.CAM_FOCO == null, "después: la cámara vuelve al jugador")
@@ -98,7 +95,7 @@ func _corre() -> void:
 		if String(s).find("se cobra en especie") >= 0:
 			hay_texto = true
 	chk(hay_texto, "el texto del embargo salió")
-	# 6 · fuera de casa no hay escena
+	# 6 · fuera del piso no hay escena
 	J.S.map = "town"
 	await J.escena_embargo()
 	chk(ent("escena_tono").is_empty(), "fuera de casa, no hay escena")

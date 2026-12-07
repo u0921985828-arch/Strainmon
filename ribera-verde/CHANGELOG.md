@@ -4,13 +4,14 @@
   (`raid_event`, `godot/src/trama.gd`) deja de contarse solo con el piso quieto: si estás en casa, un fundido y dos
   agentes entran por la puerta, cruzan el salón hasta la fila de las carpas con la cámara en uno de ellos, y se
   quedan ahí mientras se cuentan las plantas, los esquejes y la multa; al acabar se van y la cámara vuelve al
-  jugador (`escena_redada`, que devuelve sus entidades para quitarlas). Fuera de casa (la calle, el camarote) no
+  jugador (`escena_redada`, que devuelve sus entidades para quitarlas). Las dos comparten el mismo `escena_visita`
+  (entrar, cruzar y, si vuelven, salir), para que la cámara se trate en un solo sitio. Fuera de casa (la calle, el camarote) no
   monta a nadie, y el estado se cambia antes, como siempre.
 - El embargo de Toño (`embargo`, pasados tres plazos) también se ve: entra con su hombre por la puerta del piso,
   llega al fondo del salón, espera y sale con lo que se lleva, con la cámara en él y de vuelta al jugador
   (`escena_embargo`). La carpa ya está fuera del mapa cuando empieza (la quita `embargo_aplica`, sin tocar su
   orden): la escena cuenta el viaje.
-- Pruebas `tests/escena_redada.gd` (13 comprobaciones, 0 fallos) y `tests/escena_embargo.gd` (14 comprobaciones, 0 fallos): los
+- Pruebas `tests/escena_redada.gd` (12 comprobaciones, 0 fallos) y `tests/escena_embargo.gd` (14 comprobaciones, 0 fallos): los
   dos agentes/Toño en el mapa, la cámara en ellos y de vuelta, el camino de verdad hasta la fila 4 y la vuelta a la
   puerta, las entidades fuera al terminar, lo que se llevan y que fuera del piso no se monta la escena.
 

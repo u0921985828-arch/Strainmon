@@ -11,9 +11,9 @@ var M
 var LOG := []
 var n := 0
 var fallos := []
-var visto := false
-var cam_ok := false
-var y_min := 99
+var visto := 0        # cuántos de los dos agentes se vieron en el mapa
+var cam_ok := false   # la cámara en el primero, mientras andan
+var y_min := 99       # hasta dónde llega el primero (fila 4: el fondo del salón)
 
 func _initialize() -> void:
 	Datos.PLAY = false
@@ -43,13 +43,6 @@ func _corre() -> void:
 	root.add_child(J)
 	M = J.M
 	J.S = e.S
-	J.S.ch = 7
-	J.S.money = 3000.0
-	J.S.carpas = [{"t": "p80", "foco": "sodio250"}, {"t": "m100", "foco": "led480"}, {"t": "m120", "foco": "cfl"}]
-	J.S.buds = {"ria": {"g": 40.0, "thc": 18.0, "dia": J.S.day}}
-	J.S.esquejes = []
-	J.S.bandejas = []
-	J.S.orden = 0
 	J.oraculo = true
 	J.gancho_menu = func(_it, o): return o
 	J.gancho_texto = func(t, _nm): LOG.append(t)
@@ -65,7 +58,7 @@ func _corre() -> void:
 	chk(J.CAM_FOCO == null, "antes: la cámara sigue al jugador")
 	var plantas0 := 0
 	for p in J.S.pots:
-		if p:
+		if p and not p.get("dead"):
 			plantas0 += 1
 	# 2 · la redada entera, mirando el mapa mientras corre
 	var st := {"fin": false}
@@ -80,16 +73,17 @@ func _corre() -> void:
 			break
 		var a := ent("escena_poli1")
 		if not a.is_empty():
-			visto = true
+			visto = maxi(visto, 1)
 			if J.CAM_FOCO == a:
 				cam_ok = true
 			y_min = mini(y_min, int(a.y))
+		if not ent("escena_poli2").is_empty():
+			visto = maxi(visto, 2)
 	chk(st.fin, "la redada se ejecuta sin bloquearse")
 	# 3 · los dos agentes, andando de verdad por el salón y con la cámara en ellos
-	chk(visto, "durante: los agentes están en el mapa")
+	chk(visto == 2, "durante: están los dos agentes en el mapa (%d)" % visto)
 	chk(cam_ok, "durante: la cámara va con ellos")
 	chk(y_min == 4, "durante: llegan al fondo del salón (fila 4), no se quedan en la puerta: %d" % y_min)
-	chk(not ent("escena_poli2").is_empty() or visto, "durante: el segundo agente también entró")
 	# 4 · el mapa queda como estaba: sin agentes y la cámara en el jugador
 	chk(ent("escena_poli1").is_empty() and ent("escena_poli2").is_empty(), "después: los agentes ya no están")
 	chk(J.CAM_FOCO == null, "después: la cámara vuelve al jugador")
@@ -98,14 +92,13 @@ func _corre() -> void:
 	for t in LOG:
 		if String(t).find("REDADA") >= 0:
 			hay_redada = true
-	chk(plantas0 > 0 and J.S.pots.all(func(p): return p == null), "se llevan las plantas: %s de %d plazas" % [J.S.pots, plantas0])
+	chk(plantas0 > 0 and J.S.pots.all(func(p): return p == null), "se llevan las plantas (%d había)" % plantas0)
 	chk(hay_redada, "el texto de la redada salió")
-	# 6 · fuera de casa (o en el camarote) no se monta la escena
-	var en_casa: Array = await J.escena_redada(false)
-	chk(en_casa.is_empty() and ent("escena_poli1").is_empty(), "sin casa, no hay escena")
-	J.S.map = "camarote"
-	var en_cam: Array = await J.escena_redada(true)
-	chk(en_cam.is_empty() and ent("escena_poli1").is_empty(), "en el camarote, no hay escena")
+	# 6 · fuera del piso (la calle, el camarote) no se monta la escena
+	for mapa in ["town", "camarote"]:
+		J.S.map = mapa
+		var fuera: Array = await J.escena_redada()
+		chk(fuera.is_empty() and ent("escena_poli1").is_empty(), "en %s no hay escena" % mapa)
 	print("escena_redada: %d comprobaciones, %d fallos" % [n, fallos.size()])
 	for f in fallos:
 		print("  FALLO: ", f)
