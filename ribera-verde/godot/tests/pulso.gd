@@ -70,6 +70,7 @@ func _corre() -> void:
 	Juego.GUARDADO = "user://prueba-pulso.json"
 	Juego.AJUSTES = "user://prueba-pulso-ajustes.json"
 	Datos.CAL = true
+	Cultivo.pm = 4242   # los gramos salen del azar: con la semilla fija, cosechar bien/sin pulsar/mal se compara siempre igual
 	var O = JSON.parse_string(FileAccess.get_file_as_string("res://tests/pantallas.json"))
 	var e: Dictionary = {}
 	for x in O:

@@ -8,6 +8,7 @@ extends SceneTree
 
 const Datos = preload("res://src/datos.gd")
 const Juego = preload("res://src/juego.gd")
+const Cultivo = preload("res://src/cultivo.gd")
 
 var J
 var M
@@ -75,6 +76,7 @@ func _corre() -> void:
 	Juego.GUARDADO = "user://prueba-combate-colocon.json"
 	Juego.AJUSTES = "user://prueba-combate-colocon-ajustes.json"
 	Datos.CAL = true
+	Cultivo.pm = 4242   # las 60 peleas de la § 5 se cuentan igual en cada corrida: con randf() variaba el número de ganadas
 	J = Juego.new()
 	root.add_child(J)
 	M = J.M

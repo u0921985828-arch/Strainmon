@@ -8,6 +8,7 @@ extends SceneTree
 const Datos = preload("res://src/datos.gd")
 const Juego = preload("res://src/juego.gd")
 const At = preload("res://tests/atrezo.gd")
+const Cultivo = preload("res://src/cultivo.gd")
 
 var J
 var M
@@ -231,7 +232,11 @@ func _corre() -> void:
 		b.hum = 40
 	S.day += 1
 	S.setas.r = S.day + 99
+	# el 1 % de redada y el 2 % (+15 % con la bandeja seca) de contaminación de SETAS son azar: aquí se fijan para que
+	# la prueba mida lo que dice y no dependa de la tirada (con .99 no salta ni una ni otra)
+	Cultivo.fijo = .99
 	J.setas_dia()
+	Cultivo.fijo = -1
 	chk(S.get("setas") != null and S.setas.bandejas.size() == 4 and S.setas.get("fr", []).size() == 4, "recoge lo listo: %d bandejas, %d a secar" % [S.setas.bandejas.size() if S.get("setas") else -1, S.setas.get("fr", []).size() if S.get("setas") else -1])
 	chk(S.setas.bandejas.all(func(b): return b.get("mala") or b.hum >= 100 - Z.seca), "y pulveriza: %s" % [S.setas.bandejas.map(func(b): return b.hum)])
 	entra("setas", 5, 4)
