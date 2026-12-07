@@ -16,6 +16,7 @@ shift 2>/dev/null || true
 SOLO="$*"
 mkdir -p "$OUT"
 TOPE=${TOPE:-900}
+PY=${PY:-python3}
 GRAFICA=(--rendering-driver opengl3 --audio-driver Dummy)
 export LIBGL_ALWAYS_SOFTWARE=1
 X=()
@@ -105,16 +106,16 @@ otro() {
   echo "$(printf '%-6s %-26s %5ss  %s' "$([ "$rc" -eq 0 ] && echo OK || echo FALLO)" "$nom" "—" "$(tail -1 "$log")")"
   FILAS+=("$(printf '%-6s %-26s %5ss  %s' "$([ "$rc" -eq 0 ] && echo OK || echo FALLO)" "$nom" "—" "$(tail -1 "$log")")")
 }
-if [ -z "$SOLO" ] || [[ " $SOLO " == *" png_opt "* ]]; then otro png_opt bash -c 'cd .. && python3 -I tools/png-opt.py --check godot/arte'; fi
-if [ -z "$SOLO" ] || [[ " $SOLO " == *" virtuales "* ]]; then otro virtuales bash -c 'cd .. && python3 -I tools/virtuales.py --check'; fi
+if [ -z "$SOLO" ] || [[ " $SOLO " == *" png_opt "* ]]; then otro png_opt bash -c "cd .. && '$PY' -I tools/png-opt.py --check godot/arte"; fi
+if [ -z "$SOLO" ] || [[ " $SOLO " == *" virtuales "* ]]; then otro virtuales bash -c "cd .. && '$PY' -I tools/virtuales.py --check"; fi
 
 echo
 echo "== RESUMEN · $((SECONDS - INI)) s · logs en $OUT"
 printf '%s\n' ${FILAS[@]+"${FILAS[@]}"}
 echo "-----------------------------------------------------------------"
-echo "OK $OK · fallos $MAL · saltadas $SALT · $((OK + MAL + SALT)) suites de $(ls tests/*.gd | wc -l)"
+echo "OK $OK · fallos $MAL · saltadas $SALT · filas $((OK + MAL + SALT)) ($(ls tests/*.gd | wc -l) suites; capturas_ui va en es y en, más png_opt y virtuales)"
 if [ "$SALT" -gt 0 ]; then
-  echo "sin correr (no hay xvfb-run): $SALT — instala Xvfb para cubrirlas"
+  echo "sin correr (no hay xvfb-run): $SALT ejecuciones — instala Xvfb para cubrirlas"
 fi
 if [ -n "$SOLO" ] && [ ${#FILAS[@]} -eq 0 ]; then
   echo "no ha casado ninguna suite con «$SOLO»"
