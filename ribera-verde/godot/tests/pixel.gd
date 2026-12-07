@@ -43,6 +43,13 @@ func espera(k: int) -> void:
 	for i in k:
 		await process_frame
 
+func hasta(f: Callable, n: int) -> bool:
+	for i in n:
+		if f.call():
+			return true
+		await process_frame
+	return f.call()
+
 func _corre() -> void:
 	var a := OS.get_cmdline_user_args()
 	var dir := a[a.find("--pintar") + 1] if a.find("--pintar") >= 0 else ""
@@ -120,10 +127,8 @@ func _corre() -> void:
 		await espera(4)
 		chk(absf(J.lector.size.y - hc) < 1.5, "%s: el corto otra vez, igual (%.0f, antes %.0f)" % [nom, J.lector.size.y, hc])
 		J.press("B")
-		for w in 120:   # y a que el lector salga del todo de la pila: mientras esté, se come la cruceta y la A del menú de después
-			if J.is_free():
-				break
-			await process_frame
+		# y a que el lector salga del todo de la pila: mientras esté, se come la cruceta y la A del menú de después
+		await hasta(func(): return J.is_free(), 120)
 		await espera(2)
 		# el cumpleaños, en rejilla
 		for g in [[3, 12, "EL MES"], [7, 31, "EL DÍA"]]:
@@ -133,10 +138,8 @@ func _corre() -> void:
 			var res := {"v": -9}
 			var co := func(): res.v = await J.menu(its, {"cls": "centro", "cols": g[0], "cancel": false, "title": "TU CUMPLEAÑOS: " + g[2]})
 			co.call()
-			for w in 60:   # a que el menú esté abierto de verdad: con 4 fotogramas fijos, si el menú tarda (sin pantalla, con la letra de reserva), no llegaba
-				if J.menu_box.visible:
-					break
-				await process_frame
+			# a que el menú esté abierto de verdad: sin pantalla, con la letra de reserva, tarda más de 4 fotogramas
+			await hasta(func(): return J.menu_box.visible, 60)
 			await espera(2)
 			var mb: Rect2 = J.menu_box.get_rect()
 			chk(mb.size.x <= R.size.x and mb.size.y < R.size.y * .8 and R.encloses(mb), "%s %s: la caja, de su tamaño (%s en %s)" % [nom, g[2], mb, R])

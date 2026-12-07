@@ -17,9 +17,7 @@ var J
 var fallos := []
 var cajas := []      # cada caja de diálogo distinta
 var pulsos := 0
-var fot := 0
-var chico := false   # viewport diminuto (el --headless lo deja en 64×64): lo que se mide en píxeles no vale
-var tseg := 0.0      # segundos de juego: la suma de los deltas (con --fixed-fps 60 da lo mismo que fot/60; sin él, lo verdadero)
+var tseg := 0.0      # segundos de juego: la suma de los deltas de cada fotograma (lo que dura para quien juega)
 
 func _initialize() -> void:
 	Datos.PLAY = true
@@ -30,15 +28,16 @@ func check(que: String, ok: bool) -> void:
 	if not ok:
 		fallos.append(que)
 
-# Sin ventana, el texto cae a su mínimo y los mandos se apilan; las tres comprobaciones que miden píxeles
-# avisan y no cuentan, para que la batería sin pantalla no dé falsos rojos
+# Sin pantalla (--headless) el viewport es de 64×64: el texto cae a su mínimo y los mandos se apilan, así que las tres
+# comprobaciones que miden píxeles avisan y no cuentan, para que la batería no dé falsos rojos
+func sin_pantalla() -> bool:
+	return DisplayServer.get_name() == "headless"
+
 func omite(que: String) -> void:
-	var v := root.get_visible_rect().size
-	print("AVISO  %s (viewport %d×%d, se omite)" % [que, v.x, v.y])
+	print("AVISO  %s (sin pantalla, se omite)" % que)
 
 func espera(n := 3) -> void:
 	for k in n:
-		fot += 1
 		await process_frame
 		tseg += root.get_process_delta_time()
 
@@ -121,7 +120,7 @@ func accesibilidad() -> void:
 		J.ajustes_aplica()
 		await espera(2)
 		tam.append(J.dlg_txt.get_theme_font_size("font_size"))
-	if chico:
+	if sin_pantalla():
 		omite("TAMAÑO DE TEXTO S < M < L (S/M/L en %s px)" % [tam])
 	else:
 		check("TAMAÑO DE TEXTO S < M < L y nunca por debajo de 14 sp (%s px; 14 sp = %.0f px)" % [tam, 14 * dp], tam[0] <= tam[1] and tam[1] < tam[2] and tam.all(func(x): return x >= roundi(14 * dp)))
@@ -138,7 +137,7 @@ func accesibilidad() -> void:
 	for i in rs.size():
 		for k in range(i + 1, rs.size()):
 			solapa = solapa or rs[i].intersects(rs[k])
-	if chico:
+	if sin_pantalla():
 		omite("ZURDO: A/B a la izquierda, la cruceta a la derecha y nada se pisa")
 	else:
 		check("ZURDO: A/B a la izquierda, la cruceta a la derecha y nada se pisa", a0 > u0 and cx.call("A") < cx.call("up") and not solapa)
@@ -166,8 +165,6 @@ func _corre() -> void:
 	J = load("res://juego.tscn").instantiate()
 	root.add_child(J)
 	await espera(5)
-	chico = root.get_visible_rect().size.x < 320
-	var f0 := fot
 	var ts0 := tseg
 	if J.mode == "carga":
 		await hasta(func(): return J.mode == "title", 600)
@@ -178,7 +175,6 @@ func _corre() -> void:
 		await pulsa("A")
 	await hasta(func(): return J.menu_box.visible and J.m_items.any(func(x): return x.label == "NUEVA PARTIDA"), 300)
 	check("NUEVA PARTIDA en el título", await elige("NUEVA PARTIDA"))
-	f0 = fot
 	ts0 = tseg
 	pulsos = 0
 	cajas.clear()
@@ -222,7 +218,7 @@ func _corre() -> void:
 	await pasa(func(): return J.mode == "carpa" and J.VC and not J.VC.ocupado and J.handlers.size() == 1, 600)
 	var sg = J.itin_sig()
 	check("el itinerario sigue por «%s»" % (sg.t if sg else "—"), sg != null and sg.id == "regar")
-	if chico:
+	if sin_pantalla():
 		omite("cap. 1-3: la cuenta de cajas depende del tamaño del texto")
 	else:
 		recorte(cajas_ftue + 1)
