@@ -256,9 +256,14 @@ func _corre() -> void:
 	QUIERO = ["Sobornar"]
 	chk(corre(func(): await J.control_trafico("utilitario")), "sobornar sin dinero")
 	chk(J.total_buds() < 1, "sin dinero, registran")
+	# el calor otra vez a 100: pr = .5 + heat / 200 = 1, así que el registro es seguro; con los 95 que deja el
+	# caso de antes quedaba un 2,5 % de «Circule» y la comprobación fallaba sola de vez en cuando
 	S.buds = {"ria": {"g": 50, "thc": 18.0}}
+	S.heat = 100
 	QUIERO = []
-	chk(corre(func(): await J.control_trafico("utilitario")) and J.total_buds() < 1, "dejar que registren, como siempre")
+	LOG.clear()
+	var ok_reg: bool = corre(func(): await J.control_trafico("utilitario"))
+	chk(ok_reg and J.total_buds() < 1 and LOG.any(func(t): return "Te registran" in String(t)), "dejar que registren, como siempre: %s" % [LOG.slice(-3)])
 	# el peso del maletero sube la probabilidad
 	D.CONCE.control = ctl
 	# 7 · sin CAL: nada de esto

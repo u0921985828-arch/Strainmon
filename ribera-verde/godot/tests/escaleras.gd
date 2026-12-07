@@ -159,16 +159,15 @@ func pinta(dir: String, bocas: Array) -> void:
 	J.enter_map("zorroza", int(b.x) - 1, int(b.y), "right")
 	J.mode = "world"
 	var k := 0
-	var t0 := Time.get_ticks_msec()
 	await foto(dir, k)
 	J.try_move("right")
-	while Time.get_ticks_msec() - t0 < 6000:
+	for _i in 240:   # fotogramas, no reloj de pared: seis por foto, unos cuatro segundos de juego
+		if J.is_free() and J.ESC == null and k > 3:
+			break
 		for i in 6:
 			await process_frame
 		k += 1
 		await foto(dir, k)
-		if J.is_free() and J.ESC == null and k > 3:
-			break
 	await foto(dir, k + 1)
 	J.oraculo = true
 
