@@ -1,3 +1,17 @@
+## Escenas dirigidas: la placa de la tía y Molina
+
+- Tercera y cuarta escenas con las mismas primitivas (`escena_npc`/`escena_ruta`/`escena_camara`). La placa del
+  banco de la tía (`bt_fin`, `godot/src/bancotia.gd`) ya no se cuenta solo en el texto: Delroy entra en el cuarto
+  de atrás, cruza hasta la pared de arriba y cuelga la placa delante de ti, con la cámara en él; hasta que la pone,
+  la pared está vacía. La charla de cierre y la suya van con él delante y, al acabar, se va y la cámara vuelve al
+  jugador (`escena_placa`, que devuelve su entidad para quitarla; fuera del cuarto no monta a nadie).
+- La primera vez que el sargento Molina habla contigo en la plaza (`talk_molina`, `godot/src/trama.gd`) cruza la
+  plaza andando hasta la fila de delante del jugador, con la cámara en él, y entonces habla; antes se quedaba
+  plantado en su casilla. Solo la primera vez: después ya no se mueve (`S.flags.molina1`).
+- Pruebas `tests/escena_placa.gd` (17 comprobaciones, 0 fallos) y `tests/escena_molina.gd` (15, 0 fallos): la
+  cámara en él y de vuelta al jugador, el camino de verdad (no el salto al final), la placa que no está hasta que
+  la cuelga, la entidad fuera al terminar, los textos y que fuera de su mapa o la segunda vez no mueve a nadie.
+
 ## Escenas dirigidas: Delroy viene a tu encuentro
 
 - Segunda escena con las mismas primitivas (`escena_de`, nueva en `godot/src/calle.gd`, busca el NPC de verdad del

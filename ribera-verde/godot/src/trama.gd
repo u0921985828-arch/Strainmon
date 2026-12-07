@@ -856,6 +856,16 @@ func talk_molina():
 	var plaza: bool = S.map == "town"
 	if not S.flags.get("molina1"):
 		S.flags.molina1 = true
+		# la escena (lo pidió el usuario: escenas en el propio mapa): el sargento cruza la plaza hasta ti, la cámara en él, y
+		# entonces habla; con las mismas primitivas que el robo de Darko (calle.gd)
+		var mo := escena_de("molina")
+		if not mo.is_empty() and S.map == "town":
+			escena_camara(mo)
+			var ty: int = maxi(2, int(P.y) - 1)
+			await escena_ruta(mo, [[int(mo.x), ty], [int(P.x), ty]])
+			mo.dir = "down"
+			await wait(350)
+			escena_camara_jugador()
 		await talk(N, [K("Así que eres tú quien vende en la plaza."), K("Podría detenerte ahora mismo. O podemos entendernos."), T("Por {e} cada {d} días, mis patrullas no pasan por tu calle. Y nada de registros en tu piso.", {"e": Datos.eur(sob), "d": cd})])
 	elif S.protect:
 		await say(T("Estás cubierto hasta el {f}. {r}", {"f": Datos.fd(S.protHasta, S.day), "r": T("Te quedan {n} días.", {"n": n(S.protHasta - S.day)}) if S.protHasta > S.day else K("Se acaba HOY.")}), N)

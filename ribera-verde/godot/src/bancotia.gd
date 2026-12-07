@@ -200,13 +200,45 @@ func bt_fin() -> void:
 	rev_nota("bancofin")
 	S.rep = float(S.rep) + int(B.rep)
 	S.prest = int(S.get("prest", 0)) + int(B.prest)
+	var delroy := await escena_placa()   # la placa la cuelga él, en el mapa, antes de contarlo (calle.gd: escenas dirigidas)
 	await talk(K("EL BANCO DE SEMILLAS"), [K("El último cajón, el de la Haze del 98. Cierras el fichero y el cuarto está entero."),
 		K("Delroy cuelga la placa de la tía en la pared. Kiko ha traído a medio barrio, Miren ha bajado del monte y la abuela Txaro se ha sentado en primera fila."),
 		K("Nadie dice nada un rato. Luego Delroy abre la puerta del cuarto a los socios: desde hoy, el banco es del barrio.")])
 	await talk(K("DELROY"), [K("Treinta años diciendo que esto había que terminarlo. Lo has hecho tú."), K("Ahora cualquiera del barrio puede pedir una semilla y devolver dos. Como quería ella.")])
+	if not delroy.is_empty():   # se va cuando acaba de hablar, y la cámara vuelve al jugador
+		escena_quita(delroy)
+		escena_camara_jugador()
 	await got(T("{r} de reputación y {p} de prestigio: el banco de semillas de la tía, abierto", {"r": int(B.rep), "p": int(B.prest)}))
 	var L := [K("Me han contado lo del banco. Tu tía estaría orgullosa. Yo lo estoy."), K("Lo demás ya es cosa tuya: cultivar, cruzar y que no se pierda nada.")]
 	queue("btFin", func(): await talk(K("SMS · KIKO"), L), [[K("SMS · KIKO"), L]])   # i18n-no
+
+# la placa, colgada a la vista (lo pidió el usuario: escenas en el propio mapa): Delroy entra en el cuarto, cruza hasta la pared de
+# arriba y cuelga la placa delante de ti, con la cámara en él; hasta que la pone no está. Devuelve su entidad (o {} si no toca) para
+# quitarla al terminar; mismas primitivas que el robo de Darko (calle.gd).
+func escena_placa() -> Dictionary:
+	if not Datos.CAL or not D.has("BANCO_TIA") or not MAPS.has(S.map) or S.map != String(D.BANCO_TIA.mapa):
+		return {}
+	var z: Dictionary = D.BANCO_TIA.zonas.get("placa", {})
+	if z.is_empty():
+		return {}
+	var m: Dictionary = MAPS[S.map]
+	var px: int = int(z.x)
+	var py: int = int(z.y)
+	var pared: bool = py < m.o.size() and px + 1 < m.o[py].size() and String(m.o[py][px]) == "btPlaca"
+	if pared:   # la pared, vacía hasta que la cuelga él
+		m.o[py][px] = null
+		m.o[py][px + 1] = null
+	var d := escena_npc("escena_delroy", 10, 7, "delroy", "up")
+	escena_camara(d)
+	await escena_ruta(d, [[10, 4], [px, 4], [px, py + 1]])
+	d.dir = "up"
+	await wait(400)
+	if pared:
+		m.o[py][px] = z.o
+		m.o[py][px + 1] = String(z.o) + "2"
+	sfx("clac")
+	await wait(600)
+	return d
 
 # ---------- lo que abre cada mueble ----------
 func bt_espera(k: String, dias: int) -> int:   # los días que faltan para volver a usarlo (0: ya)
