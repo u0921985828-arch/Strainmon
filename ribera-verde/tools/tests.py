@@ -10,9 +10,11 @@
 Cada suite deja su log entero en <salida>/<suite>.log. La tabla final dice estado, suite, segundos y
 la línea con la que la suite cierra, y el código de salida es 1 si alguna falla, se agota su tope, no
 imprime esa línea o su log trae un ERROR: que no sea el ruido conocido al cerrar (RUIDO); un ERROR:
-callado era un verde falso como el de ciclo y extracciones, que no guardaban ni un PNG. Antes de lanzar
-cada fila se crea la carpeta que pide con --salida/--pintar. Con Xvfb van solo las XVFB: con --headless
-se quedan esperando el primer fotograma dibujado y no cierran nunca; sin xvfb-run se saltan con SKIP.
+callado era un verde falso como el de ciclo y extracciones, que no guardaban ni un PNG. Tampoco pasa si
+da menos comprobaciones que el mínimo de su fila (MINIMO, medido en la corrida del 2026-12-08): así una
+suite que da 0 comprobaciones sale en rojo en vez de verde. Antes de lanzar cada fila se crea la carpeta
+que pide con --salida/--pintar. Con Xvfb van solo las XVFB: con --headless se quedan esperando el primer
+fotograma dibujado y no cierran nunca; sin xvfb-run se saltan con SKIP.
 """
 import os
 import re
@@ -46,6 +48,43 @@ CUENTA = re.compile(r"[ ,:](\d+) (fallos|diferencias|cortes)")
 # rojo, aunque la suite se dé por buena: así salían ciclo y extracciones sin guardar ni un PNG.
 RUIDO = ("were leaked at exit", "still in use at exit", "Unable to load fontconfig")
 ERROR = re.compile(r"^.*?\b(?:SCRIPT |USER |USER SCRIPT )?ERROR: ", re.M)
+# El mínimo de comprobaciones por fila, medido en la corrida entera del 2026-12-08 (/tmp/todo1: 138 filas
+# sin pantalla y 16 con Xvfb, todas en verde). Por debajo de su mínimo la fila es roja aunque no tenga
+# fallos y no imprima ningún ERROR:: una suite que da 0 comprobaciones ya no pasa por verde. Sin tope
+# quedan economia («en verde»), ftue («68 s · 0 fallos»), ciclo («0 fallos», sus capturas van aparte) y
+# los dos de Python (png_opt y virtuales), que no se corren en las tandas y no dan esa cifra.
+MINIMO = {
+    "abono_fase": 17, "acceso": 111, "acto2": 31, "acto3": 44, "aparc_bilbao": 85, "arboles_edificios": 27,
+    "atrezo": 54, "autos": 76, "bajo": 45, "bajo_pro": 24, "banco_tia": 104, "bilbao": 426, "billar8": 129,
+    "billar8_ia": 69, "billar8_tiro": 23, "bodega": 12, "bugs": 29, "calendario": 56, "camarote": 70,
+    "campo": 53, "cannadex": 56, "capas": 48184, "carpas_casa": 88, "carreteras": 381, "carro": 24, "caza": 38,
+    "cepas": 68, "clima_vista": 23, "clubs": 81, "colocon": 16, "combate_colocon": 16, "combate_lado": 78,
+    "combate_r": 458, "compra": 26, "concesionario": 95, "conexiones": 153, "copa_ot": 39, "copa_texto": 18,
+    "copia": 9, "copia_comp": 20, "cortes": 33, "descendencia": 57, "despacho": 78, "detalle": 84,
+    "escala": 103, "escaleras": 30, "escena_delroy": 9, "escena_embargo": 14, "escena_molina": 15,
+    "escena_placa": 17, "escena_redada": 12, "escena_robo": 13, "estados": 47, "estanterias": 268,
+    "extr_venta": 27, "familias": 282, "fuentes": 39, "garaje": 77, "generos": 419, "genetica": 34,
+    "gestion": 56, "hilo": 31, "hojas": 236, "huerta": 192, "huerta_amp": 804, "huerta_mej": 107,
+    "huerta_reveg": 52, "huerta_sitios": 340, "iconos": 143, "interiores_bilbao": 853, "kaia": 43,
+    "kaia_cult": 342, "kaia_orden": 5, "kaia_vista": 272, "licencias": 27, "madres_vista": 19,
+    "mandos_geo": 242, "manicura": 11, "maxima": 46, "metro": 265, "migracion": 32, "movil": 32, "muelle": 96,
+    "nave": 32, "nave_puerta": 28, "nave_salas": 31, "negocios": 350, "nevera": 23, "obras": 54, "ocio": 67,
+    "orden_sala": 40, "paleta": 55, "patrones": 50, "pelo": 4929, "pendientes": 32, "personaje": 24,
+    "pixel": 180, "plantacion": 95, "play": 48, "prueba": 8712, "pueblos": 348, "puertas_alto": 67,
+    "puertas_libres": 63, "puertas_rejilla": 69, "pulso": 56, "rarezas": 55, "rastro": 24, "raton": 12,
+    "recados": 94, "reloj": 17, "repaso": 87, "repaso_eco_gen": 61, "retencion": 45, "revista": 169,
+    "ruta_tia": 44, "rutinas": 622, "sala_fria": 55, "saltar": 25, "setas_sitio": 23, "setas_vista": 26,
+    "solapes": 73, "sotano": 133, "suelo_negro": 91, "tallo_vista": 22, "tapa_mapas": 189091, "tetra": 38,
+    "texturas": 19, "tiempo": 46, "tienda": 47, "tierra": 29, "translucido": 18, "vallas": 1111,
+    "vehiculos": 163, "viaje": 151, "vida": 286, "volante": 31, "capturas": 9, "capui-en": 12, "capui-es": 12,
+    "dialogo_lineas": 630, "extracciones": 55, "lluvia_lote": 45, "luz_carpa": 213, "negro_render": 27,
+    "obj_cache": 184, "pantallas": 62, "perf": 8, "retratos": 488, "revista_vista": 651, "suelo_cache": 364,
+    "titulo_ui": 4,
+}
+# El recuento de la línea final: el primer número con lo que cuenta. «fallos», «diferencias», «cortes» y
+# «s» (segundos, ftue) no son comprobaciones.
+CIFRA = re.compile(r"^[^:]+: (\d+) ([A-Za-zÁÉÍÓÚáéíóúñ]+)")
+SIN_CIFRA = ("fallos", "diferencias", "cortes", "s")
 
 
 SONDA = ("from PIL import Image; import io; b = io.BytesIO(); "
@@ -122,8 +161,26 @@ def corridas(t, salida):
     return [(t, args or [])]
 
 
+def merma(nombre, ver):
+    """Lo que le falta a la línea final para llegar al mínimo de su fila: "" si lo cumple.
+
+    «Muchas menos» no se adivina: por debajo del mínimo medido, rojo. Y una fila con mínimo que deja de
+dar la cifra también, que es como se escapa una suite que ya no comprueba nada.
+    """
+    minimo = MINIMO.get(nombre)
+    if minimo is None:
+        return ""
+    cifra = CIFRA.match(ver)
+    n = int(cifra.group(1)) if cifra and cifra.group(2) not in SIN_CIFRA else None
+    if n is None:
+        return f"sin cifra de comprobaciones (mínimo {minimo})"
+    if n < minimo:
+        return f"mínimo {minimo} comprobaciones y dio {n}"
+    return ""
+
+
 def corre(salida, t, nombre, args, grafica):
-    """Corre una fila. Devuelve (estado, segundos, su línea final, el log entero, sus ERROR:)."""
+    """Corre una fila: (estado, segundos, su línea final, el log entero, sus ERROR:, su merma)."""
     crea_salidas(args)
     log = salida / f"{nombre}.log"
     cmd = [G, "--path", ".", *(GRAFICA if grafica else SIN_PANTALLA),
@@ -151,15 +208,16 @@ def corre(salida, t, nombre, args, grafica):
     ver = ver[-1] if ver else ""
     fallos = CUENTA.search(ver)
     erres = errores(texto)
+    nota = merma(nombre, ver)
     if rc == 124:
         estado = "TIMEOUT"
     elif not ver:
         estado = "SIN VEREDICTO"
-    elif rc != 0 or (fallos and int(fallos.group(1))) or erres:
+    elif rc != 0 or (fallos and int(fallos.group(1))) or erres or nota:
         estado = "FALLO"
     else:
         estado = "OK"
-    return estado, segs, ver, texto, erres
+    return estado, segs, ver, texto, erres, nota
 
 
 def fila(f, ancho=ANCHO):
@@ -196,9 +254,10 @@ def main():
                 (salida / "pp").mkdir(exist_ok=True)
                 for png in (RAIZ / "tools/ref/pantallas").glob("html-p-*.png"):
                     shutil.copy(png, salida / "pp")
-            estado, segs, ver, texto, erres = corre(salida, t, nombre, args, grafica)
+            estado, segs, ver, texto, erres, nota = corre(salida, t, nombre, args, grafica)
             if estado != "OK":
-                avisos = erres or [l for l in texto.splitlines() if l.startswith(("FALLO", "SCRIPT ERROR", "Parse Error"))]
+                avisos = ([nota] if nota else erres) or [
+                    l for l in texto.splitlines() if l.startswith(("FALLO", "SCRIPT ERROR", "Parse Error"))]
                 for l in (avisos[:3] or [l for l in texto.splitlines() if l.strip()][-2:]):
                     print("       " + l)
             anota(estado, nombre, segs, ver)
