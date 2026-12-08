@@ -2,8 +2,8 @@
 """Todas las suites de godot/tests, con veredicto propio.
 
   G=/ruta/godot tools/tests.sh [salida] [suite...]
-  PY=/ruta/python3   intérprete de las dos comprobaciones de Python; sin PY, el primero que vea Pillow
-                     (png_opt lo necesita) entre el del runner y los python3 del PATH
+  PY=/ruta/python3   intérprete de las dos comprobaciones de Python; sin PY, el que lanza la batería,
+                     con -I o -P según haga falta para ver Pillow (png_opt lo necesita)
   TOPE=900           segundos por suite
   EXIGIR_TODO=1      cuenta como rojo las que se saltan por no haber Xvfb
 
@@ -40,27 +40,34 @@ ETIQUETA = {"prueba": "C1", "pantallas": "C2 pantallas"}
 CUENTA = re.compile(r"[ ,:](\d+) (fallos|diferencias|cortes)")
 
 
-def interprete_py():
-    """Con qué corre png_opt (y virtuales), y si ve Pillow: (comando, hay_pil).
+SONDA = ("from PIL import Image; import io; b = io.BytesIO(); "
+         "Image.new('RGBA', (2, 2)).save(b, 'PNG'); Image.open(io.BytesIO(b.getvalue())).load()")
 
-    PY, si está, manda. Si no, el primero que importe Pillow entre el intérprete del runner y los
-    python3 del PATH, y de cada uno la forma más aislada que lo consiga: con -I, y si el sistema no
-    lo tiene instalado, con -P (que quita el directorio del script del sys.path, pero deja ver el
-    site-packages del usuario, donde suele estar). Sin Pillow en ninguno, el python3 -I de siempre.
+
+def ve_pillow(py):
+    """Si ese intérprete sirve para png_opt: importa PIL y hace su ida y vuelta en PNG.
+
+    `import PIL` pasa también con una instalación a medias o sin PNG; esto es el open/save/load que
+    usa png-opt.py.
+    """
+    return subprocess.run([*py, "-c", SONDA], capture_output=True).returncode == 0
+
+
+def interprete_py():
+    """Con qué corre png_opt (y virtuales), y si sirve para Pillow: (comando, hay_pil).
+
+    PY, si está, manda. Si no, el mismo intérprete que lanza la batería (el python3 de tools/tests.sh,
+    o el del venv si está activado), con lo más aislado que vea Pillow: -I y, si el sistema no lo
+    tiene instalado, -P (quita el directorio del script del sys.path, pero deja ver el site-packages
+    del usuario, donde suele estar). Sin Pillow de ninguna forma, se queda en -I y el aviso lo dice.
     """
     if os.environ.get("PY"):
         py = [os.environ["PY"], "-I"]
-        return py, subprocess.run([*py, "-c", "import PIL"], capture_output=True).returncode == 0
-    vistos = []
-    for exe in (sys.executable, "python3", "python3.12", "python3.11", "python3.13"):
-        ruta = shutil.which(exe) if exe else None
-        if not ruta or ruta in vistos:
-            continue
-        vistos.append(ruta)
-        for modo in (["-I"], ["-P"]):
-            if subprocess.run([ruta, *modo, "-c", "import PIL"], capture_output=True).returncode == 0:
-                return [ruta, *modo], True
-    return ["python3", "-I"], False
+        return py, ve_pillow(py)
+    for modo in ("-I", "-P"):
+        if ve_pillow([sys.executable, modo]):
+            return [sys.executable, modo], True
+    return [sys.executable, "-I"], False
 
 
 def corridas(t, salida):
