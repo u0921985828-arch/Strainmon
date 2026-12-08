@@ -12,9 +12,10 @@ la línea con la que la suite cierra, y el código de salida es 1 si alguna fall
 imprime esa línea o su log trae un ERROR: que no sea el ruido conocido al cerrar (RUIDO); un ERROR:
 callado era un verde falso como el de ciclo y extracciones, que no guardaban ni un PNG. Tampoco pasa si
 da menos comprobaciones que el mínimo de su fila (MINIMO, medido en la corrida del 2026-12-08): así una
-suite que da 0 comprobaciones sale en rojo en vez de verde. Antes de lanzar cada fila se crea la carpeta
-que pide con --salida/--pintar. Con Xvfb van solo las XVFB: con --headless se quedan esperando el primer
-fotograma dibujado y no cierran nunca; sin xvfb-run se saltan con SKIP.
+suite que da 0 comprobaciones sale en rojo en vez de verde. ftue y ciclo, que no cuentan comprobaciones
+en su veredicto, van por sus líneas «OK» y por sus capturas (MINIMO_OK, MINIMO_PNG). Antes de lanzar
+cada fila se crea la carpeta que pide con --salida/--pintar. Con Xvfb van solo las XVFB: con --headless
+se quedan esperando el primer fotograma dibujado y no cierran nunca; sin xvfb-run se saltan con SKIP.
 """
 import os
 import re
@@ -50,9 +51,9 @@ RUIDO = ("were leaked at exit", "still in use at exit", "Unable to load fontconf
 ERROR = re.compile(r"^.*?\b(?:SCRIPT |USER |USER SCRIPT )?ERROR: ", re.M)
 # El mínimo de comprobaciones por fila, medido en la corrida entera del 2026-12-08 (/tmp/todo1: 138 filas
 # sin pantalla y 16 con Xvfb, todas en verde). Por debajo de su mínimo la fila es roja aunque no tenga
-# fallos y no imprima ningún ERROR:: una suite que da 0 comprobaciones ya no pasa por verde. Sin tope
-# quedan economia («en verde»), ftue («68 s · 0 fallos»), ciclo («0 fallos», sus capturas van aparte) y
-# los dos de Python (png_opt y virtuales), que no se corren en las tandas y no dan esa cifra.
+# fallos y no imprima ningún ERROR:: una suite que da 0 comprobaciones ya no pasa por verde. economia («en
+# verde») y los dos de Python (png_opt y virtuales, que no se corren en las tandas) no dan esa cifra: no
+# tienen tope. ftue y ciclo van aparte, por lo que sí dejan (MINIMO_OK y MINIMO_PNG, más abajo).
 MINIMO = {
     "abono_fase": 17, "acceso": 111, "acto2": 31, "acto3": 44, "aparc_bilbao": 85, "arboles_edificios": 27,
     "atrezo": 54, "autos": 76, "bajo": 45, "bajo_pro": 24, "banco_tia": 104, "bilbao": 426, "billar8": 129,
@@ -85,6 +86,12 @@ MINIMO = {
 # «s» (segundos, ftue) no son comprobaciones.
 CIFRA = re.compile(r"^[^:]+: (\d+) ([A-Za-zÁÉÍÓÚáéíóúñ]+)")
 SIN_CIFRA = ("fallos", "diferencias", "cortes", "s")
+# Las filas que no dicen cuántas comprobaciones hacen en su línea final: ftue («68 s · 0 fallos», los s son
+# de una persona) y ciclo («0 fallos»). Su tope va por las líneas «OK     …» del log (138 en ciclo y 14 en
+# ftue, iguales en las tres corridas) y, ciclo además, por sus capturas: su verde falso era pasar los
+# checks sin escribir ni un PNG (0 de 23).
+MINIMO_OK = {"ciclo": 138, "ftue": 14}
+MINIMO_PNG = {"ciclo": 23}
 
 
 SONDA = ("from PIL import Image; import io; b = io.BytesIO(); "
@@ -161,22 +168,40 @@ def corridas(t, salida):
     return [(t, args or [])]
 
 
-def merma(nombre, ver):
-    """Lo que le falta a la línea final para llegar al mínimo de su fila: "" si lo cumple.
+def salida_de(args):
+    """La carpeta que la fila pide con --salida, si la pide (perf la pide como archivo: no cuenta)."""
+    if "--salida" in args:
+        p = Path(args[args.index("--salida") + 1])
+        return p if not p.suffix else None
+    return None
 
-    «Muchas menos» no se adivina: por debajo del mínimo medido, rojo. Y una fila con mínimo que deja de
-dar la cifra también, que es como se escapa una suite que ya no comprueba nada.
+
+def merma(nombre, ver, texto, carpeta, desde):
+    """Lo que le falta a la fila para llegar a su tope: "" si lo cumple.
+
+    Tres medidas, las que deja cada fila: el recuento de su línea final (MINIMO), sus líneas «OK»
+    (MINIMO_OK) y los PNG que acaba de escribir en su carpeta de --salida (MINIMO_PNG, con la fecha para
+    no contar los de una corrida de antes). Por debajo de cualquiera, rojo. «Muchas menos» no se adivina:
+    es el mínimo medido.
     """
+    faltas = []
     minimo = MINIMO.get(nombre)
-    if minimo is None:
-        return ""
-    cifra = CIFRA.match(ver)
-    n = int(cifra.group(1)) if cifra and cifra.group(2) not in SIN_CIFRA else None
-    if n is None:
-        return f"sin cifra de comprobaciones (mínimo {minimo})"
-    if n < minimo:
-        return f"mínimo {minimo} comprobaciones y dio {n}"
-    return ""
+    if minimo is not None:
+        cifra = CIFRA.match(ver)
+        n = int(cifra.group(1)) if cifra and cifra.group(2) not in SIN_CIFRA else None
+        if n is None:
+            faltas.append(f"sin cifra de comprobaciones (mínimo {minimo})")
+        elif n < minimo:
+            faltas.append(f"mínimo {minimo} comprobaciones y dio {n}")
+    if nombre in MINIMO_OK:
+        hechas = sum(1 for l in texto.splitlines() if l.startswith("OK     "))
+        if hechas < MINIMO_OK[nombre]:
+            faltas.append(f"mínimo {MINIMO_OK[nombre]} comprobaciones OK y dio {hechas}")
+    if nombre in MINIMO_PNG:
+        pngs = [p for p in Path(carpeta).glob("*.png") if p.stat().st_mtime >= desde] if carpeta else []
+        if len(pngs) < MINIMO_PNG[nombre]:
+            faltas.append(f"mínimo {MINIMO_PNG[nombre]} PNG y escribió {len(pngs)}")
+    return "; ".join(faltas)
 
 
 def corre(salida, t, nombre, args, grafica):
@@ -188,6 +213,7 @@ def corre(salida, t, nombre, args, grafica):
     if grafica:
         cmd = ["xvfb-run", "-a", "-s", "-screen 0 2600x1700x24", *cmd]
     t0 = time.monotonic()
+    desde = time.time()   # los PNG con esta fecha son los de esta corrida
     with open(log, "w") as f:
         p = subprocess.Popen(cmd, cwd=GODOT, stdout=f, stderr=subprocess.STDOUT, text=True,
                              start_new_session=True)
@@ -208,7 +234,7 @@ def corre(salida, t, nombre, args, grafica):
     ver = ver[-1] if ver else ""
     fallos = CUENTA.search(ver)
     erres = errores(texto)
-    nota = merma(nombre, ver)
+    nota = merma(nombre, ver, texto, salida_de(args), desde)
     if rc == 124:
         estado = "TIMEOUT"
     elif not ver:
