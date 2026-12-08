@@ -8,9 +8,11 @@
   EXIGIR_TODO=1      cuenta como rojo las que se saltan por no haber Xvfb
 
 Cada suite deja su log entero en <salida>/<suite>.log. La tabla final dice estado, suite, segundos y
-la línea con la que la suite cierra, y el código de salida es 1 si alguna falla, se agota su tope o no
-imprime esa línea. Con Xvfb van solo las XVFB: con --headless se quedan esperando el primer fotograma
-dibujado y no cierran nunca; sin xvfb-run se saltan con SKIP.
+la línea con la que la suite cierra, y el código de salida es 1 si alguna falla, se agota su tope, no
+imprime esa línea o su log trae un ERROR: que no sea el ruido conocido al cerrar (RUIDO); un ERROR:
+callado era un verde falso como el de ciclo y extracciones, que no guardaban ni un PNG. Antes de lanzar
+cada fila se crea la carpeta que pide con --salida/--pintar. Con Xvfb van solo las XVFB: con --headless
+se quedan esperando el primer fotograma dibujado y no cierran nunca; sin xvfb-run se saltan con SKIP.
 """
 import os
 import re
@@ -38,6 +40,12 @@ XVFB = ("capturas capturas_ui ciclo dialogo_lineas extracciones luz_carpa lluvia
 ETIQUETA = {"prueba": "C1", "pantallas": "C2 pantallas"}
 # los fallos van tras «fallos», «diferencias» o «cortes»; y las suites que salen con 0 también cuentan
 CUENTA = re.compile(r"[ ,:](\d+) (fallos|diferencias|cortes)")
+# Lo que no dice nada de la suite, medido en la corrida de 154 filas: 142 «ObjectDB instances were leaked
+# at exit» y 7 de cada tipo de RID allocations, 90 «resources still in use at exit» y 365 «Unable to load
+# fontconfig» (esta VM no lo trae y Godot se queda sin fuentes del sistema). Cualquier otro «ERROR:» es
+# rojo, aunque la suite se dé por buena: así salían ciclo y extracciones sin guardar ni un PNG.
+RUIDO = ("were leaked at exit", "still in use at exit", "Unable to load fontconfig")
+ERROR = re.compile(r"^.*?\b(?:SCRIPT |USER |USER SCRIPT )?ERROR: ", re.M)
 
 
 SONDA = ("from PIL import Image; import io; b = io.BytesIO(); "
@@ -70,6 +78,30 @@ def interprete_py():
     return [sys.executable, "-I"], False
 
 
+def crea_salidas(args):
+    """La carpeta que la suite pide con --salida o --pintar, antes de lanzarla.
+
+    Las suites no la crean (ciclo y extracciones acababan con «ERROR: Can't save PNG at path» y cero
+    PNG, y aún así en verde); perf.md es un archivo y se queda como está.
+    """
+    for clave in ("--salida", "--pintar"):
+        if clave in args:
+            p = Path(args[args.index(clave) + 1])
+            if not p.suffix:
+                p.mkdir(parents=True, exist_ok=True)
+
+
+def errores(texto):
+    """Las líneas con ERROR: del log que no son el ruido de la salida, sin repetir."""
+    vistos = []
+    for m in ERROR.finditer(texto):
+        fin = texto.find("\n", m.start())
+        linea = texto[m.start():fin if fin >= 0 else len(texto)].strip()
+        if not any(r in linea for r in RUIDO) and linea not in vistos:
+            vistos.append(linea)
+    return vistos
+
+
 def corridas(t, salida):
     """Las filas de una suite: [(nombre, argumentos que van tras el --script)]."""
     if t == "capturas_ui":   # en los dos idiomas, a la resolución que mira el maquetado
@@ -91,7 +123,8 @@ def corridas(t, salida):
 
 
 def corre(salida, t, nombre, args, grafica):
-    """Corre una fila. Devuelve (estado, segundos, su línea final, el log entero)."""
+    """Corre una fila. Devuelve (estado, segundos, su línea final, el log entero, sus ERROR:)."""
+    crea_salidas(args)
     log = salida / f"{nombre}.log"
     cmd = [G, "--path", ".", *(GRAFICA if grafica else SIN_PANTALLA),
            "--script", f"res://tests/{t}.gd", *args]
@@ -117,15 +150,16 @@ def corre(salida, t, nombre, args, grafica):
     ver = [l for l in texto.splitlines() if l.startswith(etq + ": ")]
     ver = ver[-1] if ver else ""
     fallos = CUENTA.search(ver)
+    erres = errores(texto)
     if rc == 124:
         estado = "TIMEOUT"
     elif not ver:
         estado = "SIN VEREDICTO"
-    elif rc != 0 or (fallos and int(fallos.group(1))):
+    elif rc != 0 or (fallos and int(fallos.group(1))) or erres:
         estado = "FALLO"
     else:
         estado = "OK"
-    return estado, segs, ver, texto
+    return estado, segs, ver, texto, erres
 
 
 def fila(f, ancho=ANCHO):
@@ -162,9 +196,9 @@ def main():
                 (salida / "pp").mkdir(exist_ok=True)
                 for png in (RAIZ / "tools/ref/pantallas").glob("html-p-*.png"):
                     shutil.copy(png, salida / "pp")
-            estado, segs, ver, texto = corre(salida, t, nombre, args, grafica)
+            estado, segs, ver, texto, erres = corre(salida, t, nombre, args, grafica)
             if estado != "OK":
-                avisos = [l for l in texto.splitlines() if l.startswith(("FALLO", "SCRIPT ERROR", "Parse Error"))]
+                avisos = erres or [l for l in texto.splitlines() if l.startswith(("FALLO", "SCRIPT ERROR", "Parse Error"))]
                 for l in (avisos[:3] or [l for l in texto.splitlines() if l.strip()][-2:]):
                     print("       " + l)
             anota(estado, nombre, segs, ver)

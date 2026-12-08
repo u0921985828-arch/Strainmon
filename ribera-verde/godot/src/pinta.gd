@@ -416,6 +416,8 @@ func _img(im: Image, x: float, y: float, mod := Color.WHITE) -> void:
 		var o: Image = im if im.get_format() == Image.FORMAT_RGBA8 else _rgba(im)
 		_capt.blend_rect(o, Rect2i(0, 0, o.get_width(), o.get_height()), Vector2i(roundi(x), roundi(y)) - _capt_o)
 		return
+	if seco:
+		return
 	if alfa < 1.0:
 		mod.a *= alfa
 	Atlas.dibuja(L, im, Rect2(x, y, im.get_width(), im.get_height()), null, mod)
@@ -426,6 +428,8 @@ func _rect(x: float, y: float, w: float, h: float, c: Color) -> void:
 			var q := Image.create(roundi(w), roundi(h), false, Image.FORMAT_RGBA8)
 			q.fill(c)
 			_capt.blend_rect(q, Rect2i(0, 0, q.get_width(), q.get_height()), Vector2i(roundi(x), roundi(y)) - _capt_o)
+			return
+		if seco:
 			return
 		if alfa < 1.0:
 			c.a *= alfa
@@ -439,6 +443,9 @@ const TAPA_PIES := 4   # lo vio el usuario: el seto de la fila de abajo, que aso
 						# cuadro translúcido; lo que solo roza las últimas filas (los pies, las ruedas) no tapa
 const TAPA_FILA := 4   # bajando junto a un mueble, en los últimos 4 px antes de su fila se encendía 1-2 fotogramas y se apagaba al pasar
 var alfa := 1.0
+# la prueba del tapado (tests/tapa_mapas.gd) llama a _arte_obj para llenar _tapa_reg, fuera de la señal draw de
+# una capa: Godot rechaza ese dibujo con un ERROR (383 líneas) y la prueba salía en verde. Con seco, solo cuenta.
+var seco := false
 
 func caja_pj() -> Rect2i:   # el cuerpo del protagonista en la pantalla (sus pies en px + 8, py + 15, como en _pj)
 	var P: Dictionary = J.P

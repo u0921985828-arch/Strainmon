@@ -42,6 +42,7 @@ func _corre() -> void:
 	J.queued.clear()
 	J.pending.clear()
 	var Pn = J.pintor
+	Pn.seco = true   # solo lo calculado: pintar aquí, fuera de la señal draw de una capa, Godot lo apunta como ERROR (383)
 	var tot_par := 0
 	var tot_flk := 0
 	var tot_corto := 0
