@@ -2,7 +2,8 @@
 """Todas las suites de godot/tests, con veredicto propio.
 
   G=/ruta/godot tools/tests.sh [salida] [suite...]
-  PY=/ruta/python3   intérprete de las dos comprobaciones de Python (png_opt necesita Pillow)
+  PY=/ruta/python3   intérprete de las dos comprobaciones de Python; sin PY, el primero que vea Pillow
+                     (png_opt lo necesita) entre el del runner y los python3 del PATH
   TOPE=900           segundos por suite
   EXIGIR_TODO=1      cuenta como rojo las que se saltan por no haber Xvfb
 
@@ -24,7 +25,6 @@ RAIZ = Path(__file__).resolve().parent.parent
 GODOT = RAIZ / "godot"
 G = os.environ.get("G", "/home/user/godot-bin/Godot_v4.7-stable_linux.x86_64")
 TOPE = int(os.environ.get("TOPE", "900"))
-PY = os.environ.get("PY", "python3")
 EXIGIR = os.environ.get("EXIGIR_TODO") == "1"
 GRAFICA = ["--rendering-driver", "opengl3", "--audio-driver", "Dummy"]
 SIN_PANTALLA = ["--headless", "--audio-driver", "Dummy"]
@@ -38,6 +38,29 @@ XVFB = ("capturas capturas_ui ciclo dialogo_lineas extracciones luz_carpa lluvia
 ETIQUETA = {"prueba": "C1", "pantallas": "C2 pantallas"}
 # los fallos van tras «fallos», «diferencias» o «cortes»; y las suites que salen con 0 también cuentan
 CUENTA = re.compile(r"[ ,:](\d+) (fallos|diferencias|cortes)")
+
+
+def interprete_py():
+    """Con qué corre png_opt (y virtuales), y si ve Pillow: (comando, hay_pil).
+
+    PY, si está, manda. Si no, el primero que importe Pillow entre el intérprete del runner y los
+    python3 del PATH, y de cada uno la forma más aislada que lo consiga: con -I, y si el sistema no
+    lo tiene instalado, con -P (que quita el directorio del script del sys.path, pero deja ver el
+    site-packages del usuario, donde suele estar). Sin Pillow en ninguno, el python3 -I de siempre.
+    """
+    if os.environ.get("PY"):
+        py = [os.environ["PY"], "-I"]
+        return py, subprocess.run([*py, "-c", "import PIL"], capture_output=True).returncode == 0
+    vistos = []
+    for exe in (sys.executable, "python3", "python3.12", "python3.11", "python3.13"):
+        ruta = shutil.which(exe) if exe else None
+        if not ruta or ruta in vistos:
+            continue
+        vistos.append(ruta)
+        for modo in (["-I"], ["-P"]):
+            if subprocess.run([ruta, *modo, "-c", "import PIL"], capture_output=True).returncode == 0:
+                return [ruta, *modo], True
+    return ["python3", "-I"], False
 
 
 def corridas(t, salida):
@@ -139,12 +162,14 @@ def main():
                     print("       " + l)
             anota(estado, nombre, segs, ver)
 
+    py, hay_pil = interprete_py()
+    print(f"python de png_opt y virtuales: {' '.join(py)}{'' if hay_pil else ' · sin Pillow'}", flush=True)
     for nombre, script, args in (("png_opt", "tools/png-opt.py", ["--check", "godot/arte"]),
                                  ("virtuales", "tools/virtuales.py", ["--check"])):
         if solo and nombre not in solo:
             continue
         t0 = time.monotonic()
-        p = subprocess.run([PY, "-I", script, *args], cwd=RAIZ, capture_output=True, text=True)
+        p = subprocess.run([*py, script, *args], cwd=RAIZ, capture_output=True, text=True)
         (salida / f"{nombre}.log").write_text(p.stdout + p.stderr)
         lineas = (p.stdout + p.stderr).strip().splitlines()
         anota("OK" if p.returncode == 0 else "FALLO", nombre, round(time.monotonic() - t0),
