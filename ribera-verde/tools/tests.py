@@ -5,6 +5,8 @@
   PY=/ruta/python3   intérprete de las dos comprobaciones de Python; sin PY, el que lanza la batería,
                      con -I o -P según haga falta para ver Pillow (png_opt lo necesita)
   TOPE=900           segundos por suite
+  PARALELO=4         filas a la vez (por defecto, los núcleos de la máquina); cada suite corre entera
+                     y sus filas seguidas, que capui-es y capui-en comparten la partida de user://
   EXIGIR_TODO=1      cuenta como rojo las que se saltan por no haber Xvfb
 
 Cada suite deja su log entero en <salida>/<suite>.log. La tabla final dice estado, suite, segundos y
@@ -23,6 +25,7 @@ import shutil
 import signal
 import subprocess
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -30,6 +33,10 @@ RAIZ = Path(__file__).resolve().parent.parent
 GODOT = RAIZ / "godot"
 G = os.environ.get("G", "/home/user/godot-bin/Godot_v4.7-stable_linux.x86_64")
 TOPE = int(os.environ.get("TOPE", "900"))
+# Filas a la vez. Las suites se reparten por tandas de PARALELO y cada tanda espera a la anterior, así el
+# orden de la tabla es el de siempre. Una tanda son suites enteras: las dos filas de capturas_ui van
+# seguidas porque escriben la misma partida de user://. PARALELO=1 es la corrida de una en una.
+PARALELO = max(1, int(os.environ.get("PARALELO") or (os.cpu_count() or 1)))
 EXIGIR = os.environ.get("EXIGIR_TODO") == "1"
 GRAFICA = ["--rendering-driver", "opengl3", "--audio-driver", "Dummy"]
 SIN_PANTALLA = ["--headless", "--audio-driver", "Dummy"]
@@ -204,14 +211,20 @@ def merma(nombre, ver, texto, carpeta, desde):
     return "; ".join(faltas)
 
 
-def corre(salida, t, nombre, args, grafica):
-    """Corre una fila: (estado, segundos, su línea final, el log entero, sus ERROR:, su merma)."""
+def corre(salida, t, nombre, args, grafica, ranura=0):
+    """Corre una fila: (estado, segundos, su línea final, el log entero, sus ERROR:, su merma).
+
+    Con pantalla, cada ranura de la tanda pide su número de display (xvfb-run -a -n 130, 140…) para que
+    dos filas a la vez no se cojan el mismo X y una mate el servidor de la otra, que era el fallo de
+    ciclo, obj_cache, perf y suelo_cache con «X connection to :90 broken».
+    """
     crea_salidas(args)
     log = salida / f"{nombre}.log"
     cmd = [G, "--path", ".", *(GRAFICA if grafica else SIN_PANTALLA),
            "--script", f"res://tests/{t}.gd", *args]
     if grafica:
-        cmd = ["xvfb-run", "-a", "-s", "-screen 0 2600x1700x24", *cmd]
+        cmd = ["xvfb-run", "-a", "-n", str(130 + 10 * ranura),
+               "-s", "-screen 0 2600x1700x24", *cmd]
     t0 = time.monotonic()
     desde = time.time()   # los PNG con esta fecha son los de esta corrida
     with open(log, "w") as f:
@@ -258,38 +271,65 @@ def main():
     salida.mkdir(parents=True, exist_ok=True)
     suites = sorted(p.stem for p in (GODOT / "tests").glob("*.gd"))
     hay_x = shutil.which("xvfb-run") is not None
-    filas, rojo, ini = [], 0, time.monotonic()
+    ini = time.monotonic()
+    cerrojo = threading.Lock()
 
-    def anota(estado, nombre, segs, ver, pesa=None):
+    # Un trabajo por suite (sus filas, seguidas y en orden) y las suites de PARALELO en PARALELO. Cada
+    # fila escribe su propio log y su propia carpeta de salida, así que no se pisan; el resultado va a su
+    # hueco de la lista y la tabla y el resumen salen en el orden de siempre.
+    trabajos = [(t, t in XVFB, corridas(t, salida)) for t in suites if not solo or t in solo]
+    huecos, n = [], 0
+    for _, _, cocina in trabajos:
+        huecos.append(list(range(n, n + len(cocina))))
+        n += len(cocina)
+    hechas = [None] * n
+    rojo = 0
+
+    def anota(i, estado, nombre, segs, ver, pesa=None):
         nonlocal rojo
-        filas.append((estado, nombre, segs, ver))
+        hechas[i] = (estado, nombre, segs, ver)
         if (estado != "OK") if pesa is None else pesa:
             rojo += 1
-        print(fila(filas[-1]), flush=True)
+        print(fila(hechas[i]), flush=True)
 
-    for t in suites:
-        if solo and t not in solo:
-            continue
-        grafica = t in XVFB
-        for nombre, args in corridas(t, salida):
-            if grafica and not hay_x:
-                print(f"SKIP   {nombre} · pide pantalla y no hay xvfb-run")
-                anota("SKIP", nombre, 0, "sin xvfb-run", pesa=EXIGIR)
-                continue
-            if t == "pantallas":
-                (salida / "pp").mkdir(exist_ok=True)
-                for png in (RAIZ / "tools/ref/pantallas").glob("html-p-*.png"):
-                    shutil.copy(png, salida / "pp")
-            estado, segs, ver, texto, erres, nota = corre(salida, t, nombre, args, grafica)
+    def corre_fila(t, grafica, nombre, args, i, ranura):
+        """Una fila, con el cerrojo solo para apuntarla y para escribir la consola."""
+        if grafica and not hay_x:
+            with cerrojo:
+                print(f"SKIP   {nombre} · pide pantalla y no hay xvfb-run", flush=True)
+                anota(i, "SKIP", nombre, 0, "sin xvfb-run", pesa=EXIGIR)
+            return
+        if t == "pantallas":
+            (salida / "pp").mkdir(exist_ok=True)
+            for png in (RAIZ / "tools/ref/pantallas").glob("html-p-*.png"):
+                shutil.copy(png, salida / "pp")
+        estado, segs, ver, texto, erres, nota = corre(salida, t, nombre, args, grafica, ranura)
+        with cerrojo:
             if estado != "OK":
                 avisos = ([nota] if nota else erres) or [
                     l for l in texto.splitlines() if l.startswith(("FALLO", "SCRIPT ERROR", "Parse Error"))]
                 for l in (avisos[:3] or [l for l in texto.splitlines() if l.strip()][-2:]):
-                    print("       " + l)
-            anota(estado, nombre, segs, ver)
+                    print("       " + l, flush=True)
+            anota(i, estado, nombre, segs, ver)
+
+    def corre_trabajo(t, grafica, cocina, idxs, ranura):
+        for (nombre, args), i in zip(cocina, idxs):
+            corre_fila(t, grafica, nombre, args, i, ranura)
+
+    tandas = (len(trabajos) + PARALELO - 1) // PARALELO
+    for k in range(0, len(trabajos), PARALELO):
+        tanda = trabajos[k:k + PARALELO]
+        print(f"[tanda {k // PARALELO + 1} de {tandas}] " + ", ".join(t for t, _, _ in tanda), flush=True)
+        hilos = [threading.Thread(target=corre_trabajo, args=(t, g, c, huecos[k + j], j), daemon=True)
+                 for j, (t, g, c) in enumerate(tanda)]
+        for h in hilos:
+            h.start()
+        for h in hilos:
+            h.join()
 
     py, hay_pil = interprete_py()
     print(f"python de png_opt y virtuales: {' '.join(py)}{'' if hay_pil else ' · sin Pillow'}", flush=True)
+    extra = []
     for nombre, script, args in (("png_opt", "tools/png-opt.py", ["--check", "godot/arte"]),
                                  ("virtuales", "tools/virtuales.py", ["--check"])):
         if solo and nombre not in solo:
@@ -298,8 +338,12 @@ def main():
         p = subprocess.run([*py, script, *args], cwd=RAIZ, capture_output=True, text=True)
         (salida / f"{nombre}.log").write_text(p.stdout + p.stderr)
         lineas = (p.stdout + p.stderr).strip().splitlines()
-        anota("OK" if p.returncode == 0 else "FALLO", nombre, round(time.monotonic() - t0),
-              lineas[-1] if lineas else "")
+        extra.append(("OK" if p.returncode == 0 else "FALLO", nombre, round(time.monotonic() - t0),
+                      lineas[-1] if lineas else ""))
+        if extra[-1][0] != "OK":
+            rojo += 1
+        print(fila(extra[-1]), flush=True)
+    filas = hechas + extra
 
     if solo and not filas:
         print(f"no ha casado ninguna suite con «{' '.join(sorted(solo))}»")
