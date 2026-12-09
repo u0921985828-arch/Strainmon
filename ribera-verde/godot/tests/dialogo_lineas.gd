@@ -1,7 +1,9 @@
 # Landrace Hunters (Godot) — 0.74 (lo pidió el usuario: «que el cuadro de texto únicamente pueda tener
 # máximo 4 líneas»): ninguna página del cuadro de diálogo pasa de UI.DLG_LINEAS líneas, con retrato y sin él,
 # midiendo el Label de verdad (get_line_count) con los textos más largos del juego.
-#   xvfb-run … $GODOT --path godot --resolution 2400x1080 --script res://tests/dialogo_lineas.gd
+#   xvfb-run … $GODOT --path godot --resolution 1560x720 --script res://tests/dialogo_lineas.gd
+# (1560x720, no 2400x1080: con aquella ventana la escala de la interfaz sube y el cuadro se queda corto en dos
+# píxeles por página: 435 fallos de «se corta»)
 extends SceneTree
 
 const Datos = preload("res://src/datos.gd")

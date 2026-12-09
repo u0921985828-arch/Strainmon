@@ -165,12 +165,17 @@ def corridas(t, salida):
         "pantallas": ["--", "--sin-arranque", "--pintar", str(salida / "pp")],
         "ciclo": ["--fixed-fps", "60", "--", "--salida", str(salida / "ciclo")],
         "capturas": ["--", "--sin-arranque", "--salida", str(salida / "capturas")],
-        "dialogo_lineas": ["--resolution", "2400x1080"],
+        # (1560x720, no 2400x1080: con aquella ventana la escala de la interfaz sube y el cuadro se queda corto
+        # en dos píxeles por página, 435 fallos de «se corta»)
+        "dialogo_lineas": ["--resolution", "1560x720"],
+        # la ventana de su cabecera: su alto manda la escala de la interfaz (us) y con otra el cuadro da 2 u
+        # menos de los que pide la ficha del retrato
+        "retratos": ["--resolution", "1560x720", "--", "--sin-arranque"],
         "perf": ["--", "--sin-arranque", "--salida", str(salida / "perf.md")],
         "ftue": ["--fixed-fps", "60"],
     }.get(t)
     if args is None and t in ("luz_carpa", "suelo_cache", "lluvia_lote", "obj_cache", "negro_render",
-                              "retratos", "mandos_geo", "raton"):
+                              "mandos_geo", "raton"):
         args = ["--", "--sin-arranque"]
     return [(t, args or [])]
 

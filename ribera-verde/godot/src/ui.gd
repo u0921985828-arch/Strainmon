@@ -1752,7 +1752,9 @@ const SAL_AIRE := 2.0
 # lo que el saliente se mete en el cuadro: justo el canto de arriba (2 u de línea y 1,5 de filete), para
 # que cada capa del saliente acabe en la fila de su igual del cuadro y la unión quede de 90°, sin escalón
 const SAL_PIE := 3.5
-const SAL_SUBE := 8.0   # lo que el cuadro se estira para que el busto quepa entero, en vez de asomar en un escalón
+const SAL_SUBE := 12.0   # lo que el cuadro se estira para que el busto quepa entero, en vez de asomar en un escalón
+# (12 desde la 0.85: con 8, una página a medias que dejaba el cuadro 11 u por debajo de la ficha lo hacía asomar
+# 5 u por arriba, justo el aire que el usuario no quería; la ficha mide 78 u, así que 12 sigue siendo «poco»)
 const RETRATO_M := SAL_CANTO + SAL_AIRE
 
 # el ancho del retrato en u: el del busto (64) o RETRATO_W el dibujado
@@ -2326,7 +2328,9 @@ func _coloca() -> void:
 			# anclada al pie, redondeando como siempre; centrada, con floorf, para que el u que sobra de un hueco
 			# impar caiga debajo del busto y no encima (lo dijo el usuario: el aire de encima es lo que queda mal)
 			var y_r: float = (y_pie - dlg.position.y) / us
-			y_r = roundf(y_r) if y_pie <= y_cen else floorf((y_cen - dlg.position.y) / us)
+			# (0.85: centrada, al píxel más cercano; con floorf el medio u de un hueco impar caía entero debajo y en
+			# inglés, con una línea más, la ficha quedaba 1,7 u baja: el aire de arriba y el de abajo, a la par)
+			y_r = roundf(y_r) if y_pie <= y_cen else roundf((y_cen - dlg.position.y) / us)
 			retrato.position = Vector2(dlg.position.x + (RETRATO_M + 1) * us, dlg.position.y + y_r * us)
 			var sm := StyleBoxFlat.new()
 			sm.bg_color = Retrato.FONDO
