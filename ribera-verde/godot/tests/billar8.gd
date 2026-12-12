@@ -328,10 +328,11 @@ func _corre() -> void:
 			var esperada: Vector2 = V.b[0].p - Vector2.from_angle(.2) * (B8.R + 3.0 + 12.0 * .6)
 			chk(tip.distance_to(esperada) < 2.0, "%s: la punta del taco en su sitio (%.1f px)" % [fase, tip.distance_to(esperada)])
 	# 6b · los sprites de las bolas: el atlas, rodar y caer
-	chk(B8.carga_bolas() and B8.BOLAS.get_size() == Vector2i(67 * 5, 16 * 5), "el atlas de las bolas: %s" % [B8.BOLAS.get_size() if B8.BOLAS else null])
+	var cb := int(B8.BOLAS_J.c) if B8.BOLAS_J.has("c") else 7   # la celda de cada bola (7: la bola de 5 px y 1 px de aire por lado)
+	chk(B8.carga_bolas() and B8.BOLAS.get_size() == Vector2i(67 * cb, 16 * cb), "el atlas de las bolas: %s" % [B8.BOLAS.get_size() if B8.BOLAS else null])
 	var hay := 0
 	for n in 16:   # cada bola, de su color: el píxel del centro no es transparente y las lisas no son blancas
-		var px := B8.BOLAS.get_pixel(2, n * 5 + 2)
+		var px := B8.BOLAS.get_pixel(cb >> 1, n * cb + (cb >> 1) + (1 if n == 8 else 0))   # la negra lleva el punto blanco en el centro: se mira un píxel más abajo
 		if px.a > .9 and (n == 0 or n >= 9 or (px.v < .25 if n == 8 else px.s > .3)):
 			hay += 1
 	chk(hay == 16, "las 16 bolas en el atlas, cada una de su color: %d" % hay)
@@ -415,6 +416,24 @@ func _corre() -> void:
 	var dif := float(S.money) - din
 	chk(dif == 20 or dif == -20 or dif == 0, "se paga la apuesta (%s)" % dif)
 	chk(int(S.billar.puerto.n) == 1 and J.MESA8 == null, "una partida del día, y la mesa se quita")
+	# 8a · cada uno con su carácter: saluda, propone la apuesta según cómo te va con él y apunta la cuenta
+	chk(log_tiene("Con la marea baja"), "Ander saluda a su manera")
+	chk(int(S.billar.puerto.get("g", 0)) + int(S.billar.puerto.get("p", 0)) == 1, "la cuenta con él: %s" % [S.billar.puerto])
+	var pp: int = int(J.billar_propuesta("puerto"))
+	chk(pp > 0 and pp <= int(D.BILLAR.cal.tope.puerto) and pp <= int(S.money), "lo que propone: %d" % pp)
+	S.billar.puerto = {"d": S.day, "n": 0, "g": 4, "p": 0}
+	var pmas: int = int(J.billar_propuesta("puerto"))
+	S.billar.puerto = {"d": S.day, "n": 0, "g": 0, "p": 4}
+	var pmenos: int = int(J.billar_propuesta("puerto"))
+	chk(pmas > pmenos, "propone más si le has ganado: %d > %d" % [pmas, pmenos])
+	S.billar.puerto = {"d": S.day, "n": 0, "g": 0, "p": 0}
+	S.money = 15.0
+	MENUS.clear()
+	QUIERO = ["Dinero", "Nada"]
+	chk(corre(func(): await J.talk_billar("puerto")), "con poco dinero")
+	var m1: Array = MENUS[1] if MENUS.size() > 1 else []
+	chk(m1.has("A 10 €") and not m1.has("A 20 €"), "no ofrece más de lo que llevas: %s" % [m1])
+	S.money = 500.0
 	chk(log_tiene("Mesa abierta"), "pregunta con la mesa abierta")
 	# dejarla es perderla
 	J.gancho_billar8 = func(_W): return null

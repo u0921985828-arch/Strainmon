@@ -706,7 +706,8 @@ static func _sombra(o: Array, cx: int, cy: int) -> void:
 
 static func _bola_d(o: Array, cx: int, cy: int, d: Dictionary, clip: Rect2i) -> void:
 	if carga_bolas():
-		o.append(["@", BOLAS, cx - 2, cy - 2, clip, celda_bola(d)])
+		var c := int(BOLAS_J.c)   # la celda lleva 1 px de aire por lado (la bola, de 5 px, con su borde suave)
+		o.append(["@", BOLAS, cx - (c >> 1), cy - (c >> 1), clip, celda_bola(d)])
 	else:
 		_bola(o, cx, cy, d.n)
 
@@ -788,7 +789,8 @@ static func rects(V: Dictionary, sw: int, sh: int, now: float) -> Array:
 			if t.distance_to(c.p) < tp.distance_to(c.p):
 				tp = t
 		var p: Vector2 = c.p.lerp(tp, minf(1.0, k * 2))
-		o.append(["@", BOLAS, x0 + roundi(p.x) - 2, y0 + roundi(p.y) - 2, clip, celda_caida(int(c.n), mini(2, int(k * 3)))])
+		var cc := int(BOLAS_J.c)
+		o.append(["@", BOLAS, x0 + roundi(p.x) - (cc >> 1), y0 + roundi(p.y) - (cc >> 1), clip, celda_caida(int(c.n), mini(2, int(k * 3)))])
 	for d in b:
 		if d.en and d.n != 0:
 			_bola_d(o, x0 + roundi(d.p.x), y0 + roundi(d.p.y), d, clip)
@@ -823,13 +825,19 @@ static func rects(V: Dictionary, sw: int, sh: int, now: float) -> Array:
 	var bx := x0 - BANDA - 9
 	var bh := int(H) + 8
 	if bx >= 2:
-		o.append([bx - 1, y0 - 5, 7, bh + 2, "#26262e"])
-		o.append([bx, y0 - 4, 5, bh, "#3a3446"])
+		# la barra de la fuerza: marco con su filo, carril hundido, la carga con su luz y las marcas de un cuarto
+		o.append([bx - 2, y0 - 6, 9, bh + 4, "#14141a"])
+		o.append([bx - 1, y0 - 5, 7, bh + 2, "#3a3a48"])
+		o.append([bx, y0 - 4, 5, bh, "#1c1c24"])
 		var fh := roundi(float(V.f) * bh)
-		o.append([bx, y0 - 4 + bh - fh, 5, fh, "#58d080" if V.f < .8 else "#e0b84a" if V.f < .95 else "#e04040"])
-		if V.has("efe"):   # con CAL (venta.gd _b8_tuyo): las marcas de un cuarto, la del último tiro y el efecto de la blanca
-			for k in [1, 2, 3]:
-				o.append([bx - 2, y0 - 4 + bh - roundi(bh * k / 4.0), 2, 1, "#a0a0a8" if k != 2 else "#f8f8f0"])
+		var fc: String = "#58d080" if V.f < .8 else "#e0b84a" if V.f < .95 else "#e04040"
+		o.append([bx, y0 - 4 + bh - fh, 5, fh, fc])
+		if fh > 0:
+			o.append([bx, y0 - 4 + bh - fh, 5, 1, "rgba(255,255,255,0.55)"])   # el filo de la carga
+			o.append([bx + 1, y0 - 4 + bh - fh + 1, 1, maxi(0, fh - 1), "rgba(255,255,255,0.18)"])   # su brillo
+		for k in [1, 2, 3]:
+			o.append([bx - 2, y0 - 4 + bh - roundi(bh * k / 4.0), 2, 1, "#f8f8f0" if k == 2 else "#7a7a88"])
+		if V.has("efe"):   # con CAL (venta.gd _b8_tuyo): la marca del último tiro y el efecto de la blanca
 			if V.has("fza"):
 				o.append([bx, y0 - 4 + bh - roundi(float(V.fza) * bh), 5, 1, "#f8f8f0"])
 			var ey := y0 + bh + 2   # la blanca de frente, con el punto donde le da el taco
@@ -847,8 +855,13 @@ static func rects(V: Dictionary, sw: int, sh: int, now: float) -> Array:
 			if d.n != 0 and d.n != 8 and (de_grupo(d.n, g) if g != "" else false):
 				L.append(d)
 		var xx: int = x0 + 3 if q == 0 else x0 + int(W) - 3 - 7 * 8
-		if q == V.turno and int(now / 400) % 2 == 0 and fase != "rueda":
-			o.append([xx - 3, yb - 3, 7 * 8 + 1, 7, "rgba(255,255,255,0.18)"])
+		# el panel de cada uno, con su filo; el que tira, encendido
+		var act: bool = q == V.turno and fase != "rueda"
+		o.append([xx - 5, yb - 5, 7 * 8 + 4, 11, "rgba(0,0,0,0.45)"])
+		o.append([xx - 5, yb - 5, 7 * 8 + 4, 1, "rgba(255,255,255,0.22)" if act else "rgba(255,255,255,0.08)"])
+		o.append([xx - 5, yb + 5, 7 * 8 + 4, 1, "rgba(0,0,0,0.35)"])
+		if act and int(now / 400) % 2 == 0:
+			o.append([xx - 5, yb - 5, 7 * 8 + 4, 11, "rgba(255,255,255,0.10)"])
 		for i in L.size():
 			if L[i].en:
 				_bola_n(o, xx + 3 + i * 7, yb, L[i].n, clip)
