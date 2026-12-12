@@ -1,3 +1,167 @@
+## 1.61.1 · El título, sin mandos y con START y SONIDO centrados
+
+- **El título, más despejado** (lo pidió el usuario: «está todo muy apelotonado… quitaría los controles, que sea táctil»): en
+  el título ya no se pintan la cruceta ni A/B; START y SONIDO van uno al lado del otro, centrados bajo el lema y encima del
+  aviso, y el menú del título se coloca por debajo de esa fila (`mandos_titulo`, `en_titulo` y `tit_fila` en `ui.gd`). Al
+  entrar al juego, cada mando vuelve a su sitio.
+- Se va el «PULSA START» que parpadeaba abajo: el botón está a la vista.
+- **El menú del título cabe en cualquier pantalla** (lo pidió el usuario: «CRÉDITOS se sale de la pantalla» a 2340×1080):
+  con `Datos.CAL` la separación de las filas es 0, pero el alto se repartía descontando `TIT_SEP` de más, así que el menú
+  medía 340 px en un hueco de 240 y CRÉDITOS acababa 70 px fuera de la escena. Ahora la fila se reparte el hueco de verdad
+  (`_menu_titulo`), la pastilla baja con ella y, si aun así no cabe, el bloque entero sube sobre el cielo (`_tit_cabe`,
+  `_tit_fila_pon`): la escena mide 180 u y el lienzo del título 160. Medido: a 1080p el menú acaba en 960 con el fondo en
+  960; a 4K, en 2028 con 2028.
+- **START, SONIDO y el lema, con más contraste** (lo pidió el usuario): el relleno de START, MÓVIL y SONIDO pasa a casi
+  negro y opaco (alfa 0,9) con el canto blanco a 0,8, y el lema, a `#eaffee` con contorno oscuro simétrico. Medido en los
+  píxeles: canto/relleno 17,5:1 a 1080p y 17,3:1 a 4K; el lema sobre su contorno, 19,9:1 y 18,8:1 (antes, 3,3:1 sobre la hierba).
+- **`tests/titulo_ui.gd` a 960×540, 1080p y a 4K** (`tools/tests.py` lanza las tres filas, `titulo_ui-540`,
+  `titulo_ui-1080` y `titulo_ui-4k`, y Xvfb se abre al tamaño de la ventana que pide la fila): además del centrado, mide
+  que el menú no se sale por abajo ni se sube encima de START y SONIDO, que el rótulo está dentro de la escena y el
+  contraste de START y del lema. 0 fallos en 720p, 960×540 (el menú acaba en 444 con el fondo en 444, y el canto de START
+  queda a 14,1:1), 1080p y 4K. El contorno del lema ahora es una sola pasada centrada (1.61.2).
+
+## 1.61.0 · El día se guarda solo, y la partida dañada se recupera
+
+- **Autoguardado al cambiar de día** (lo pidió el usuario: «evita que un jugador pierda una tarde de cultivo»). `new_day()`
+  llama a `autoguarda()` (`juego.gd`) al final, con el mismo guardado de siempre: a un `.tmp`, se relee entero y se cambia de
+  nombre, y la anterior pasa a `.bak`. En las pruebas (`oraculo`) no escribe: cada suite mira su propio archivo.
+- **La partida dañada se recupera y se dice.** `load_save()` deja en `aviso_carga` qué pasó: `bak` (la principal no valía y
+  se ha cargado la copia anterior), `arreglada` (venía de otra versión y `repara_partida` la ha dejado válida) o `rota` (no hay
+  nada que leer). El título lo cuenta una vez, antes del menú (`aviso_carga_txt`), en vez de empezar de cero en silencio. Un
+  JSON cortado, que antes se saltaba sin copia, también queda en `partida.rota.json`.
+- **El inglés, completo** (lo pidió el usuario: «completá el inglés de las 957 cadenas que faltan»): en `strings.csv` no
+  queda ninguna fila sin la tercera columna. Eran 511 (el CSV tiene campos con saltos de línea y el recuento por líneas daba
+  957): 78 son texto que se ve y se ha traducido uno a uno (el aviso de privacidad, la reforma de KAIA, el dispensario, el
+  camarote, la acidez y el abono, la prensa, el Ice Hash, las notas de los locales, los tres avisos de la partida guardada…) y
+  433 son identificadores de sprites, mapas y flags (`BANCO_TIA`, `floorC`, `neonH`…) que en inglés se quedan igual. Los
+  marcadores `{n}`, `%s` y `%.1f` siguen intactos en cada fila; `i18n.py faltan` da 0.
+- **Pruebas:** `tests/autoguardado.gd`, 17 comprobaciones, 0 fallos (el día nuevo guardado con su día y su hora; con `oraculo`
+  no escribe; la `.bak` cuando la principal está dañada; la de otra versión arreglada; sin nada que leer, la copia y el aviso;
+  la buena, sin aviso). `saltar` 25/0, `copia` 9/0, `reloj` 17/0, `calendario` 56/0, `tienda` 47/0 y `retencion` 45/0.
+  Batería entera con Xvfb: 160 filas, 0 fallos (incluidas `capui-es` y `capui-en`, 12 pantallas y 0 cortes cada una, y
+  `dialogo_lineas`, 638 páginas).
+
+## 1.60.0 · Cada club con su planta, y un ascensor de verdad
+
+- **Las 258 fuentes del arte, en carpetas por categoría** (lo pidió el usuario: «movéme las 258 fuentes de art/procesado a
+  subcarpetas por categoría, actualizá las referencias y pasá la batería»). `art/procesado/<grupo>` pasa a
+  `art/procesado/<categoría>/<grupo>` con las mismas nueve categorías del catálogo (personajes 39, cultivo 24, edificios 84,
+  interiores 52, tiles 18, objetos 18, fondos 3, ui 8, vfx 12), sin renombrar ningún grupo ni tocar el atlas. El mapa queda
+  en `art/procesado/categorias.json` y lo leen `tools/sprites/procesado.py` (las herramientas de Python) y
+  `tools/sprites/procesar.js` (el atlas, que sigue usando la clave `<grupo>/<sprite>/<dir>/<NN>` sin la categoría).
+  `tools/ordena_arte.py --comprobar` dice si algo quedó suelto; hoy, 0. Las referencias de las 25 herramientas están al día
+  (literales y las que reciben el grupo por variable).
+- **El ascensor del Ensanche tenía su fotograma en el atlas pero no su fuente**: al reconstruir el atlas desde
+  `art/procesado` desaparecía (`ocio-alto/ascensorP`). Se recuperó del atlas a
+  `art/procesado/interiores/ocio-alto/ascensorP/unica/00.png`; el atlas reconstruido ya da los mismos 3.049 fotogramas y las
+  mismas claves.
+- **`obj:ascensorP`, declarado en el manifiesto** (lo pidió el usuario: «arreglá el aviso del manifiesto… añadilo y comprobá
+  que el cubre reconstruido sale entero»). `ocio-alto` de `art/manifest.json` lo añade a su `cubre` (con su `ajuste_por_sprite`
+  en `exacto`, como `humidor` y `papelE`) y `ascensorP` entra en los `objetos` de `art/inventario.json`, que es de donde
+  `validar.js` saca la cobertura; `tools/sprites/referencias.js` lo añade también al inventario que genera, porque lo pone
+  `montar_accesos` en los clubs y no está en `MAPS` al cargar. El atlas reconstruido en un directorio aparte sale entero: los
+  mismos 3.049 fotogramas, los mismos `anims` y `celdas`, y el `cubre` igual al de `godot/arte/atlas.json` (1.202 nombres,
+  `obj:ascensorP` → `ocio-alto` incluido). `validar.js` da las mismas 970 marcas de antes del cambio (la cobertura del
+  inventario está desfasada desde antes; ninguna es del ascensor): 0 nuevas.
+- **Pruebas:** la batería entera, 157 filas, en verde (0 fallos), y el atlas reconstruido en un directorio aparte con las
+  mismas 3.049 claves que `godot/arte/atlas.json`.
+
+- **El catálogo del arte, ordenado por categoría y nombre** (lo pidió el usuario: «ordenar todos los tiles, todas las
+  imágenes, todos los recursos por carpetas, pero por nombres… para poder mejorarlos en calidad, nitidez y detalle»).
+  `tools/catalogo_assets.py` lee `godot/arte/atlas.json` y clasifica sus 258 celdas y 3.049 fotogramas en diez
+  categorías —personajes (39 celdas), cultivo (24), edificios (84), interiores (52), suelos y tiles (18), objetos (18),
+  fondos (3), interfaz (8), efectos (12) y otros (0)—, sin tocar ninguna ruta del juego. Escribe `docs/ASSETS.md` con
+  la tabla de cada categoría (nombre, píxeles, animaciones, fotogramas, nombres de uso y carpeta fuente),
+  `art/catalogo/indice.json` con lo mismo para herramientas, y una hoja PNG por categoría con el primer fotograma de
+  cada animación y su nombre debajo, para revisar el arte de un vistazo antes de mejorarlo. Todas las celdas tienen su
+  fuente en `art/procesado/<nombre>`.
+
+- **Las seis salas de los clubs, cada una con sus medidas y su distribución** (lo dijo el usuario: «El club de Ribera Verde y
+  KAIA siguen midiendo 16 × 10… Quiero medidas y distribución propias de verdad en cada club»). Las salas se copiaban la
+  planta: 16 × 10, la barra arriba a la izquierda, las islas en el mismo sitio y el billar en la misma esquina. Ahora cada
+  club tiene la suya, hecha y comprobada por `tools/clubes.py`: Kalea 15 × 8 (el pequeño, dos islas y el billar a la
+  derecha), Ribera Verde 14 × 11 (estrecha y larga, la barra y el dispensario a la derecha, tres islas y el billar al fondo),
+  Itsaso 17 × 11 (la más grande del puerto, con la red y el timón de pared y el billar al fondo), La Fundición 19 × 10 (la
+  barra a la derecha, los engranajes y la diana en el centro, el billar a la izquierda), KAIA 18 × 10 (la barra a la derecha,
+  la gramola junto a la puerta de la sala de cultivo y el billar abajo) y el Ensanche 22 × 12 (el más grande, con el ascensor
+  en su pared). El script escribe la planta y todo lo que cuelga de ella: las salidas, las puertas de dentro (el almacén y el
+  cuarto de atrás o la sala de cultivo), la gente del club y su rutina, y las piezas de ORDENAR EL LOCAL; y avisa si algo no
+  cabe o si no se llega a algún sitio. La sala de Ribera Verde ya no tiene la librería: con la barra, las tres islas y el
+  billar no quedaba sitio.
+- **El ascensor, con su sprite** (lo dijo el usuario: «el ascensor del Ensanche es la puerta metálica del taller… quiero un
+  sprite de ascensor en condiciones»). `ascensorP` es un sprite nuevo, dibujado a mano en `tools/sprites/a-mano/ascensor.py`
+  (32 × 48, de frente): las dos hojas de acero cepillado con la junta en el medio, el umbral, el visor del piso con la flecha
+  de subir encendida y la de bajar apagada, la placa del botón y el remate de latón. Va en la pared del Ensanche (20, 1) y en
+  la del reservado; la puerta metálica del taller (`puertaM`) ya no se usa para el ascensor.
+- **El reservado del Ensanche, a su medida**: `club-ens-2` pasa a 14 × 10, con su barra, dos islas, la gramola y las plantas
+  del mismo estilo; el ascensor lo pone `montar_accesos` en su pared.
+- **Lo ordenado en las salas de antes, a su sitio**: como las salas tienen otra planta, la primera vez que se abre una partida
+  de una versión anterior lo que estuviera movido en los clubs vuelve a su sitio de serie (`S.colv`, en `migrate`).
+- **Pruebas:** `tests/clubes_acceso.gd`, de 137 a 146 comprobaciones, 0 fallos (las seis salas con su medida de `SALAS`,
+  ninguna igual a otra, ninguna con la misma planta, y el ascensor `ascensorP` arriba y abajo); `tests/solapes.gd` en 74 (0
+  solapes en 70 mapas, también en las seis salas y en el reservado).
+- **Los topes de `tests/perf.gd` suben y la fila falla si se pasan** (lo pidió el usuario: «pon umbrales de rendimiento en
+  tests/perf.gd: ms por fotograma, memoria y arranque, para que la suite falle si se pasa, y dime qué cifras da hoy»). Las
+  diez medidas se comparan con un tope y la suite sale con 1 si alguna se pasa (`LIM`, `tope()`, «perf: 10 límites, N
+  fallos», y los `FALLO límite …` también en el `.md`). Los de tiempo van con holgura sobre una corrida cargada, que es el
+  peor caso normal (la batería en paralelo daba 70,85 ms por fotograma con el tope de 50 y la fila salía en rojo): arranque
+  2000 ms, calle 150 ms por fotograma y 250 ms de proceso, carpa g150 250 ms de proceso; memoria 384 MB al arrancar y 512 MB
+  al final, +10 % de la 1.ª a la 4.ª vuelta; 200 draw calls y 2 redibujos. Cifras de hoy, sola / cargada: arranque 290 /
+  628 ms, calle 21,2 / 70,9–82,0 ms por fotograma y 42,5 / 106,6–121,9 ms de proceso, 83,4 draw calls y 1,0 redibujos, carpa
+  51,8 / 109,6–142,8 ms de proceso con 71 draw calls, memoria 130,9 MB al arrancar y 144,9 MB al final (+0,0–0,1 %). La fila
+  `perf` de `tools/tests.py` en verde, sola y con seis procesos de carga (`/tmp/perf-topes1..3`).
+- **El texto de las filas de los menús, centrado por la letra y no por su caja** (lo dijo el usuario: «el texto no está
+  centrado en los botones… tiene más aire de un lado»). Las pastillas del título ya se centraban por la tinta de la H; ahora
+  también cada fila de START, OPCIONES, el combate, la tienda, la Genoteca, la mochila, el objetivo y las preguntas, y su
+  número de la derecha: la línea base va al centro de la tinta de la mayúscula. Lo pinta `TxtFila`, un nodo de una sola pieza
+  que reserva su hueco y dibuja la letra con su sombra, y recorta con puntos lo que no cabe. Antes el texto caía 3,5–5,5 px
+  alto: en una fila de 44 px, 5 arriba y 16 abajo; hoy 11 y 11, con medio píxel de diferencia. La caja del combate ya no mide
+  44 u fijas: toma el alto de sus filas y su margen (aire 37/35 px arriba y abajo, antes 18/28) y con dos opciones sale corta,
+  sin el hueco de debajo.
+- **Pruebas:** `tests/capturas_ui.gd` mide en la imagen pintada la tinta de la primera mayúscula de cada fila y falla si no
+  está en el centro (tope 2,2 px); con el código de antes daba 35 cortes. `capturas_ui` 12 pantallas, 0 cortes en castellano
+  y en inglés; `titulo_ui` 4 botones, 0 fallos.
+
+## 1.59.0 · Cada club con sus medidas, y el premium con dos pisos y ascensor
+
+- **El portal y la recepción, a la medida de cada club** (lo pidió el usuario: «que el portal y la recepción no midan lo
+  mismo en todos los clubs: que cada club tenga sus propias medidas, además del estilo»). Fuera las medidas iguales para
+  todos: `ACCESO` en `calle.gd` da a cada club su portal y su recepción —su ancho, su alto, en qué columna va la puerta y
+  de qué lado la ventanilla y la puerta de la sala—, y `portal_geo`/`rec_geo` colocan el timbre, la puerta de dentro, la
+  ventanilla, el camarero y la salida en su sitio. De Ribera Verde a KAIA: 5 × 4 y 9 × 7 en la asociación, 4 × 4 y 7 × 6 en
+  Itsaso, 6 × 5 y 11 × 8 en La Fundición, 4 × 6 y 7 × 9 en Kalea, 7 × 5 y 13 × 8 en el Ensanche y 6 × 4 y 10 × 7 en KAIA.
+  El estilo del suelo y de las paredes sigue siendo el de cada club. Las salas ya tenían cada una su tamaño y su
+  distribución (de 15 × 8 a 20 × 10, con sus sofás, su billar y su barra en otro sitio).
+- **El club premium, con dos pisos y ascensor** (lo pidió el usuario: «tiene que haber uno con dos pisos y ascensor, el
+  premium premium»). El CLUB ENSANCHE tiene el ascensor en su pared (13, 1) y, arriba, su reservado (`club-ens-2`, 12 × 9,
+  hecho al entrar como el portal): la barra, los sofás, el tocadiscos y las plantas del mismo estilo. A en el ascensor sube
+  y baja (`_sube`/`_baja` en `montar_accesos`, `puertaM` en `_ol_acceso_club`), y la luz de la sala es la suya (`_luz_local`).
+- **El camarero, donde esté su ventanilla.** `build_ents` lo pone en la casilla que guarda la recepción (`_por`), no en un
+  4, 2 fijo.
+- **Pruebas:** `tests/clubes_acceso.gd`, de 72 a 137 comprobaciones, 0 fallos: las medidas de cada club (y que no hay dos
+  iguales), el timbre, la ventanilla, el camarero, la puerta de la calle a su casilla, la salida de la sala a la suya, el
+  recorrido entero y el ascensor del premium, ida y vuelta. `tests/obras.gd` sigue en 56 y `tests/solapes.gd` en 73 (0
+  solapes en 69 mapas).
+
+## 1.58.0 · El acceso a los clubs por niveles: la calle, el portal, la recepción y la sala
+
+- **Cuatro niveles para entrar en un club** (lo pidió el usuario: «yo quería varias puertas de acceso, rollo entras desde
+  la calle a un portal, desde ese portal tienes un timbre, que entras a otra sala donde ya hay una ventanilla, ya hablas
+  con el encargado, camarero que haya en ese momento y ya puedes entrar»). Cada club con carné —Itsaso, La Fundición,
+  Kalea, Ensanche y la asociación de Ribera Verde— y KAIA tienen ahora su portal y su recepción, hechos al entrar
+  (`mapa_portal`, `mapa_rec` y `montar_accesos` en `calle.gd`, como el garaje): la puerta de la calle lleva al portal, con
+  la placa del club con el timbre en la pared; el timbre abre la recepción, con la ventanilla, el cartel de las normas y el
+  camarero detrás; y de la recepción, con el carné, se pasa a la sala. La salida del club ya no da a la calle: da a la
+  recepción. El portal mide 5 × 4 y la recepción 9 × 7, con el suelo y las paredes del estilo de su club.
+- **El carné, en la ventanilla.** La puerta de la calle ya no lo pide: solo el capítulo. Lo pide el camarero de la
+  recepción (`talk_vent` en `movil.gd`), y sin él la puerta de la sala no se abre (`_ol_acceso_club` en `venta.gd`).
+  El camarero sale como portero o portera según el club (`NPCDEF` no lo trae: lo pone `build_ents` solo en `rec-<club>`).
+- **KAIA y la asociación.** KAIA entra por su portal como los demás, sin carné (es tuya), y la asociación conserva la
+  visita del día y la llegada de Delroy, que ahora ocurren al entrar en la sala desde la recepción (`entra_aso`).
+- **Pruebas:** `tests/clubes_acceso.gd` (72 comprobaciones, 0 fallos): el portal y la recepción de cada club, la puerta
+  de la calle que lleva al portal, la salida del club a la recepción, el timbre, el camarero detrás de la ventanilla, el
+  carné en la ventanilla y el recorrido entero, ida y vuelta.
+
 ## Escenas dirigidas: la redada y el embargo
 
 - Quinta y sexta escenas con las mismas primitivas (`escena_npc`/`escena_ruta`/`escena_camara`). La redada
