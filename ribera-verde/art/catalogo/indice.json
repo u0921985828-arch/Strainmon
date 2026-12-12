@@ -1,0 +1,5546 @@
+{
+ "personajes": [
+  {
+   "nombre": "baltasar",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "base",
+    "contar",
+    "idle",
+    "puro"
+   ],
+   "fotogramas": 9,
+   "alias": [
+    "look:baltasar",
+    "npc:baltasar"
+   ],
+   "fuente": "art/procesado/personajes/baltasar"
+  },
+  {
+   "nombre": "begona",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "base",
+    "cotillear",
+    "idle",
+    "walk"
+   ],
+   "fotogramas": 9,
+   "alias": [
+    "look:begona",
+    "npc:begona"
+   ],
+   "fuente": "art/procesado/personajes/begona"
+  },
+  {
+   "nombre": "cliente1",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "base",
+    "idle",
+    "movil",
+    "walk"
+   ],
+   "fotogramas": 9,
+   "alias": [
+    "look:arrieta",
+    "look:baila3",
+    "look:billarista",
+    "look:cliente1",
+    "look:excursionista",
+    "look:ibarbitarra",
+    "look:navero1",
+    "npc:arrieta",
+    "npc:baila3",
+    "npc:billarista",
+    "npc:excursionista",
+    "npc:ibarbitarra",
+    "npc:nv0"
+   ],
+   "fuente": "art/procesado/personajes/cliente1"
+  },
+  {
+   "nombre": "cliente2",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "base",
+    "fumar",
+    "idle",
+    "walk"
+   ],
+   "fotogramas": 9,
+   "alias": [
+    "look:cliente2",
+    "look:gorila",
+    "look:navero2",
+    "look:obrero",
+    "look:portero",
+    "npc:club_ibar",
+    "npc:club_puerto",
+    "npc:gorila",
+    "npc:nv1",
+    "npc:obrero"
+   ],
+   "fuente": "art/procesado/personajes/cliente2"
+  },
+  {
+   "nombre": "cliente3",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "base",
+    "idle",
+    "movil",
+    "walk"
+   ],
+   "fotogramas": 9,
+   "alias": [
+    "look:baila1",
+    "look:cliente3",
+    "look:dj",
+    "look:socio",
+    "look:turista",
+    "npc:baila1",
+    "npc:dj",
+    "npc:socio",
+    "npc:turista"
+   ],
+   "fuente": "art/procesado/personajes/cliente3"
+  },
+  {
+   "nombre": "cliente4",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "base",
+    "idle",
+    "movil",
+    "walk"
+   ],
+   "fotogramas": 9,
+   "alias": [
+    "look:ane",
+    "look:billarista2",
+    "look:cliente4",
+    "look:navero3",
+    "look:rrpp",
+    "npc:ane",
+    "npc:nv2",
+    "npc:rrpp"
+   ],
+   "fuente": "art/procesado/personajes/cliente4"
+  },
+  {
+   "nombre": "cliente5",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "base",
+    "fumar",
+    "idle",
+    "walk"
+   ],
+   "fotogramas": 9,
+   "alias": [
+    "look:camarera",
+    "look:cliente5",
+    "look:nerea",
+    "look:portera",
+    "npc:camarera",
+    "npc:club_ens",
+    "npc:club_valde",
+    "npc:nerea"
+   ],
+   "fuente": "art/procesado/personajes/cliente5"
+  },
+  {
+   "nombre": "cliente6",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "base",
+    "idle",
+    "movil",
+    "walk"
+   ],
+   "fotogramas": 9,
+   "alias": [
+    "look:baila2",
+    "look:bixente",
+    "look:cliente6",
+    "look:navero4",
+    "look:socia",
+    "look:vecina",
+    "npc:baila2",
+    "npc:bixente",
+    "npc:nv3",
+    "npc:vecina"
+   ],
+   "fuente": "art/procesado/personajes/cliente6"
+  },
+  {
+   "nombre": "cop",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "base",
+    "idle",
+    "radio",
+    "walk"
+   ],
+   "fotogramas": 9,
+   "alias": [
+    "look:cop",
+    "npc:cop"
+   ],
+   "fuente": "art/procesado/personajes/cop"
+  },
+  {
+   "nombre": "darko",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "base",
+    "idle",
+    "vapear"
+   ],
+   "fotogramas": 7,
+   "alias": [
+    "look:darko",
+    "npc:darko",
+    "npc:darko2"
+   ],
+   "fuente": "art/procesado/personajes/darko"
+  },
+  {
+   "nombre": "darko-combate",
+   "w": 64,
+   "h": 64,
+   "anims": [
+    "ataque",
+    "base",
+    "herido",
+    "huir",
+    "idle"
+   ],
+   "fotogramas": 5,
+   "alias": [
+    "combate:frente:darko"
+   ],
+   "fuente": "art/procesado/personajes/darko-combate"
+  },
+  {
+   "nombre": "darko-combate-r",
+   "w": 64,
+   "h": 64,
+   "anims": [
+    "ataque",
+    "base",
+    "herido",
+    "huir",
+    "idle"
+   ],
+   "fotogramas": 5,
+   "alias": [],
+   "fuente": "art/procesado/personajes/darko-combate-r"
+  },
+  {
+   "nombre": "delroy",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "base",
+    "fumar",
+    "idle"
+   ],
+   "fotogramas": 8,
+   "alias": [
+    "look:delroy",
+    "npc:delroy"
+   ],
+   "fuente": "art/procesado/personajes/delroy"
+  },
+  {
+   "nombre": "gaviota",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "idle"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/personajes/gaviota"
+  },
+  {
+   "nombre": "inaki",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "base",
+    "cabo",
+    "idle",
+    "pipa"
+   ],
+   "fotogramas": 8,
+   "alias": [
+    "look:sailor",
+    "npc:inaki"
+   ],
+   "fuente": "art/procesado/personajes/inaki"
+  },
+  {
+   "nombre": "josune",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "base",
+    "idle",
+    "secar_vaso",
+    "servir"
+   ],
+   "fotogramas": 9,
+   "alias": [
+    "look:josune",
+    "npc:josune"
+   ],
+   "fuente": "art/procesado/personajes/josune"
+  },
+  {
+   "nombre": "julen",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "base",
+    "idle"
+   ],
+   "fotogramas": 7,
+   "alias": [
+    "look:julen",
+    "npc:julen"
+   ],
+   "fuente": "art/procesado/personajes/julen"
+  },
+  {
+   "nombre": "jurado",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "base",
+    "idle",
+    "notas"
+   ],
+   "fotogramas": 6,
+   "alias": [
+    "look:judge",
+    "npc:jurado"
+   ],
+   "fuente": "art/procesado/personajes/jurado"
+  },
+  {
+   "nombre": "kiko",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "base",
+    "fumar",
+    "idle",
+    "semillas"
+   ],
+   "fotogramas": 9,
+   "alias": [
+    "look:kiko",
+    "npc:kiko"
+   ],
+   "fuente": "art/procesado/personajes/kiko"
+  },
+  {
+   "nombre": "ladron1-combate",
+   "w": 64,
+   "h": 64,
+   "anims": [
+    "ataque",
+    "base",
+    "herido",
+    "huir",
+    "idle"
+   ],
+   "fotogramas": 5,
+   "alias": [
+    "look:ladron1"
+   ],
+   "fuente": "art/procesado/personajes/ladron1-combate"
+  },
+  {
+   "nombre": "ladron1-combate-r",
+   "w": 64,
+   "h": 64,
+   "anims": [
+    "ataque",
+    "base",
+    "herido",
+    "huir",
+    "idle"
+   ],
+   "fotogramas": 5,
+   "alias": [],
+   "fuente": "art/procesado/personajes/ladron1-combate-r"
+  },
+  {
+   "nombre": "ladron2-combate",
+   "w": 64,
+   "h": 64,
+   "anims": [
+    "ataque",
+    "base",
+    "herido",
+    "huir",
+    "idle"
+   ],
+   "fotogramas": 5,
+   "alias": [
+    "look:ladron2"
+   ],
+   "fuente": "art/procesado/personajes/ladron2-combate"
+  },
+  {
+   "nombre": "ladron2-combate-r",
+   "w": 64,
+   "h": 64,
+   "anims": [
+    "ataque",
+    "base",
+    "herido",
+    "huir",
+    "idle"
+   ],
+   "fotogramas": 5,
+   "alias": [],
+   "fuente": "art/procesado/personajes/ladron2-combate-r"
+  },
+  {
+   "nombre": "ladron3-combate",
+   "w": 64,
+   "h": 64,
+   "anims": [
+    "ataque",
+    "base",
+    "herido",
+    "huir",
+    "idle"
+   ],
+   "fotogramas": 5,
+   "alias": [
+    "combate:frente:ladron",
+    "look:ladron3"
+   ],
+   "fuente": "art/procesado/personajes/ladron3-combate"
+  },
+  {
+   "nombre": "ladron3-combate-r",
+   "w": 64,
+   "h": 64,
+   "anims": [
+    "ataque",
+    "base",
+    "herido",
+    "huir",
+    "idle"
+   ],
+   "fotogramas": 5,
+   "alias": [],
+   "fuente": "art/procesado/personajes/ladron3-combate-r"
+  },
+  {
+   "nombre": "miren",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "base",
+    "fumar",
+    "idle",
+    "walk"
+   ],
+   "fotogramas": 9,
+   "alias": [
+    "look:miren",
+    "npc:miren"
+   ],
+   "fuente": "art/procesado/personajes/miren"
+  },
+  {
+   "nombre": "molina",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "base",
+    "fumar",
+    "idle"
+   ],
+   "fotogramas": 6,
+   "alias": [
+    "look:molina",
+    "npc:molina"
+   ],
+   "fuente": "art/procesado/personajes/molina"
+  },
+  {
+   "nombre": "paloma",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "idle"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/personajes/paloma"
+  },
+  {
+   "nombre": "patxi",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "base",
+    "idle",
+    "palomas"
+   ],
+   "fotogramas": 7,
+   "alias": [
+    "look:andoni",
+    "look:oldman",
+    "look:txomin",
+    "npc:andoni",
+    "npc:patxi",
+    "npc:txomin"
+   ],
+   "fuente": "art/procesado/personajes/patxi"
+  },
+  {
+   "nombre": "player",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "base",
+    "cosechar",
+    "cruzar",
+    "idle",
+    "oler",
+    "plantar",
+    "regar",
+    "run",
+    "teclea",
+    "telefono",
+    "vender",
+    "walk"
+   ],
+   "fotogramas": 36,
+   "alias": [
+    "look:player"
+   ],
+   "fuente": "art/procesado/personajes/player"
+  },
+  {
+   "nombre": "player-combate",
+   "w": 64,
+   "h": 64,
+   "anims": [
+    "base",
+    "comer",
+    "desmayo",
+    "golpe",
+    "herido",
+    "idle",
+    "patada",
+    "spray"
+   ],
+   "fotogramas": 8,
+   "alias": [
+    "combate:espalda:player"
+   ],
+   "fuente": "art/procesado/personajes/player-combate"
+  },
+  {
+   "nombre": "player-combate-r",
+   "w": 64,
+   "h": 64,
+   "anims": [
+    "base",
+    "comer",
+    "desmayo",
+    "golpe",
+    "herido",
+    "idle",
+    "patada",
+    "spray"
+   ],
+   "fotogramas": 8,
+   "alias": [],
+   "fuente": "art/procesado/personajes/player-combate-r"
+  },
+  {
+   "nombre": "player-f",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "base",
+    "cosechar",
+    "cruzar",
+    "idle",
+    "oler",
+    "plantar",
+    "regar",
+    "run",
+    "teclea",
+    "telefono",
+    "vender",
+    "walk"
+   ],
+   "fotogramas": 36,
+   "alias": [
+    "look:player-f"
+   ],
+   "fuente": "art/procesado/personajes/player-f"
+  },
+  {
+   "nombre": "player-f-combate",
+   "w": 64,
+   "h": 64,
+   "anims": [
+    "base",
+    "comer",
+    "desmayo",
+    "golpe",
+    "herido",
+    "idle",
+    "patada",
+    "spray"
+   ],
+   "fotogramas": 8,
+   "alias": [
+    "combate:espalda:player-f"
+   ],
+   "fuente": "art/procesado/personajes/player-f-combate"
+  },
+  {
+   "nombre": "player-f-combate-r",
+   "w": 64,
+   "h": 64,
+   "anims": [
+    "base",
+    "comer",
+    "desmayo",
+    "golpe",
+    "herido",
+    "idle",
+    "patada",
+    "spray"
+   ],
+   "fotogramas": 8,
+   "alias": [],
+   "fuente": "art/procesado/personajes/player-f-combate-r"
+  },
+  {
+   "nombre": "policia-combate",
+   "w": 64,
+   "h": 64,
+   "anims": [
+    "alto",
+    "base",
+    "idle",
+    "multa",
+    "perseguir",
+    "soborno"
+   ],
+   "fotogramas": 6,
+   "alias": [
+    "combate:frente:policia"
+   ],
+   "fuente": "art/procesado/personajes/policia-combate"
+  },
+  {
+   "nombre": "policia-combate-r",
+   "w": 64,
+   "h": 64,
+   "anims": [
+    "alto",
+    "base",
+    "idle",
+    "multa",
+    "perseguir",
+    "soborno"
+   ],
+   "fotogramas": 6,
+   "alias": [],
+   "fuente": "art/procesado/personajes/policia-combate-r"
+  },
+  {
+   "nombre": "txaro",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "base",
+    "idle",
+    "punto"
+   ],
+   "fotogramas": 6,
+   "alias": [
+    "look:granny",
+    "npc:txaro"
+   ],
+   "fuente": "art/procesado/personajes/txaro"
+  },
+  {
+   "nombre": "unai",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "base",
+    "idle",
+    "pelota",
+    "walk"
+   ],
+   "fotogramas": 9,
+   "alias": [
+    "look:kid",
+    "npc:unai"
+   ],
+   "fuente": "art/procesado/personajes/unai"
+  }
+ ],
+ "cultivo": [
+  {
+   "nombre": "carpa-c-extras",
+   "w": 48,
+   "h": 48,
+   "anims": [
+    "extra-c-deposito",
+    "extra-c-filtro-28",
+    "extra-c-filtro-39",
+    "extra-c-garrafa-20",
+    "extra-c-garrafa-23",
+    "extra-c-garrafa-26",
+    "extra-c-garrafa-29",
+    "extra-c-llave",
+    "extra-c-vent"
+   ],
+   "fotogramas": 9,
+   "alias": [
+    "misc:extra-c-deposito",
+    "misc:extra-c-filtro-28",
+    "misc:extra-c-filtro-39",
+    "misc:extra-c-garrafa-20",
+    "misc:extra-c-garrafa-23",
+    "misc:extra-c-garrafa-26",
+    "misc:extra-c-garrafa-29",
+    "misc:extra-c-llave",
+    "misc:extra-c-vent"
+   ],
+   "fuente": "art/procesado/cultivo/carpa-c-extras"
+  },
+  {
+   "nombre": "carpa-c-focos",
+   "w": 48,
+   "h": 16,
+   "anims": [
+    "foco-c-40",
+    "foco-c-44",
+    "foco-c-46"
+   ],
+   "fotogramas": 3,
+   "alias": [
+    "misc:foco-c-40",
+    "misc:foco-c-44",
+    "misc:foco-c-46"
+   ],
+   "fuente": "art/procesado/cultivo/carpa-c-focos"
+  },
+  {
+   "nombre": "carpa-c-focos-cfl",
+   "w": 48,
+   "h": 16,
+   "anims": [
+    "foco-c-cfl-36"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "misc:foco-c-cfl-36"
+   ],
+   "fuente": "art/procesado/cultivo/carpa-c-focos-cfl"
+  },
+  {
+   "nombre": "carpa-c-focos-led",
+   "w": 48,
+   "h": 16,
+   "anims": [
+    "foco-c-cfl-25",
+    "foco-c-led100-20",
+    "foco-c-led100-26",
+    "foco-c-led200-24",
+    "foco-c-led200-30"
+   ],
+   "fotogramas": 5,
+   "alias": [
+    "misc:foco-c-cfl-25",
+    "misc:foco-c-led100-20",
+    "misc:foco-c-led100-26",
+    "misc:foco-c-led200-24",
+    "misc:foco-c-led200-30"
+   ],
+   "fuente": "art/procesado/cultivo/carpa-c-focos-led"
+  },
+  {
+   "nombre": "carpa-c-focos-led-ancho",
+   "w": 80,
+   "h": 16,
+   "anims": [
+    "foco-c-led480-47",
+    "foco-c-led720-36",
+    "foco-c-led720-75",
+    "foco-c-led720-78"
+   ],
+   "fotogramas": 4,
+   "alias": [
+    "misc:foco-c-led480-47",
+    "misc:foco-c-led720-36",
+    "misc:foco-c-led720-75",
+    "misc:foco-c-led720-78"
+   ],
+   "fuente": "art/procesado/cultivo/carpa-c-focos-led-ancho"
+  },
+  {
+   "nombre": "carpa-c-macetas",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "maceta-c-15",
+    "maceta-c-22"
+   ],
+   "fotogramas": 2,
+   "alias": [
+    "misc:maceta-c-15",
+    "misc:maceta-c-22"
+   ],
+   "fuente": "art/procesado/cultivo/carpa-c-macetas"
+  },
+  {
+   "nombre": "carpa-c-macetas-b",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "maceta-c-plastico18-23",
+    "maceta-c-plastico18-26",
+    "maceta-c-tela11-20",
+    "maceta-c-tela11-26",
+    "maceta-c-tela25-27"
+   ],
+   "fotogramas": 5,
+   "alias": [
+    "misc:maceta-c-plastico18-23",
+    "misc:maceta-c-plastico18-26",
+    "misc:maceta-c-tela11-20",
+    "misc:maceta-c-tela11-26",
+    "misc:maceta-c-tela25-27"
+   ],
+   "fuente": "art/procesado/cultivo/carpa-c-macetas-b"
+  },
+  {
+   "nombre": "carpa-c-plantas-a",
+   "w": 40,
+   "h": 96,
+   "anims": [
+    "planta-c-h-32",
+    "planta-c-h-38",
+    "planta-c-h0-8",
+    "planta-c-h1-18",
+    "planta-c-h2-32",
+    "planta-c-h2-38",
+    "planta-c-i-32",
+    "planta-c-i-38",
+    "planta-c-i2-32",
+    "planta-c-i2-38",
+    "planta-c-s-32",
+    "planta-c-s-38",
+    "planta-c-s2-32",
+    "planta-c-s2-38"
+   ],
+   "fotogramas": 14,
+   "alias": [
+    "misc:planta-c-h-32",
+    "misc:planta-c-h-38",
+    "misc:planta-c-h0-8",
+    "misc:planta-c-h1-18",
+    "misc:planta-c-h2-32",
+    "misc:planta-c-h2-38",
+    "misc:planta-c-i-32",
+    "misc:planta-c-i-38",
+    "misc:planta-c-i2-32",
+    "misc:planta-c-i2-38",
+    "misc:planta-c-s-32",
+    "misc:planta-c-s-38",
+    "misc:planta-c-s2-32",
+    "misc:planta-c-s2-38"
+   ],
+   "fuente": "art/procesado/cultivo/carpa-c-plantas-a"
+  },
+  {
+   "nombre": "carpas-mapa",
+   "w": 32,
+   "h": 48,
+   "anims": [
+    "carpa-g150-mapa",
+    "carpa-m100-mapa",
+    "carpa-p60-mapa"
+   ],
+   "fotogramas": 3,
+   "alias": [
+    "misc:carpa-g150-mapa",
+    "misc:carpa-m100-mapa",
+    "misc:carpa-p60-mapa"
+   ],
+   "fuente": "art/procesado/cultivo/carpas-mapa"
+  },
+  {
+   "nombre": "carpas-medias-mapa",
+   "w": 32,
+   "h": 48,
+   "anims": [
+    "carpa-m120-mapa",
+    "carpa-p80-mapa"
+   ],
+   "fotogramas": 2,
+   "alias": [
+    "misc:carpa-m120-mapa",
+    "misc:carpa-p80-mapa"
+   ],
+   "fuente": "art/procesado/cultivo/carpas-medias-mapa"
+  },
+  {
+   "nombre": "carpas-medias-vista",
+   "w": 104,
+   "h": 136,
+   "anims": [
+    "carpa-m120-vista",
+    "carpa-p80-vista"
+   ],
+   "fotogramas": 2,
+   "alias": [
+    "misc:carpa-m120-vista",
+    "misc:carpa-p80-vista"
+   ],
+   "fuente": "art/procesado/cultivo/carpas-medias-vista"
+  },
+  {
+   "nombre": "carpas-vista",
+   "w": 104,
+   "h": 136,
+   "anims": [
+    "carpa-g150-vista",
+    "carpa-m100-vista",
+    "carpa-p60-vista"
+   ],
+   "fotogramas": 3,
+   "alias": [
+    "misc:carpa-g150-vista",
+    "misc:carpa-m100-vista",
+    "misc:carpa-p60-vista"
+   ],
+   "fuente": "art/procesado/cultivo/carpas-vista"
+  },
+  {
+   "nombre": "cogollos-genoteca",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "hibrido",
+    "indica",
+    "legendario",
+    "sativa"
+   ],
+   "fotogramas": 4,
+   "alias": [],
+   "fuente": "art/procesado/cultivo/cogollos-genoteca"
+  },
+  {
+   "nombre": "extraccion-piso",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "lavadora",
+    "mallas",
+    "prensaM",
+    "staticM",
+    "tamizM",
+    "trim"
+   ],
+   "fotogramas": 6,
+   "alias": [
+    "obj:lavadora",
+    "obj:mallas",
+    "obj:prensaM",
+    "obj:staticM",
+    "obj:tamizM",
+    "obj:trim"
+   ],
+   "fuente": "art/procesado/cultivo/extraccion-piso"
+  },
+  {
+   "nombre": "focos",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "foco-cfl",
+    "foco-led",
+    "foco-sodio"
+   ],
+   "fotogramas": 3,
+   "alias": [
+    "misc:foco-cfl",
+    "misc:foco-led",
+    "misc:foco-sodio"
+   ],
+   "fuente": "art/procesado/cultivo/focos"
+  },
+  {
+   "nombre": "huerta-mej",
+   "w": 32,
+   "h": 48,
+   "anims": [
+    "bidonA",
+    "bombaS",
+    "herrH",
+    "ibcD-0",
+    "ibcD-1",
+    "ibcD-2",
+    "ibcD-3",
+    "ibcD-4",
+    "motoA"
+   ],
+   "fotogramas": 9,
+   "alias": [
+    "obj:bidonA",
+    "obj:bombaS",
+    "obj:herrH",
+    "obj:ibcD-0",
+    "obj:ibcD-1",
+    "obj:ibcD-2",
+    "obj:ibcD-3",
+    "obj:ibcD-4",
+    "obj:motoA"
+   ],
+   "fuente": "art/procesado/cultivo/huerta-mej"
+  },
+  {
+   "nombre": "huerta-pl",
+   "w": 48,
+   "h": 64,
+   "anims": [
+    "hg-h-1",
+    "hg-h-2",
+    "hg-h-3",
+    "hg-h-4",
+    "hg-h-5",
+    "hg-i-1",
+    "hg-i-2",
+    "hg-i-3",
+    "hg-i-4",
+    "hg-i-5",
+    "hg-s-1",
+    "hg-s-2",
+    "hg-s-3",
+    "hg-s-4",
+    "hg-s-5"
+   ],
+   "fotogramas": 15,
+   "alias": [
+    "obj:hg-h-1",
+    "obj:hg-h-2",
+    "obj:hg-h-3",
+    "obj:hg-h-4",
+    "obj:hg-h-5",
+    "obj:hg-i-1",
+    "obj:hg-i-2",
+    "obj:hg-i-3",
+    "obj:hg-i-4",
+    "obj:hg-i-5",
+    "obj:hg-s-1",
+    "obj:hg-s-2",
+    "obj:hg-s-3",
+    "obj:hg-s-4",
+    "obj:hg-s-5"
+   ],
+   "fuente": "art/procesado/cultivo/huerta-pl"
+  },
+  {
+   "nombre": "huerto-pl",
+   "w": 32,
+   "h": 48,
+   "anims": [
+    "hp0-1",
+    "hp0-2",
+    "hp0-3",
+    "hp0-4",
+    "hp0-5",
+    "hp1-1",
+    "hp1-2",
+    "hp1-3",
+    "hp1-4",
+    "hp1-5",
+    "hp2-1",
+    "hp2-2",
+    "hp2-3",
+    "hp2-4",
+    "hp2-5"
+   ],
+   "fotogramas": 15,
+   "alias": [
+    "obj:hp0-1",
+    "obj:hp0-2",
+    "obj:hp0-3",
+    "obj:hp0-4",
+    "obj:hp0-5",
+    "obj:hp1-1",
+    "obj:hp1-2",
+    "obj:hp1-3",
+    "obj:hp1-4",
+    "obj:hp1-5",
+    "obj:hp2-1",
+    "obj:hp2-2",
+    "obj:hp2-3",
+    "obj:hp2-4",
+    "obj:hp2-5"
+   ],
+   "fuente": "art/procesado/cultivo/huerto-pl"
+  },
+  {
+   "nombre": "kaia-carpa",
+   "w": 80,
+   "h": 80,
+   "anims": [
+    "kcl",
+    "kcli",
+    "kcm",
+    "kcmi",
+    "kcs",
+    "kcsi"
+   ],
+   "fotogramas": 6,
+   "alias": [
+    "obj:carpaKL0",
+    "obj:carpaKM0",
+    "obj:carpaKM1",
+    "obj:carpaKS0",
+    "obj:carpaKS1",
+    "obj:carpaKS2",
+    "obj:carpaKS3"
+   ],
+   "fuente": "art/procesado/cultivo/kaia-carpa"
+  },
+  {
+   "nombre": "kaia-carpa-sala",
+   "w": 208,
+   "h": 112,
+   "anims": [
+    "kcx"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "obj:carpaKX"
+   ],
+   "fuente": "art/procesado/cultivo/kaia-carpa-sala"
+  },
+  {
+   "nombre": "kaia-riego",
+   "w": 32,
+   "h": 48,
+   "anims": [
+    "depK",
+    "depKd",
+    "depKl",
+    "depKld",
+    "depKm",
+    "depKmd",
+    "drenKB",
+    "riegoKB",
+    "tanqueKB"
+   ],
+   "fotogramas": 9,
+   "alias": [
+    "obj:depK",
+    "obj:depKd",
+    "obj:depKl",
+    "obj:depKld",
+    "obj:depKm",
+    "obj:depKmd",
+    "obj:drenKB",
+    "obj:riegoKB",
+    "obj:tanqueKB"
+   ],
+   "fuente": "art/procesado/cultivo/kaia-riego"
+  },
+  {
+   "nombre": "macetas-vista",
+   "w": 32,
+   "h": 24,
+   "anims": [
+    "maceta-vista-plastico18",
+    "maceta-vista-plastico7",
+    "maceta-vista-tela11",
+    "maceta-vista-tela25"
+   ],
+   "fotogramas": 4,
+   "alias": [
+    "misc:maceta-vista-plastico18",
+    "misc:maceta-vista-plastico7",
+    "misc:maceta-vista-tela11",
+    "misc:maceta-vista-tela25"
+   ],
+   "fuente": "art/procesado/cultivo/macetas-vista"
+  },
+  {
+   "nombre": "plantas-vista",
+   "w": 48,
+   "h": 64,
+   "anims": [
+    "sm00-1",
+    "sm00-2",
+    "sm00-3",
+    "sm00-4",
+    "sm00-5",
+    "sm01-1",
+    "sm01-2",
+    "sm01-3",
+    "sm01-4",
+    "sm01-5",
+    "sm02-1",
+    "sm02-2",
+    "sm02-3",
+    "sm02-4",
+    "sm02-5",
+    "sm03-1",
+    "sm03-2",
+    "sm03-3",
+    "sm03-4",
+    "sm03-5",
+    "sm04-1",
+    "sm04-2",
+    "sm04-3",
+    "sm04-4",
+    "sm04-5",
+    "sm05-1",
+    "sm05-2",
+    "sm05-3",
+    "sm05-4",
+    "sm05-5",
+    "sm06-1",
+    "sm06-2",
+    "sm06-3",
+    "sm06-4",
+    "sm06-5",
+    "sm07-1",
+    "sm07-2",
+    "sm07-3",
+    "sm07-4",
+    "sm07-5",
+    "sm08-1",
+    "sm08-2",
+    "sm08-3",
+    "sm08-4",
+    "sm08-5",
+    "sm09-1",
+    "sm09-2",
+    "sm09-3",
+    "sm09-4",
+    "sm09-5",
+    "sm10-1",
+    "sm10-2",
+    "sm10-3",
+    "sm10-4",
+    "sm10-5",
+    "sm11-1",
+    "sm11-2",
+    "sm11-3",
+    "sm11-4",
+    "sm11-5",
+    "sm12-1",
+    "sm12-2",
+    "sm12-3",
+    "sm12-4",
+    "sm12-5",
+    "sm13-1",
+    "sm13-2",
+    "sm13-3",
+    "sm13-4",
+    "sm13-5",
+    "sm14-1",
+    "sm14-2",
+    "sm14-3",
+    "sm14-4",
+    "sm14-5",
+    "sm15-1",
+    "sm15-2",
+    "sm15-3",
+    "sm15-4",
+    "sm15-5",
+    "sm16-1",
+    "sm16-2",
+    "sm16-3",
+    "sm16-4",
+    "sm16-5",
+    "sm17-1",
+    "sm17-2",
+    "sm17-3",
+    "sm17-4",
+    "sm17-5"
+   ],
+   "fotogramas": 90,
+   "alias": [
+    "misc:planta-vista"
+   ],
+   "fuente": "art/procesado/cultivo/plantas-vista"
+  },
+  {
+   "nombre": "seto-huerta",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "setoH",
+    "setoH2",
+    "setoHd",
+    "setoHi",
+    "setoL",
+    "setoR",
+    "setoU",
+    "setoV",
+    "setoV0",
+    "setoV0d",
+    "setoV2",
+    "setoVb",
+    "setoVd",
+    "setoVd2"
+   ],
+   "fotogramas": 14,
+   "alias": [
+    "obj:setoH",
+    "obj:setoH2",
+    "obj:setoHd",
+    "obj:setoHi",
+    "obj:setoL",
+    "obj:setoR",
+    "obj:setoU",
+    "obj:setoV",
+    "obj:setoV0",
+    "obj:setoV0d",
+    "obj:setoV2",
+    "obj:setoVb",
+    "obj:setoVd",
+    "obj:setoVd2"
+   ],
+   "fuente": "art/procesado/cultivo/seto-huerta"
+  }
+ ],
+ "edificios": [
+  {
+   "nombre": "edificio-abandoE",
+   "w": 128,
+   "h": 112,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_abandoE",
+    "tile:roofT_abandoE",
+    "tile:wall_abandoE",
+    "tile:win_abandoE"
+   ],
+   "fuente": "art/procesado/edificios/edificio-abandoE"
+  },
+  {
+   "nombre": "edificio-aparcamiento",
+   "w": 48,
+   "h": 64,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/edificios/edificio-aparcamiento"
+  },
+  {
+   "nombre": "edificio-apeadero",
+   "w": 64,
+   "h": 48,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_apeadero",
+    "tile:roofT_apeadero",
+    "tile:wall_apeadero",
+    "tile:win_apeadero"
+   ],
+   "fuente": "art/procesado/edificios/edificio-apeadero"
+  },
+  {
+   "nombre": "edificio-asociacion",
+   "w": 80,
+   "h": 112,
+   "anims": [
+    "base",
+    "puerta"
+   ],
+   "fotogramas": 2,
+   "alias": [],
+   "fuente": "art/procesado/edificios/edificio-asociacion"
+  },
+  {
+   "nombre": "edificio-bajo-setas",
+   "w": 80,
+   "h": 112,
+   "anims": [
+    "base",
+    "puerta"
+   ],
+   "fotogramas": 2,
+   "alias": [
+    "tile:door_casco3"
+   ],
+   "fuente": "art/procesado/edificios/edificio-bajo-setas"
+  },
+  {
+   "nombre": "edificio-bar",
+   "w": 112,
+   "h": 96,
+   "anims": [
+    "base",
+    "puerta"
+   ],
+   "fotogramas": 2,
+   "alias": [
+    "tile:door_bar",
+    "tile:roofB_bar",
+    "tile:roofT_bar",
+    "tile:wall_bar",
+    "tile:win_bar"
+   ],
+   "fuente": "art/procesado/edificios/edificio-bar"
+  },
+  {
+   "nombre": "edificio-bloque",
+   "w": 128,
+   "h": 112,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_bloque",
+    "tile:roofT_bloque",
+    "tile:wall_bloque",
+    "tile:win_bloque"
+   ],
+   "fuente": "art/procesado/edificios/edificio-bloque"
+  },
+  {
+   "nombre": "edificio-bloque2",
+   "w": 128,
+   "h": 112,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_bloque2",
+    "tile:roofT_bloque2",
+    "tile:wall_bloque2",
+    "tile:win_bloque2"
+   ],
+   "fuente": "art/procesado/edificios/edificio-bloque2"
+  },
+  {
+   "nombre": "edificio-bloqueZ",
+   "w": 96,
+   "h": 80,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_bloqueZ",
+    "tile:roofT_bloqueZ",
+    "tile:wall_bloqueZ",
+    "tile:win_bloqueZ"
+   ],
+   "fuente": "art/procesado/edificios/edificio-bloqueZ"
+  },
+  {
+   "nombre": "edificio-bloqueZ2",
+   "w": 96,
+   "h": 80,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_bloqueZ2",
+    "tile:roofT_bloqueZ2",
+    "tile:wall_bloqueZ2",
+    "tile:win_bloqueZ2"
+   ],
+   "fuente": "art/procesado/edificios/edificio-bloqueZ2"
+  },
+  {
+   "nombre": "edificio-borda",
+   "w": 64,
+   "h": 64,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_borda",
+    "tile:roofT_borda",
+    "tile:wall_borda",
+    "tile:win_borda"
+   ],
+   "fuente": "art/procesado/edificios/edificio-borda"
+  },
+  {
+   "nombre": "edificio-camposE",
+   "w": 128,
+   "h": 112,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_camposE",
+    "tile:roofT_camposE",
+    "tile:wall_camposE",
+    "tile:win_camposE"
+   ],
+   "fuente": "art/procesado/edificios/edificio-camposE"
+  },
+  {
+   "nombre": "edificio-carlton",
+   "w": 112,
+   "h": 112,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_carlton",
+    "tile:roofT_carlton",
+    "tile:wall_carlton",
+    "tile:win_carlton"
+   ],
+   "fuente": "art/procesado/edificios/edificio-carlton"
+  },
+  {
+   "nombre": "edificio-casco",
+   "w": 64,
+   "h": 96,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_casco",
+    "tile:roofT_casco",
+    "tile:wall_casco",
+    "tile:win_casco"
+   ],
+   "fuente": "art/procesado/edificios/edificio-casco"
+  },
+  {
+   "nombre": "edificio-casco-pu",
+   "w": 128,
+   "h": 96,
+   "anims": [
+    "puerta"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/edificios/edificio-casco-pu"
+  },
+  {
+   "nombre": "edificio-casco2",
+   "w": 48,
+   "h": 80,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_casco2",
+    "tile:roofT_casco2",
+    "tile:wall_casco2",
+    "tile:win_casco2"
+   ],
+   "fuente": "art/procesado/edificios/edificio-casco2"
+  },
+  {
+   "nombre": "edificio-casco3",
+   "w": 80,
+   "h": 112,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_casco3",
+    "tile:roofT_casco3",
+    "tile:wall_casco3",
+    "tile:win_casco3"
+   ],
+   "fuente": "art/procesado/edificios/edificio-casco3"
+  },
+  {
+   "nombre": "edificio-cascoB",
+   "w": 48,
+   "h": 64,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_cascoB",
+    "tile:roofT_cascoB",
+    "tile:wall_cascoB",
+    "tile:win_cascoB"
+   ],
+   "fuente": "art/procesado/edificios/edificio-cascoB"
+  },
+  {
+   "nombre": "edificio-cascoB2",
+   "w": 48,
+   "h": 64,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_cascoB2",
+    "tile:roofT_cascoB2",
+    "tile:wall_cascoB2",
+    "tile:win_cascoB2"
+   ],
+   "fuente": "art/procesado/edificios/edificio-cascoB2"
+  },
+  {
+   "nombre": "edificio-caserio",
+   "w": 128,
+   "h": 96,
+   "anims": [
+    "base",
+    "puerta"
+   ],
+   "fotogramas": 2,
+   "alias": [
+    "tile:door_caserio",
+    "tile:roofB_caserio",
+    "tile:roofT_caserio",
+    "tile:wall_caserio",
+    "tile:win_caserio"
+   ],
+   "fuente": "art/procesado/edificios/edificio-caserio"
+  },
+  {
+   "nombre": "edificio-caserio2",
+   "w": 128,
+   "h": 96,
+   "anims": [
+    "base",
+    "puerta"
+   ],
+   "fotogramas": 2,
+   "alias": [
+    "tile:roofB_caserio2",
+    "tile:roofT_caserio2",
+    "tile:wall_caserio2",
+    "tile:win_caserio2"
+   ],
+   "fuente": "art/procesado/edificios/edificio-caserio2"
+  },
+  {
+   "nombre": "edificio-caserio3",
+   "w": 96,
+   "h": 80,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_caserio3",
+    "tile:roofT_caserio3",
+    "tile:wall_caserio3",
+    "tile:win_caserio3"
+   ],
+   "fuente": "art/procesado/edificios/edificio-caserio3"
+  },
+  {
+   "nombre": "edificio-catedral",
+   "w": 64,
+   "h": 96,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_catedral",
+    "tile:roofT_catedral",
+    "tile:wall_catedral",
+    "tile:win_catedral"
+   ],
+   "fuente": "art/procesado/edificios/edificio-catedral"
+  },
+  {
+   "nombre": "edificio-chavarri",
+   "w": 112,
+   "h": 80,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_chavarri",
+    "tile:roofT_chavarri",
+    "tile:wall_chavarri",
+    "tile:win_chavarri"
+   ],
+   "fuente": "art/procesado/edificios/edificio-chavarri"
+  },
+  {
+   "nombre": "edificio-chimenea",
+   "w": 32,
+   "h": 96,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/edificios/edificio-chimenea"
+  },
+  {
+   "nombre": "edificio-club-ensanche",
+   "w": 128,
+   "h": 112,
+   "anims": [
+    "base",
+    "puerta"
+   ],
+   "fotogramas": 2,
+   "alias": [
+    "tile:door_bloque2"
+   ],
+   "fuente": "art/procesado/edificios/edificio-club-ensanche"
+  },
+  {
+   "nombre": "edificio-club-fundicion",
+   "w": 128,
+   "h": 96,
+   "anims": [
+    "base",
+    "puerta"
+   ],
+   "fotogramas": 2,
+   "alias": [
+    "tile:door_fabrica"
+   ],
+   "fuente": "art/procesado/edificios/edificio-club-fundicion"
+  },
+  {
+   "nombre": "edificio-club-itsaso",
+   "w": 64,
+   "h": 96,
+   "anims": [
+    "base",
+    "puerta"
+   ],
+   "fotogramas": 2,
+   "alias": [
+    "tile:door_marinera2"
+   ],
+   "fuente": "art/procesado/edificios/edificio-club-itsaso"
+  },
+  {
+   "nombre": "edificio-club-kaia",
+   "w": 80,
+   "h": 112,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/edificios/edificio-club-kaia"
+  },
+  {
+   "nombre": "edificio-club-kalea",
+   "w": 64,
+   "h": 96,
+   "anims": [
+    "base",
+    "puerta"
+   ],
+   "fotogramas": 2,
+   "alias": [
+    "tile:door_casco"
+   ],
+   "fuente": "art/procesado/edificios/edificio-club-kalea"
+  },
+  {
+   "nombre": "edificio-colmenas",
+   "w": 48,
+   "h": 32,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/edificios/edificio-colmenas"
+  },
+  {
+   "nombre": "edificio-comisaria",
+   "w": 96,
+   "h": 96,
+   "anims": [
+    "base",
+    "puerta"
+   ],
+   "fotogramas": 2,
+   "alias": [
+    "tile:door_comisaria",
+    "tile:roofB_comisaria",
+    "tile:roofT_comisaria",
+    "tile:wall_comisaria",
+    "tile:win_comisaria"
+   ],
+   "fuente": "art/procesado/edificios/edificio-comisaria"
+  },
+  {
+   "nombre": "edificio-conce",
+   "w": 128,
+   "h": 96,
+   "anims": [
+    "base",
+    "puerta"
+   ],
+   "fotogramas": 2,
+   "alias": [],
+   "fuente": "art/procesado/edificios/edificio-conce"
+  },
+  {
+   "nombre": "edificio-concordia",
+   "w": 64,
+   "h": 96,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_concordia",
+    "tile:roofT_concordia",
+    "tile:wall_concordia",
+    "tile:win_concordia"
+   ],
+   "fuente": "art/procesado/edificios/edificio-concordia"
+  },
+  {
+   "nombre": "edificio-diputacion",
+   "w": 128,
+   "h": 96,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_diputacion",
+    "tile:roofT_diputacion",
+    "tile:wall_diputacion",
+    "tile:win_diputacion"
+   ],
+   "fuente": "art/procesado/edificios/edificio-diputacion"
+  },
+  {
+   "nombre": "edificio-disco",
+   "w": 128,
+   "h": 112,
+   "anims": [
+    "base",
+    "puerta"
+   ],
+   "fotogramas": 2,
+   "alias": [
+    "tile:door_bloque"
+   ],
+   "fuente": "art/procesado/edificios/edificio-disco"
+  },
+  {
+   "nombre": "edificio-ensB",
+   "w": 112,
+   "h": 128,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_ensB",
+    "tile:roofT_ensB",
+    "tile:wall_ensB",
+    "tile:win_ensB"
+   ],
+   "fuente": "art/procesado/edificios/edificio-ensB"
+  },
+  {
+   "nombre": "edificio-ensB2",
+   "w": 112,
+   "h": 128,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_ensB2",
+    "tile:roofT_ensB2",
+    "tile:wall_ensB2",
+    "tile:win_ensB2"
+   ],
+   "fuente": "art/procesado/edificios/edificio-ensB2"
+  },
+  {
+   "nombre": "edificio-ermita",
+   "w": 64,
+   "h": 64,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/edificios/edificio-ermita"
+  },
+  {
+   "nombre": "edificio-estacion",
+   "w": 128,
+   "h": 64,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_estacion",
+    "tile:roofT_estacion",
+    "tile:wall_estacion",
+    "tile:win_estacion"
+   ],
+   "fuente": "art/procesado/edificios/edificio-estacion"
+  },
+  {
+   "nombre": "edificio-fabrica",
+   "w": 128,
+   "h": 96,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_fabrica",
+    "tile:roofT_fabrica",
+    "tile:wall_fabrica",
+    "tile:win_fabrica"
+   ],
+   "fuente": "art/procesado/edificios/edificio-fabrica"
+  },
+  {
+   "nombre": "edificio-faro",
+   "w": 32,
+   "h": 80,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/edificios/edificio-faro"
+  },
+  {
+   "nombre": "edificio-fronton",
+   "w": 96,
+   "h": 48,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/edificios/edificio-fronton"
+  },
+  {
+   "nombre": "edificio-garaje",
+   "w": 32,
+   "h": 48,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/edificios/edificio-garaje"
+  },
+  {
+   "nombre": "edificio-gray",
+   "w": 96,
+   "h": 96,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_gray",
+    "tile:roofT_gray",
+    "tile:wall_gray",
+    "tile:win_gray"
+   ],
+   "fuente": "art/procesado/edificios/edificio-gray"
+  },
+  {
+   "nombre": "edificio-gray-puerta",
+   "w": 96,
+   "h": 96,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:door_gray"
+   ],
+   "fuente": "art/procesado/edificios/edificio-gray-puerta"
+  },
+  {
+   "nombre": "edificio-growcity",
+   "w": 96,
+   "h": 96,
+   "anims": [
+    "base",
+    "puerta"
+   ],
+   "fotogramas": 2,
+   "alias": [
+    "tile:door_growcity",
+    "tile:roofB_growcity",
+    "tile:roofT_growcity",
+    "tile:wall_growcity",
+    "tile:win_growcity"
+   ],
+   "fuente": "art/procesado/edificios/edificio-growcity"
+  },
+  {
+   "nombre": "edificio-grua",
+   "w": 64,
+   "h": 112,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_grua",
+    "tile:roofT_grua",
+    "tile:wall_grua",
+    "tile:win_grua"
+   ],
+   "fuente": "art/procesado/edificios/edificio-grua"
+  },
+  {
+   "nombre": "edificio-gruaT",
+   "w": 64,
+   "h": 112,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/edificios/edificio-gruaT"
+  },
+  {
+   "nombre": "edificio-home",
+   "w": 112,
+   "h": 96,
+   "anims": [
+    "base",
+    "puerta"
+   ],
+   "fotogramas": 2,
+   "alias": [
+    "tile:door_home",
+    "tile:roofB_home",
+    "tile:roofT_home",
+    "tile:wall_home",
+    "tile:win_home"
+   ],
+   "fuente": "art/procesado/edificios/edificio-home"
+  },
+  {
+   "nombre": "edificio-iglesiaZ",
+   "w": 96,
+   "h": 128,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_iglesiaZ",
+    "tile:roofT_iglesiaZ",
+    "tile:wall_iglesiaZ",
+    "tile:win_iglesiaZ"
+   ],
+   "fuente": "art/procesado/edificios/edificio-iglesiaZ"
+  },
+  {
+   "nombre": "edificio-kiosko",
+   "w": 48,
+   "h": 32,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_kiosko",
+    "tile:roofT_kiosko",
+    "tile:wall_kiosko",
+    "tile:win_kiosko"
+   ],
+   "fuente": "art/procesado/edificios/edificio-kiosko"
+  },
+  {
+   "nombre": "edificio-ladrillo",
+   "w": 112,
+   "h": 96,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_ladrillo",
+    "tile:roofT_ladrillo",
+    "tile:wall_ladrillo",
+    "tile:win_ladrillo"
+   ],
+   "fuente": "art/procesado/edificios/edificio-ladrillo"
+  },
+  {
+   "nombre": "edificio-ladrillo-pu",
+   "w": 128,
+   "h": 96,
+   "anims": [
+    "puerta"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/edificios/edificio-ladrillo-pu"
+  },
+  {
+   "nombre": "edificio-lavadero",
+   "w": 64,
+   "h": 48,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/edificios/edificio-lavadero"
+  },
+  {
+   "nombre": "edificio-marinera",
+   "w": 64,
+   "h": 96,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_marinera",
+    "tile:roofT_marinera",
+    "tile:wall_marinera",
+    "tile:win_marinera"
+   ],
+   "fuente": "art/procesado/edificios/edificio-marinera"
+  },
+  {
+   "nombre": "edificio-marinera-pu",
+   "w": 128,
+   "h": 96,
+   "anims": [
+    "puerta"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/edificios/edificio-marinera-pu"
+  },
+  {
+   "nombre": "edificio-marinera2",
+   "w": 64,
+   "h": 96,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_marinera2",
+    "tile:roofT_marinera2",
+    "tile:wall_marinera2"
+   ],
+   "fuente": "art/procesado/edificios/edificio-marinera2"
+  },
+  {
+   "nombre": "edificio-marinera3",
+   "w": 64,
+   "h": 96,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_marinera3",
+    "tile:roofT_marinera3",
+    "tile:wall_marinera3",
+    "tile:win_marinera3"
+   ],
+   "fuente": "art/procesado/edificios/edificio-marinera3"
+  },
+  {
+   "nombre": "edificio-marinera3-ruina",
+   "w": 64,
+   "h": 96,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/edificios/edificio-marinera3-ruina"
+  },
+  {
+   "nombre": "edificio-marinera4",
+   "w": 64,
+   "h": 96,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_marinera4",
+    "tile:roofT_marinera4",
+    "tile:wall_marinera4",
+    "tile:win_marinera4"
+   ],
+   "fuente": "art/procesado/edificios/edificio-marinera4"
+  },
+  {
+   "nombre": "edificio-marinera4-ruina",
+   "w": 64,
+   "h": 96,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/edificios/edificio-marinera4-ruina"
+  },
+  {
+   "nombre": "edificio-marinera5",
+   "w": 80,
+   "h": 112,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_marinera5",
+    "tile:roofT_marinera5",
+    "tile:wall_marinera5",
+    "tile:win_marinera5"
+   ],
+   "fuente": "art/procesado/edificios/edificio-marinera5"
+  },
+  {
+   "nombre": "edificio-marinera5-ruina",
+   "w": 80,
+   "h": 112,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/edificios/edificio-marinera5-ruina"
+  },
+  {
+   "nombre": "edificio-marinera6",
+   "w": 48,
+   "h": 80,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_marinera6",
+    "tile:roofT_marinera6",
+    "tile:wall_marinera6",
+    "tile:win_marinera6"
+   ],
+   "fuente": "art/procesado/edificios/edificio-marinera6"
+  },
+  {
+   "nombre": "edificio-marinera6-ruina",
+   "w": 48,
+   "h": 80,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/edificios/edificio-marinera6-ruina"
+  },
+  {
+   "nombre": "edificio-mercado",
+   "w": 128,
+   "h": 80,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_mercado",
+    "tile:roofT_mercado",
+    "tile:wall_mercado",
+    "tile:win_mercado"
+   ],
+   "fuente": "art/procesado/edificios/edificio-mercado"
+  },
+  {
+   "nombre": "edificio-mercadoR",
+   "w": 224,
+   "h": 64,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_mercadoR",
+    "tile:roofT_mercadoR",
+    "tile:wall_mercadoR",
+    "tile:win_mercadoR"
+   ],
+   "fuente": "art/procesado/edificios/edificio-mercadoR"
+  },
+  {
+   "nombre": "edificio-milagrosa",
+   "w": 96,
+   "h": 128,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_milagrosa",
+    "tile:roofT_milagrosa",
+    "tile:wall_milagrosa",
+    "tile:win_milagrosa"
+   ],
+   "fuente": "art/procesado/edificios/edificio-milagrosa"
+  },
+  {
+   "nombre": "edificio-molino",
+   "w": 128,
+   "h": 144,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_molino",
+    "tile:roofT_molino",
+    "tile:wall_molino",
+    "tile:win_molino"
+   ],
+   "fuente": "art/procesado/edificios/edificio-molino"
+  },
+  {
+   "nombre": "edificio-nave",
+   "w": 96,
+   "h": 96,
+   "anims": [
+    "base",
+    "puerta"
+   ],
+   "fotogramas": 2,
+   "alias": [
+    "tile:door_nave",
+    "tile:roofB_nave",
+    "tile:roofT_nave",
+    "tile:wall_nave",
+    "tile:win_nave"
+   ],
+   "fuente": "art/procesado/edificios/edificio-nave"
+  },
+  {
+   "nombre": "edificio-plazaL",
+   "w": 32,
+   "h": 96,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_plazaL",
+    "tile:roofT_plazaL",
+    "tile:wall_plazaL",
+    "tile:win_plazaL"
+   ],
+   "fuente": "art/procesado/edificios/edificio-plazaL"
+  },
+  {
+   "nombre": "edificio-plazaN",
+   "w": 256,
+   "h": 64,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_plazaN",
+    "tile:roofT_plazaN",
+    "tile:wall_plazaN",
+    "tile:win_plazaN"
+   ],
+   "fuente": "art/procesado/edificios/edificio-plazaN"
+  },
+  {
+   "nombre": "edificio-plazaR",
+   "w": 32,
+   "h": 96,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_plazaR",
+    "tile:roofT_plazaR",
+    "tile:wall_plazaR",
+    "tile:win_plazaR"
+   ],
+   "fuente": "art/procesado/edificios/edificio-plazaR"
+  },
+  {
+   "nombre": "edificio-plazaS",
+   "w": 112,
+   "h": 64,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_plazaS",
+    "tile:roofT_plazaS",
+    "tile:wall_plazaS",
+    "tile:win_plazaS"
+   ],
+   "fuente": "art/procesado/edificios/edificio-plazaS"
+  },
+  {
+   "nombre": "edificio-prensa",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/edificios/edificio-prensa"
+  },
+  {
+   "nombre": "edificio-reloj",
+   "w": 32,
+   "h": 80,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/edificios/edificio-reloj"
+  },
+  {
+   "nombre": "edificio-sanAnton",
+   "w": 96,
+   "h": 96,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_sanAnton",
+    "tile:roofT_sanAnton",
+    "tile:wall_sanAnton",
+    "tile:win_sanAnton"
+   ],
+   "fuente": "art/procesado/edificios/edificio-sanAnton"
+  },
+  {
+   "nombre": "edificio-sanNicolas",
+   "w": 96,
+   "h": 112,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_sanNicolas",
+    "tile:roofT_sanNicolas",
+    "tile:wall_sanNicolas",
+    "tile:win_sanNicolas"
+   ],
+   "fuente": "art/procesado/edificios/edificio-sanNicolas"
+  },
+  {
+   "nombre": "edificio-shop",
+   "w": 112,
+   "h": 96,
+   "anims": [
+    "base",
+    "puerta"
+   ],
+   "fotogramas": 2,
+   "alias": [
+    "tile:door_shop",
+    "tile:roofB_shop",
+    "tile:roofT_shop",
+    "tile:wall_shop",
+    "tile:win_shop"
+   ],
+   "fuente": "art/procesado/edificios/edificio-shop"
+  },
+  {
+   "nombre": "edificio-teatro",
+   "w": 128,
+   "h": 112,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_teatro",
+    "tile:roofT_teatro",
+    "tile:wall_teatro",
+    "tile:win_teatro"
+   ],
+   "fuente": "art/procesado/edificios/edificio-teatro"
+  },
+  {
+   "nombre": "edificio-torreBBVA",
+   "w": 96,
+   "h": 224,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_torreBBVA",
+    "tile:roofT_torreBBVA",
+    "tile:wall_torreBBVA",
+    "tile:win_torreBBVA"
+   ],
+   "fuente": "art/procesado/edificios/edificio-torreBBVA"
+  },
+  {
+   "nombre": "edificio-torreZ",
+   "w": 96,
+   "h": 144,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_torreZ",
+    "tile:roofT_torreZ",
+    "tile:wall_torreZ",
+    "tile:win_torreZ"
+   ],
+   "fuente": "art/procesado/edificios/edificio-torreZ"
+  },
+  {
+   "nombre": "edificio-torreZ2",
+   "w": 96,
+   "h": 144,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:roofB_torreZ2",
+    "tile:roofT_torreZ2",
+    "tile:wall_torreZ2",
+    "tile:win_torreZ2"
+   ],
+   "fuente": "art/procesado/edificios/edificio-torreZ2"
+  }
+ ],
+ "interiores": [
+  {
+   "nombre": "almacen",
+   "w": 18,
+   "h": 25,
+   "anims": [
+    "alm-bote",
+    "alm-bote-g",
+    "alm-caja",
+    "alm-camarote",
+    "alm-cog-p-1",
+    "alm-cog-p-1-g",
+    "alm-cog-p-1-xl",
+    "alm-cog-p-2",
+    "alm-cog-p-2-g",
+    "alm-cog-p-2-xl",
+    "alm-cog-p-3",
+    "alm-cog-p-3-g",
+    "alm-cog-p-3-xl",
+    "alm-cog-p-4",
+    "alm-cog-p-4-g",
+    "alm-cog-p-4-xl",
+    "alm-cog-s-1",
+    "alm-cog-s-1-g",
+    "alm-cog-s-1-xl",
+    "alm-cog-s-2",
+    "alm-cog-s-2-g",
+    "alm-cog-s-2-xl",
+    "alm-cog-s-3",
+    "alm-cog-s-3-g",
+    "alm-cog-s-3-xl",
+    "alm-cog-s-4",
+    "alm-cog-s-4-g",
+    "alm-cog-s-4-xl",
+    "alm-etiqueta",
+    "alm-etiqueta-g",
+    "alm-fajo",
+    "alm-fajo-g",
+    "alm-guardar",
+    "alm-ic-cu",
+    "alm-ic-eur",
+    "alm-ic-g",
+    "alm-ic-hr",
+    "alm-ic-mc",
+    "alm-ic-thc",
+    "alm-mas",
+    "alm-mas-g",
+    "alm-mas-xl",
+    "alm-nevera",
+    "alm-panel",
+    "alm-tarro",
+    "alm-tarro-g",
+    "alm-tarro-s",
+    "alm-tarro-s-g",
+    "alm-tarro-xl",
+    "alm-tarro-xl-s",
+    "alm-x-charas-1",
+    "alm-x-charas-1-g",
+    "alm-x-charas-2",
+    "alm-x-charas-2-g",
+    "alm-x-charas-3",
+    "alm-x-charas-3-g",
+    "alm-x-charas-4",
+    "alm-x-charas-4-g",
+    "alm-x-hash-1",
+    "alm-x-hash-1-g",
+    "alm-x-hash-2",
+    "alm-x-hash-2-g",
+    "alm-x-hash-3",
+    "alm-x-hash-3-g",
+    "alm-x-hash-4",
+    "alm-x-hash-4-g",
+    "alm-x-ice-1",
+    "alm-x-ice-1-g",
+    "alm-x-ice-2",
+    "alm-x-ice-2-g",
+    "alm-x-ice-3",
+    "alm-x-ice-3-g",
+    "alm-x-ice-4",
+    "alm-x-ice-4-g",
+    "alm-x-moon-1",
+    "alm-x-moon-1-g",
+    "alm-x-moon-2",
+    "alm-x-moon-2-g",
+    "alm-x-moon-3",
+    "alm-x-moon-3-g",
+    "alm-x-moon-4",
+    "alm-x-moon-4-g",
+    "alm-x-rosin-1",
+    "alm-x-rosin-1-g",
+    "alm-x-rosin-2",
+    "alm-x-rosin-2-g",
+    "alm-x-rosin-3",
+    "alm-x-rosin-3-g",
+    "alm-x-rosin-4",
+    "alm-x-rosin-4-g",
+    "alm-x-rosin-cu-1",
+    "alm-x-rosin-cu-1-g",
+    "alm-x-rosin-cu-2",
+    "alm-x-rosin-cu-2-g",
+    "alm-x-rosin-cu-3",
+    "alm-x-rosin-cu-3-g",
+    "alm-x-rosin-cu-4",
+    "alm-x-rosin-cu-4-g",
+    "alm-x-seco-1",
+    "alm-x-seco-1-g",
+    "alm-x-seco-2",
+    "alm-x-seco-2-g",
+    "alm-x-seco-3",
+    "alm-x-seco-3-g",
+    "alm-x-seco-4",
+    "alm-x-seco-4-g",
+    "alm-x-stat-1",
+    "alm-x-stat-1-g",
+    "alm-x-stat-2",
+    "alm-x-stat-2-g",
+    "alm-x-stat-3",
+    "alm-x-stat-3-g",
+    "alm-x-stat-4",
+    "alm-x-stat-4-g"
+   ],
+   "fotogramas": 114,
+   "alias": [
+    "misc:alm-bote",
+    "misc:alm-bote-g",
+    "misc:alm-caja",
+    "misc:alm-camarote",
+    "misc:alm-cog-p-1",
+    "misc:alm-cog-p-1-g",
+    "misc:alm-cog-p-1-xl",
+    "misc:alm-cog-p-2",
+    "misc:alm-cog-p-2-g",
+    "misc:alm-cog-p-2-xl",
+    "misc:alm-cog-p-3",
+    "misc:alm-cog-p-3-g",
+    "misc:alm-cog-p-3-xl",
+    "misc:alm-cog-p-4",
+    "misc:alm-cog-p-4-g",
+    "misc:alm-cog-p-4-xl",
+    "misc:alm-cog-s-1",
+    "misc:alm-cog-s-1-g",
+    "misc:alm-cog-s-1-xl",
+    "misc:alm-cog-s-2",
+    "misc:alm-cog-s-2-g",
+    "misc:alm-cog-s-2-xl",
+    "misc:alm-cog-s-3",
+    "misc:alm-cog-s-3-g",
+    "misc:alm-cog-s-3-xl",
+    "misc:alm-cog-s-4",
+    "misc:alm-cog-s-4-g",
+    "misc:alm-cog-s-4-xl",
+    "misc:alm-etiqueta",
+    "misc:alm-etiqueta-g",
+    "misc:alm-fajo",
+    "misc:alm-fajo-g",
+    "misc:alm-guardar",
+    "misc:alm-ic-cu",
+    "misc:alm-ic-eur",
+    "misc:alm-ic-g",
+    "misc:alm-ic-hr",
+    "misc:alm-ic-mc",
+    "misc:alm-ic-thc",
+    "misc:alm-mas",
+    "misc:alm-mas-g",
+    "misc:alm-mas-xl",
+    "misc:alm-nevera",
+    "misc:alm-panel",
+    "misc:alm-tarro",
+    "misc:alm-tarro-g",
+    "misc:alm-tarro-s",
+    "misc:alm-tarro-s-g",
+    "misc:alm-tarro-xl",
+    "misc:alm-tarro-xl-s",
+    "misc:alm-x-charas-1",
+    "misc:alm-x-charas-1-g",
+    "misc:alm-x-charas-2",
+    "misc:alm-x-charas-2-g",
+    "misc:alm-x-charas-3",
+    "misc:alm-x-charas-3-g",
+    "misc:alm-x-charas-4",
+    "misc:alm-x-charas-4-g",
+    "misc:alm-x-hash-1",
+    "misc:alm-x-hash-1-g",
+    "misc:alm-x-hash-2",
+    "misc:alm-x-hash-2-g",
+    "misc:alm-x-hash-3",
+    "misc:alm-x-hash-3-g",
+    "misc:alm-x-hash-4",
+    "misc:alm-x-hash-4-g",
+    "misc:alm-x-ice-1",
+    "misc:alm-x-ice-1-g",
+    "misc:alm-x-ice-2",
+    "misc:alm-x-ice-2-g",
+    "misc:alm-x-ice-3",
+    "misc:alm-x-ice-3-g",
+    "misc:alm-x-ice-4",
+    "misc:alm-x-ice-4-g",
+    "misc:alm-x-moon-1",
+    "misc:alm-x-moon-1-g",
+    "misc:alm-x-moon-2",
+    "misc:alm-x-moon-2-g",
+    "misc:alm-x-moon-3",
+    "misc:alm-x-moon-3-g",
+    "misc:alm-x-moon-4",
+    "misc:alm-x-moon-4-g",
+    "misc:alm-x-rosin-1",
+    "misc:alm-x-rosin-1-g",
+    "misc:alm-x-rosin-2",
+    "misc:alm-x-rosin-2-g",
+    "misc:alm-x-rosin-3",
+    "misc:alm-x-rosin-3-g",
+    "misc:alm-x-rosin-4",
+    "misc:alm-x-rosin-4-g",
+    "misc:alm-x-rosin-cu-1",
+    "misc:alm-x-rosin-cu-1-g",
+    "misc:alm-x-rosin-cu-2",
+    "misc:alm-x-rosin-cu-2-g",
+    "misc:alm-x-rosin-cu-3",
+    "misc:alm-x-rosin-cu-3-g",
+    "misc:alm-x-rosin-cu-4",
+    "misc:alm-x-rosin-cu-4-g",
+    "misc:alm-x-seco-1",
+    "misc:alm-x-seco-1-g",
+    "misc:alm-x-seco-2",
+    "misc:alm-x-seco-2-g",
+    "misc:alm-x-seco-3",
+    "misc:alm-x-seco-3-g",
+    "misc:alm-x-seco-4",
+    "misc:alm-x-seco-4-g",
+    "misc:alm-x-stat-1",
+    "misc:alm-x-stat-1-g",
+    "misc:alm-x-stat-2",
+    "misc:alm-x-stat-2-g",
+    "misc:alm-x-stat-3",
+    "misc:alm-x-stat-3-g",
+    "misc:alm-x-stat-4",
+    "misc:alm-x-stat-4-g"
+   ],
+   "fuente": "art/procesado/interiores/almacen"
+  },
+  {
+   "nombre": "bajo-alto",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "armS-0-0-0",
+    "armS-0-0-1",
+    "armS-0-0-2",
+    "armS-0-1-0",
+    "armS-0-1-1",
+    "armS-0-1-2",
+    "armS-0-2-0",
+    "armS-0-2-1",
+    "armS-0-2-2",
+    "armS-1-0-0",
+    "armS-1-0-1",
+    "armS-1-0-2",
+    "armS-1-1-0",
+    "armS-1-1-1",
+    "armS-1-1-2",
+    "armS-1-2-0",
+    "armS-1-2-1",
+    "armS-1-2-2",
+    "armS-2-0-0",
+    "armS-2-0-1",
+    "armS-2-0-2",
+    "armS-2-1-0",
+    "armS-2-1-1",
+    "armS-2-1-2",
+    "armS-2-2-0",
+    "armS-2-2-1",
+    "armS-2-2-2",
+    "mesaS-0-0",
+    "mesaS-0-1",
+    "mesaS-1-0",
+    "mesaS-1-1"
+   ],
+   "fotogramas": 31,
+   "alias": [
+    "obj:armS",
+    "obj:mesaS"
+   ],
+   "fuente": "art/procesado/interiores/bajo-alto"
+  },
+  {
+   "nombre": "banco-tia",
+   "w": 48,
+   "h": 48,
+   "anims": [
+    "btArchivo",
+    "btCamara",
+    "btCata",
+    "btFichero",
+    "btLab",
+    "btMostrador",
+    "btPlaca",
+    "btTapado"
+   ],
+   "fotogramas": 8,
+   "alias": [
+    "obj:btArchivo",
+    "obj:btCamara",
+    "obj:btCata",
+    "obj:btFichero",
+    "obj:btLab",
+    "obj:btMostrador",
+    "obj:btPlaca",
+    "obj:btTapado"
+   ],
+   "fuente": "art/procesado/interiores/banco-tia"
+  },
+  {
+   "nombre": "camarote-alto",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "escaleraC",
+    "estanteC"
+   ],
+   "fotogramas": 2,
+   "alias": [
+    "obj:escaleraC",
+    "obj:estanteC"
+   ],
+   "fuente": "art/procesado/interiores/camarote-alto"
+  },
+  {
+   "nombre": "casa-reforma",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "alf0a",
+    "alf0a-1",
+    "alf0a-2",
+    "alf0a-3",
+    "alf0b",
+    "alf0b-1",
+    "alf0b-2",
+    "alf0b-3",
+    "alf0c",
+    "alf0c-1",
+    "alf0c-2",
+    "alf0c-3",
+    "alf0d",
+    "alf0d-1",
+    "alf0d-2",
+    "alf0d-3",
+    "alf1a",
+    "alf1a-1",
+    "alf1a-2",
+    "alf1a-3",
+    "alf1b",
+    "alf1b-1",
+    "alf1b-2",
+    "alf1b-3",
+    "alf1c",
+    "alf1c-1",
+    "alf1c-2",
+    "alf1c-3",
+    "alf1d",
+    "alf1d-1",
+    "alf1d-2",
+    "alf1d-3",
+    "alf2a",
+    "alf2a-1",
+    "alf2a-2",
+    "alf2a-3",
+    "alf2b",
+    "alf2b-1",
+    "alf2b-2",
+    "alf2b-3",
+    "alf2c",
+    "alf2c-1",
+    "alf2c-2",
+    "alf2c-3",
+    "alf2d",
+    "alf2d-1",
+    "alf2d-2",
+    "alf2d-3",
+    "floor-1",
+    "floor-2",
+    "floor-3",
+    "iwB_home-1",
+    "iwB_home-2",
+    "iwB_home-3",
+    "iwT_home-1",
+    "iwT_home-2",
+    "iwT_home-3"
+   ],
+   "fotogramas": 57,
+   "alias": [
+    "tile:alf0a",
+    "tile:alf0a-1",
+    "tile:alf0a-2",
+    "tile:alf0a-3",
+    "tile:alf0b",
+    "tile:alf0b-1",
+    "tile:alf0b-2",
+    "tile:alf0b-3",
+    "tile:alf0c",
+    "tile:alf0c-1",
+    "tile:alf0c-2",
+    "tile:alf0c-3",
+    "tile:alf0d",
+    "tile:alf0d-1",
+    "tile:alf0d-2",
+    "tile:alf0d-3",
+    "tile:alf1a",
+    "tile:alf1a-1",
+    "tile:alf1a-2",
+    "tile:alf1a-3",
+    "tile:alf1b",
+    "tile:alf1b-1",
+    "tile:alf1b-2",
+    "tile:alf1b-3",
+    "tile:alf1c",
+    "tile:alf1c-1",
+    "tile:alf1c-2",
+    "tile:alf1c-3",
+    "tile:alf1d",
+    "tile:alf1d-1",
+    "tile:alf1d-2",
+    "tile:alf1d-3",
+    "tile:alf2a",
+    "tile:alf2a-1",
+    "tile:alf2a-2",
+    "tile:alf2a-3",
+    "tile:alf2b",
+    "tile:alf2b-1",
+    "tile:alf2b-2",
+    "tile:alf2b-3",
+    "tile:alf2c",
+    "tile:alf2c-1",
+    "tile:alf2c-2",
+    "tile:alf2c-3",
+    "tile:alf2d",
+    "tile:alf2d-1",
+    "tile:alf2d-2",
+    "tile:alf2d-3",
+    "tile:floor-1",
+    "tile:floor-2",
+    "tile:floor-3",
+    "tile:iwB_home-1",
+    "tile:iwB_home-2",
+    "tile:iwB_home-3",
+    "tile:iwT_home-1",
+    "tile:iwT_home-2",
+    "tile:iwT_home-3"
+   ],
+   "fuente": "art/procesado/interiores/casa-reforma"
+  },
+  {
+   "nombre": "conce-expo",
+   "w": 80,
+   "h": 48,
+   "anims": [
+    "expoM",
+    "expoMo",
+    "expoS",
+    "expoU"
+   ],
+   "fotogramas": 4,
+   "alias": [
+    "obj:expoM",
+    "obj:expoMo",
+    "obj:expoS",
+    "obj:expoU"
+   ],
+   "fuente": "art/procesado/interiores/conce-expo"
+  },
+  {
+   "nombre": "cuarto-cultivo",
+   "w": 240,
+   "h": 160,
+   "anims": [
+    "cuarto-cultivo"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "misc:cuarto-cultivo"
+   ],
+   "fuente": "art/procesado/interiores/cuarto-cultivo"
+  },
+  {
+   "nombre": "despacho-alto",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "cajaD"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "obj:cajaD"
+   ],
+   "fuente": "art/procesado/interiores/despacho-alto"
+  },
+  {
+   "nombre": "despacho-ancho",
+   "w": 48,
+   "h": 48,
+   "anims": [
+    "monD"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "obj:monD"
+   ],
+   "fuente": "art/procesado/interiores/despacho-ancho"
+  },
+  {
+   "nombre": "escala-alto",
+   "w": 32,
+   "h": 48,
+   "anims": [
+    "e-barcounter",
+    "e-barraD",
+    "e-barrilT",
+    "e-bench",
+    "e-btable",
+    "e-cajaL",
+    "e-cambioL",
+    "e-counter",
+    "e-display",
+    "e-jukebox",
+    "e-lab",
+    "e-lab2",
+    "e-lavaL",
+    "e-mesaC",
+    "e-mesita",
+    "e-mesita-ensanche",
+    "e-mesita-fundicion",
+    "e-mesita-itsaso",
+    "e-mesita-kalea",
+    "e-pc",
+    "e-secaL",
+    "e-table",
+    "e-vitrina",
+    "e-vitrina-ensanche",
+    "e-vitrina-fundicion",
+    "e-vitrina-itsaso",
+    "e-vitrina-kalea"
+   ],
+   "fotogramas": 27,
+   "alias": [
+    "obj:e-barcounter",
+    "obj:e-barraD",
+    "obj:e-barrilT",
+    "obj:e-bench",
+    "obj:e-btable",
+    "obj:e-cajaL",
+    "obj:e-cambioL",
+    "obj:e-counter",
+    "obj:e-display",
+    "obj:e-jukebox",
+    "obj:e-lab",
+    "obj:e-lab2",
+    "obj:e-lavaL",
+    "obj:e-mesaC",
+    "obj:e-mesita",
+    "obj:e-pc",
+    "obj:e-secaL",
+    "obj:e-table",
+    "obj:e-vitrina"
+   ],
+   "fuente": "art/procesado/interiores/escala-alto"
+  },
+  {
+   "nombre": "escala-ancho",
+   "w": 48,
+   "h": 48,
+   "anims": [
+    "e-sofaB",
+    "e-sofaB-ensanche",
+    "e-sofaB-fundicion",
+    "e-sofaB-itsaso",
+    "e-sofaB-kalea",
+    "e-sofaF",
+    "e-sofaF-ensanche",
+    "e-sofaF-fundicion",
+    "e-sofaF-itsaso",
+    "e-sofaF-kalea",
+    "e-sofaV"
+   ],
+   "fotogramas": 11,
+   "alias": [
+    "obj:e-sofaB",
+    "obj:e-sofaF",
+    "obj:e-sofaV"
+   ],
+   "fuente": "art/procesado/interiores/escala-ancho"
+  },
+  {
+   "nombre": "garaje-alto",
+   "w": 32,
+   "h": 48,
+   "anims": [
+    "garrafasG",
+    "grifoG"
+   ],
+   "fotogramas": 2,
+   "alias": [
+    "obj:garrafasG",
+    "obj:grifoG"
+   ],
+   "fuente": "art/procesado/interiores/garaje-alto"
+  },
+  {
+   "nombre": "garaje-coche",
+   "w": 80,
+   "h": 48,
+   "anims": [
+    "gS"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "obj:gS"
+   ],
+   "fuente": "art/procesado/interiores/garaje-coche"
+  },
+  {
+   "nombre": "garaje-suelo",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "floorGl"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:floorGl"
+   ],
+   "fuente": "art/procesado/interiores/garaje-suelo"
+  },
+  {
+   "nombre": "interior-baile",
+   "w": 64,
+   "h": 16,
+   "anims": [
+    "baile"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:baile"
+   ],
+   "fuente": "art/procesado/interiores/interior-baile"
+  },
+  {
+   "nombre": "interior-bar",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "floorB",
+    "iwB_bar",
+    "iwT_bar"
+   ],
+   "fotogramas": 3,
+   "alias": [
+    "tile:floorB",
+    "tile:iwB_bar",
+    "tile:iwT_bar"
+   ],
+   "fuente": "art/procesado/interiores/interior-bar"
+  },
+  {
+   "nombre": "interior-bilbao",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "alfombraI",
+    "escalonI",
+    "escalonT",
+    "floorIg",
+    "floorMe",
+    "floorTeat",
+    "iwB_ig",
+    "iwB_me",
+    "iwB_teat",
+    "iwB_teatF",
+    "iwB_teatP",
+    "iwT_ig",
+    "iwT_me",
+    "iwT_teat",
+    "presbI",
+    "tablado"
+   ],
+   "fotogramas": 16,
+   "alias": [
+    "tile:alfombraI",
+    "tile:escalonI",
+    "tile:escalonT",
+    "tile:floorIg",
+    "tile:floorMe",
+    "tile:floorTeat",
+    "tile:iwB_ig",
+    "tile:iwB_me",
+    "tile:iwB_teat",
+    "tile:iwB_teatF",
+    "tile:iwB_teatP",
+    "tile:iwT_ig",
+    "tile:iwT_me",
+    "tile:iwT_teat",
+    "tile:presbI",
+    "tile:tablado"
+   ],
+   "fuente": "art/procesado/interiores/interior-bilbao"
+  },
+  {
+   "nombre": "interior-bilbao-alto",
+   "w": 32,
+   "h": 48,
+   "anims": [
+    "bancoI",
+    "butaca",
+    "cajasMe",
+    "cartelT",
+    "cartelT2",
+    "cepilloI",
+    "cirioI",
+    "columnaI",
+    "maquinaE",
+    "pilaI",
+    "plantaT",
+    "taburMe",
+    "telonD",
+    "telonI",
+    "velasI"
+   ],
+   "fotogramas": 15,
+   "alias": [
+    "obj:bancoI",
+    "obj:butaca",
+    "obj:cajasMe",
+    "obj:cartelT",
+    "obj:cartelT2",
+    "obj:cepilloI",
+    "obj:cirioI",
+    "obj:columnaI",
+    "obj:maquinaE",
+    "obj:pilaI",
+    "obj:plantaT",
+    "obj:taburMe",
+    "obj:telonD",
+    "obj:telonI",
+    "obj:velasI"
+   ],
+   "fuente": "art/procesado/interiores/interior-bilbao-alto"
+  },
+  {
+   "nombre": "interior-bilbao-ancho",
+   "w": 48,
+   "h": 48,
+   "anims": [
+    "altarI",
+    "barraMe",
+    "confesI",
+    "cruzZ",
+    "decoT",
+    "palcoT",
+    "panelE",
+    "puestoCa",
+    "puestoEs",
+    "puestoFl",
+    "puestoFr",
+    "puestoPa",
+    "puestoPe",
+    "puestoQu",
+    "puestoVe",
+    "retabloB",
+    "retabloI",
+    "ruedaM",
+    "taquillaT"
+   ],
+   "fotogramas": 19,
+   "alias": [
+    "obj:altarI",
+    "obj:barraMe",
+    "obj:confesI",
+    "obj:cruzZ",
+    "obj:decoT",
+    "obj:palcoT",
+    "obj:panelE",
+    "obj:puestoCa",
+    "obj:puestoEs",
+    "obj:puestoFl",
+    "obj:puestoFr",
+    "obj:puestoPa",
+    "obj:puestoPe",
+    "obj:puestoQu",
+    "obj:puestoVe",
+    "obj:retabloB",
+    "obj:retabloI",
+    "obj:ruedaM",
+    "obj:taquillaT"
+   ],
+   "fuente": "art/procesado/interiores/interior-bilbao-ancho"
+  },
+  {
+   "nombre": "interior-estanco",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "floorE",
+    "floorV",
+    "iwB_est",
+    "iwT_est"
+   ],
+   "fotogramas": 4,
+   "alias": [
+    "tile:floorE",
+    "tile:floorV",
+    "tile:iwB_est",
+    "tile:iwT_est"
+   ],
+   "fuente": "art/procesado/interiores/interior-estanco"
+  },
+  {
+   "nombre": "interior-home",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "floor",
+    "iwB_home",
+    "iwT_home"
+   ],
+   "fotogramas": 3,
+   "alias": [
+    "tile:floor",
+    "tile:iwB_home",
+    "tile:iwT_home"
+   ],
+   "fuente": "art/procesado/interiores/interior-home"
+  },
+  {
+   "nombre": "interior-lab",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "floorLab",
+    "floorLabL",
+    "iwB_lab",
+    "iwT_lab"
+   ],
+   "fotogramas": 4,
+   "alias": [
+    "tile:floorLab",
+    "tile:floorLabL",
+    "tile:iwB_lab",
+    "tile:iwT_lab"
+   ],
+   "fuente": "art/procesado/interiores/interior-lab"
+  },
+  {
+   "nombre": "interior-locales",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "floorC",
+    "floorC_ensanche",
+    "floorC_fundicion",
+    "floorC_itsaso",
+    "floorC_kalea",
+    "floorD",
+    "floorG",
+    "floorK",
+    "floorN",
+    "floorSe",
+    "iwB_bajo",
+    "iwB_club",
+    "iwB_club_ensanche",
+    "iwB_club_fundicion",
+    "iwB_club_itsaso",
+    "iwB_club_kalea",
+    "iwB_conce",
+    "iwB_disco",
+    "iwB_grow",
+    "iwB_nave",
+    "iwT_bajo",
+    "iwT_club",
+    "iwT_club_ensanche",
+    "iwT_club_fundicion",
+    "iwT_club_itsaso",
+    "iwT_club_kalea",
+    "iwT_conce",
+    "iwT_disco",
+    "iwT_grow",
+    "iwT_nave"
+   ],
+   "fotogramas": 30,
+   "alias": [
+    "tile:floorC",
+    "tile:floorC_ensanche",
+    "tile:floorC_fundicion",
+    "tile:floorC_itsaso",
+    "tile:floorC_kalea",
+    "tile:floorD",
+    "tile:floorG",
+    "tile:floorK",
+    "tile:floorN",
+    "tile:floorSe",
+    "tile:iwB_bajo",
+    "tile:iwB_club",
+    "tile:iwB_club_ensanche",
+    "tile:iwB_club_fundicion",
+    "tile:iwB_club_itsaso",
+    "tile:iwB_club_kalea",
+    "tile:iwB_conce",
+    "tile:iwB_disco",
+    "tile:iwB_grow",
+    "tile:iwB_nave",
+    "tile:iwT_bajo",
+    "tile:iwT_club",
+    "tile:iwT_club_ensanche",
+    "tile:iwT_club_fundicion",
+    "tile:iwT_club_itsaso",
+    "tile:iwT_club_kalea",
+    "tile:iwT_conce",
+    "tile:iwT_disco",
+    "tile:iwT_grow",
+    "tile:iwT_nave"
+   ],
+   "fuente": "art/procesado/interiores/interior-locales"
+  },
+  {
+   "nombre": "interior-negocios",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "floorLv",
+    "floorPa",
+    "floorTa",
+    "floorTb",
+    "iwB_lav",
+    "iwB_pan",
+    "iwB_tab",
+    "iwB_taller",
+    "iwT_lav",
+    "iwT_pan",
+    "iwT_tab",
+    "iwT_taller"
+   ],
+   "fotogramas": 12,
+   "alias": [
+    "tile:floorLv",
+    "tile:floorPa",
+    "tile:floorTa",
+    "tile:floorTb",
+    "tile:iwB_lav",
+    "tile:iwB_pan",
+    "tile:iwB_tab",
+    "tile:iwB_taller",
+    "tile:iwT_lav",
+    "tile:iwT_pan",
+    "tile:iwT_tab",
+    "tile:iwT_taller"
+   ],
+   "fuente": "art/procesado/interiores/interior-negocios"
+  },
+  {
+   "nombre": "interior-shop",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "floorS",
+    "iwB_shop",
+    "iwT_shop"
+   ],
+   "fotogramas": 3,
+   "alias": [
+    "tile:floorS",
+    "tile:iwB_shop",
+    "tile:iwT_shop"
+   ],
+   "fuente": "art/procesado/interiores/interior-shop"
+  },
+  {
+   "nombre": "interior-taller",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "floorTc",
+    "floorTc2",
+    "floorTc3",
+    "floorTcR",
+    "floorTcT",
+    "floorTd",
+    "floorTg",
+    "floorTr"
+   ],
+   "fotogramas": 8,
+   "alias": [
+    "tile:floorTc",
+    "tile:floorTc2",
+    "tile:floorTc3",
+    "tile:floorTcR",
+    "tile:floorTcT",
+    "tile:floorTd",
+    "tile:floorTg",
+    "tile:floorTr"
+   ],
+   "fuente": "art/procesado/interiores/interior-taller"
+  },
+  {
+   "nombre": "lab-alto",
+   "w": 32,
+   "h": 48,
+   "anims": [
+    "labAutoclave",
+    "labBotiquin",
+    "labDucha",
+    "labEstufa",
+    "labExtintor",
+    "labLavaojos",
+    "labNevera",
+    "labNormas",
+    "labPercha",
+    "labPila",
+    "labResiduos",
+    "labTaburete",
+    "puertaLab",
+    "puertaLabP"
+   ],
+   "fotogramas": 14,
+   "alias": [
+    "obj:labAutoclave",
+    "obj:labBotiquin",
+    "obj:labDucha",
+    "obj:labEstufa",
+    "obj:labExtintor",
+    "obj:labLavaojos",
+    "obj:labNevera",
+    "obj:labNormas",
+    "obj:labPercha",
+    "obj:labPila",
+    "obj:labResiduos",
+    "obj:labTaburete",
+    "obj:puertaLab",
+    "obj:puertaLabP"
+   ],
+   "fuente": "art/procesado/interiores/lab-alto"
+  },
+  {
+   "nombre": "lab-ancho",
+   "w": 48,
+   "h": 48,
+   "anims": [
+    "labBalanza",
+    "labFlujo",
+    "labMicro"
+   ],
+   "fotogramas": 3,
+   "alias": [
+    "obj:labBalanza",
+    "obj:labFlujo",
+    "obj:labMicro"
+   ],
+   "fuente": "art/procesado/interiores/lab-ancho"
+  },
+  {
+   "nombre": "locales-16",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "barraD",
+    "botesW",
+    "cartelC",
+    "catalogoK",
+    "copas",
+    "cordon",
+    "cordonF",
+    "ctrlN",
+    "cuboS",
+    "diana",
+    "engranaje",
+    "extrG",
+    "extrN",
+    "filtroN",
+    "focoN-lec-0",
+    "focoN-lec-1",
+    "focoN-led-0",
+    "focoN-led-1",
+    "focoN-sodio-0",
+    "focoN-sodio-1",
+    "fotoK",
+    "fotoMaite",
+    "humidS",
+    "macetasP",
+    "mesaV",
+    "mesita",
+    "mesita-ensanche",
+    "mesita-fundicion",
+    "mesita-itsaso",
+    "mesita-kalea",
+    "neon",
+    "neonG",
+    "neonH",
+    "ojoBuey",
+    "pizarra",
+    "preciosK",
+    "red",
+    "rotuloL-0",
+    "rotuloL-1",
+    "ruedasK",
+    "sacos",
+    "semillero",
+    "tacos",
+    "tarros",
+    "timon",
+    "tuboS",
+    "vitrina",
+    "vitrina-ensanche",
+    "vitrina-fundicion",
+    "vitrina-itsaso",
+    "vitrina-kalea"
+   ],
+   "fotogramas": 51,
+   "alias": [
+    "obj:barraD",
+    "obj:botesW",
+    "obj:cartelC",
+    "obj:catalogoK",
+    "obj:copas",
+    "obj:cordon",
+    "obj:cordonF",
+    "obj:ctrlN",
+    "obj:cuboS",
+    "obj:diana",
+    "obj:engranaje",
+    "obj:extrG",
+    "obj:extrN",
+    "obj:filtroN",
+    "obj:focoN",
+    "obj:fotoK",
+    "obj:humidS",
+    "obj:macetasP",
+    "obj:mesaV",
+    "obj:mesita",
+    "obj:neon",
+    "obj:neonG",
+    "obj:neonH",
+    "obj:ojoBuey",
+    "obj:pizarra",
+    "obj:preciosK",
+    "obj:red",
+    "obj:rotuloL",
+    "obj:ruedasK",
+    "obj:sacos",
+    "obj:semillero",
+    "obj:tacos",
+    "obj:tarros",
+    "obj:timon",
+    "obj:tuboS",
+    "obj:vitrina"
+   ],
+   "fuente": "art/procesado/interiores/locales-16"
+  },
+  {
+   "nombre": "locales-alto",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "altavoz",
+    "baldaS",
+    "bandejaS-colonizando-0",
+    "bandejaS-colonizando-1",
+    "bandejaS-contaminada-0",
+    "bandejaS-contaminada-1",
+    "bandejaS-fructificando-0",
+    "bandejaS-fructificando-1",
+    "bandejaS-lista-0",
+    "bandejaS-lista-1",
+    "bandejaS-seca-0",
+    "bandejaS-seca-1",
+    "banderaK",
+    "cafeK",
+    "cajero",
+    "estanteN",
+    "libreria",
+    "riegoN",
+    "secaS-0",
+    "secaS-1",
+    "secadero",
+    "tanqueN"
+   ],
+   "fotogramas": 22,
+   "alias": [
+    "obj:altavoz",
+    "obj:baldaS",
+    "obj:banderaK",
+    "obj:cafeK",
+    "obj:cajero",
+    "obj:estanteN",
+    "obj:libreria",
+    "obj:riegoN",
+    "obj:secaS",
+    "obj:secadero",
+    "obj:tanqueN"
+   ],
+   "fuente": "art/procesado/interiores/locales-alto"
+  },
+  {
+   "nombre": "locales-ancho",
+   "w": 48,
+   "h": 48,
+   "anims": [
+    "billar",
+    "billar-ensanche",
+    "billar-fundicion",
+    "billar-itsaso",
+    "billar-kalea",
+    "cabina",
+    "carpaDemo",
+    "carpaM-0",
+    "carpaM-1",
+    "carpaM-2",
+    "carpaM-3",
+    "carpaM-4",
+    "clonN-0",
+    "clonN-1",
+    "clonN-2",
+    "escritorio",
+    "fotoMaite",
+    "mesaK",
+    "mesaN-0",
+    "mesaN-1",
+    "plantasN-1",
+    "plantasN-2-h",
+    "plantasN-2-i",
+    "plantasN-2-s",
+    "plantasN-3-h",
+    "plantasN-3-i",
+    "plantasN-3-s",
+    "plantasN-4-h",
+    "plantasN-4-i",
+    "plantasN-4-s",
+    "rotuloK",
+    "sofaB",
+    "sofaB-ensanche",
+    "sofaB-fundicion",
+    "sofaB-itsaso",
+    "sofaB-kalea",
+    "sofaF",
+    "sofaF-ensanche",
+    "sofaF-fundicion",
+    "sofaF-itsaso",
+    "sofaF-kalea",
+    "sofaV"
+   ],
+   "fotogramas": 42,
+   "alias": [
+    "obj:billar",
+    "obj:cabina",
+    "obj:carpaDemo",
+    "obj:carpaK0",
+    "obj:carpaK1",
+    "obj:carpaK2",
+    "obj:carpaM",
+    "obj:clonN",
+    "obj:escritorio",
+    "obj:fotoMaite",
+    "obj:mesaK",
+    "obj:mesaKC",
+    "obj:mesaN",
+    "obj:rotuloK",
+    "obj:sofaB",
+    "obj:sofaF",
+    "obj:sofaV"
+   ],
+   "fuente": "art/procesado/interiores/locales-ancho"
+  },
+  {
+   "nombre": "negocios-16",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "amasaP",
+    "aspiraL",
+    "barrilT",
+    "cajaL",
+    "cambioL",
+    "compT",
+    "fichasL",
+    "fregona",
+    "lavaL",
+    "mesaC",
+    "neumT",
+    "prensaQ",
+    "secaL"
+   ],
+   "fotogramas": 13,
+   "alias": [
+    "obj:amasaP",
+    "obj:aspiraL",
+    "obj:barrilT",
+    "obj:cajaL",
+    "obj:cambioL",
+    "obj:compT",
+    "obj:fichasL",
+    "obj:fregona",
+    "obj:lavaL",
+    "obj:mesaC",
+    "obj:neumT",
+    "obj:prensaQ",
+    "obj:secaL"
+   ],
+   "fuente": "art/procesado/interiores/negocios-16"
+  },
+  {
+   "nombre": "negocios-alto",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "almC-0",
+    "almC-1",
+    "almC-2",
+    "armR",
+    "curaQ",
+    "diagT",
+    "equiT",
+    "panP",
+    "prodL",
+    "recambT",
+    "tabique"
+   ],
+   "fotogramas": 11,
+   "alias": [
+    "obj:almC",
+    "obj:armR",
+    "obj:curaQ",
+    "obj:diagT",
+    "obj:equiT",
+    "obj:panP",
+    "obj:prodL",
+    "obj:recambT",
+    "obj:tabique"
+   ],
+   "fuente": "art/procesado/interiores/negocios-alto"
+  },
+  {
+   "nombre": "negocios-ancho",
+   "w": 48,
+   "h": 48,
+   "anims": [
+    "bancoT",
+    "boxL",
+    "cubaQ",
+    "doblaL",
+    "hornoP",
+    "mostrP",
+    "mostrQ"
+   ],
+   "fotogramas": 7,
+   "alias": [
+    "obj:bancoT",
+    "obj:cubaQ",
+    "obj:doblaL",
+    "obj:hornoP",
+    "obj:mostrP",
+    "obj:mostrQ"
+   ],
+   "fuente": "art/procesado/interiores/negocios-ancho"
+  },
+  {
+   "nombre": "negocios-coche",
+   "w": 80,
+   "h": 48,
+   "anims": [
+    "boxL",
+    "elevT",
+    "fosoT"
+   ],
+   "fotogramas": 3,
+   "alias": [
+    "obj:boxL",
+    "obj:elevT",
+    "obj:fosoT"
+   ],
+   "fuente": "art/procesado/interiores/negocios-coche"
+  },
+  {
+   "nombre": "negocios-pl-alto",
+   "w": 32,
+   "h": 48,
+   "anims": [
+    "aceiteT",
+    "cafeT",
+    "cajasT",
+    "carroT",
+    "cestaL",
+    "e-stool",
+    "kioskL",
+    "lavaN",
+    "mesaT",
+    "rackP",
+    "secaN"
+   ],
+   "fotogramas": 11,
+   "alias": [
+    "obj:aceiteT",
+    "obj:cafeT",
+    "obj:cajasT",
+    "obj:carroT",
+    "obj:cestaL",
+    "obj:e-stool",
+    "obj:kioskL",
+    "obj:lavaN",
+    "obj:mesaT",
+    "obj:rackP",
+    "obj:secaN"
+   ],
+   "fuente": "art/procesado/interiores/negocios-pl-alto"
+  },
+  {
+   "nombre": "negocios-pl-ancho",
+   "w": 48,
+   "h": 48,
+   "anims": [
+    "barraN",
+    "botN",
+    "doblaN",
+    "e-recambT",
+    "estP",
+    "hornoN",
+    "mesaP",
+    "mostrN"
+   ],
+   "fotogramas": 8,
+   "alias": [
+    "obj:barraN",
+    "obj:botN",
+    "obj:doblaN",
+    "obj:e-recambT",
+    "obj:estP",
+    "obj:hornoN",
+    "obj:mesaP",
+    "obj:mostrN"
+   ],
+   "fuente": "art/procesado/interiores/negocios-pl-ancho"
+  },
+  {
+   "nombre": "negocios-pl-coche",
+   "w": 80,
+   "h": 48,
+   "anims": [
+    "e-elevT"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "obj:e-elevT"
+   ],
+   "fuente": "art/procesado/interiores/negocios-pl-coche"
+  },
+  {
+   "nombre": "ocio-16",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "rotuloE"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "obj:rotuloE"
+   ],
+   "fuente": "art/procesado/interiores/ocio-16"
+  },
+  {
+   "nombre": "ocio-alto",
+   "w": 32,
+   "h": 48,
+   "anims": [
+    "ascensorP",
+    "humidor",
+    "papelE"
+   ],
+   "fotogramas": 3,
+   "alias": [
+    "obj:ascensorP",
+    "obj:humidor",
+    "obj:papelE"
+   ],
+   "fuente": "art/procesado/interiores/ocio-alto"
+  },
+  {
+   "nombre": "ocio-ancho",
+   "w": 48,
+   "h": 48,
+   "anims": [
+    "escaleraD",
+    "escaleraDB",
+    "estanteE",
+    "mostrE",
+    "vitrinaP",
+    "w-mesita",
+    "w-mesita-ensanche",
+    "w-mesita-fundicion",
+    "w-mesita-itsaso",
+    "w-mesita-kalea"
+   ],
+   "fotogramas": 10,
+   "alias": [
+    "obj:escaleraD",
+    "obj:escaleraDB",
+    "obj:estanteE",
+    "obj:mostrE",
+    "obj:vitrinaP"
+   ],
+   "fuente": "art/procesado/interiores/ocio-ancho"
+  },
+  {
+   "nombre": "puerto-alto",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "nasas",
+    "noray",
+    "redes"
+   ],
+   "fotogramas": 3,
+   "alias": [
+    "obj:nasas",
+    "obj:noray",
+    "obj:redes"
+   ],
+   "fuente": "art/procesado/interiores/puerto-alto"
+  },
+  {
+   "nombre": "puerto-barcoA",
+   "w": 240,
+   "h": 80,
+   "anims": [
+    "barcoA"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "obj:barcoA"
+   ],
+   "fuente": "art/procesado/interiores/puerto-barcoA"
+  },
+  {
+   "nombre": "puerto-barcoP",
+   "w": 176,
+   "h": 64,
+   "anims": [
+    "barcoP"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "obj:barcoP"
+   ],
+   "fuente": "art/procesado/interiores/puerto-barcoP"
+  },
+  {
+   "nombre": "puerto-barcoT",
+   "w": 112,
+   "h": 64,
+   "anims": [
+    "barcoT"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "obj:barcoT"
+   ],
+   "fuente": "art/procesado/interiores/puerto-barcoT"
+  },
+  {
+   "nombre": "sala-fria",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "frioF",
+    "mesaF"
+   ],
+   "fotogramas": 2,
+   "alias": [
+    "obj:frioF",
+    "obj:mesaF"
+   ],
+   "fuente": "art/procesado/interiores/sala-fria"
+  },
+  {
+   "nombre": "salon",
+   "w": 48,
+   "h": 48,
+   "anims": [
+    "carro",
+    "gpc",
+    "silla",
+    "sillaG",
+    "sillon",
+    "sillon-1",
+    "sillon-2",
+    "sofa",
+    "sofa-1",
+    "sofa-2",
+    "tv"
+   ],
+   "fotogramas": 11,
+   "alias": [
+    "obj:carro",
+    "obj:gpc",
+    "obj:silla",
+    "obj:sillaG",
+    "obj:sillon",
+    "obj:sofa",
+    "obj:tv"
+   ],
+   "fuente": "art/procesado/interiores/salon"
+  },
+  {
+   "nombre": "salon-pared",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "cartel",
+    "cartel-1",
+    "cartel-2",
+    "cartel-3",
+    "cuadro",
+    "cuadro-1",
+    "cuadro-2"
+   ],
+   "fotogramas": 7,
+   "alias": [
+    "obj:cartel",
+    "obj:cuadro"
+   ],
+   "fuente": "art/procesado/interiores/salon-pared"
+  },
+  {
+   "nombre": "sotano-alto",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "perchero",
+    "puertaI",
+    "puertaM"
+   ],
+   "fotogramas": 3,
+   "alias": [
+    "obj:perchero",
+    "obj:puertaI",
+    "obj:puertaM"
+   ],
+   "fuente": "art/procesado/interiores/sotano-alto"
+  },
+  {
+   "nombre": "taberna-alto",
+   "w": 32,
+   "h": 48,
+   "anims": [
+    "barrilTb",
+    "cafeTb",
+    "mesaTb",
+    "sillaTn",
+    "sillaTs",
+    "taburTb"
+   ],
+   "fotogramas": 6,
+   "alias": [
+    "obj:barrilTb",
+    "obj:cafeTb",
+    "obj:mesaTb",
+    "obj:sillaTn",
+    "obj:sillaTs",
+    "obj:taburTb"
+   ],
+   "fuente": "art/procesado/interiores/taberna-alto"
+  },
+  {
+   "nombre": "taberna-ancho",
+   "w": 48,
+   "h": 48,
+   "anims": [
+    "barraTb",
+    "botTb"
+   ],
+   "fotogramas": 2,
+   "alias": [
+    "obj:barraTb",
+    "obj:botTb"
+   ],
+   "fuente": "art/procesado/interiores/taberna-ancho"
+  },
+  {
+   "nombre": "taller-alto",
+   "w": 32,
+   "h": 48,
+   "anims": [
+    "bidonT",
+    "cafeM",
+    "cajonT",
+    "calT",
+    "extinT",
+    "gatoT",
+    "gruaT",
+    "lavabT",
+    "mangT",
+    "rackT",
+    "sillaT"
+   ],
+   "fotogramas": 11,
+   "alias": [
+    "obj:bidonT",
+    "obj:cafeM",
+    "obj:cajonT",
+    "obj:calT",
+    "obj:extinT",
+    "obj:gatoT",
+    "obj:gruaT",
+    "obj:lavabT",
+    "obj:mangT",
+    "obj:rackT",
+    "obj:sillaT"
+   ],
+   "fuente": "art/procesado/interiores/taller-alto"
+  }
+ ],
+ "tiles": [
+  {
+   "nombre": "bajo-16",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "deshidS-0",
+    "deshidS-1"
+   ],
+   "fotogramas": 2,
+   "alias": [
+    "obj:deshidS"
+   ],
+   "fuente": "art/procesado/tiles/bajo-16"
+  },
+  {
+   "nombre": "camarote-16",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "deshumC"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "obj:deshumC"
+   ],
+   "fuente": "art/procesado/tiles/camarote-16"
+  },
+  {
+   "nombre": "camarote-tiles",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "floorCam",
+    "iwB_cam",
+    "iwT_cam",
+    "iwT_camV",
+    "trampC"
+   ],
+   "fotogramas": 5,
+   "alias": [
+    "tile:floorCam",
+    "tile:iwB_cam",
+    "tile:iwT_cam",
+    "tile:iwT_camV",
+    "tile:trampC"
+   ],
+   "fuente": "art/procesado/tiles/camarote-tiles"
+  },
+  {
+   "nombre": "detalle-16",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "d-bottles",
+    "d-sacos",
+    "d-seto",
+    "d-shelfW-comisaria",
+    "d-shelfW-growcity",
+    "d-shelfW-shop"
+   ],
+   "fotogramas": 6,
+   "alias": [],
+   "fuente": "art/procesado/tiles/detalle-16"
+  },
+  {
+   "nombre": "detalle-alto",
+   "w": 32,
+   "h": 48,
+   "anims": [
+    "d-barcounter-0",
+    "d-barcounter-1",
+    "d-barcounter-2",
+    "d-barraD-0",
+    "d-barraD-1",
+    "d-barraD-2",
+    "d-bench-loc-ibar",
+    "d-counter-comisaria-0",
+    "d-counter-comisaria-1",
+    "d-counter-comisaria-2",
+    "d-counter-growcity-0",
+    "d-counter-growcity-1",
+    "d-counter-growcity-2",
+    "d-counter-shop-0",
+    "d-counter-shop-1",
+    "d-counter-shop-2",
+    "d-crate",
+    "d-crate-astilleros",
+    "d-crate-puerto",
+    "d-display-0",
+    "d-display-1"
+   ],
+   "fotogramas": 21,
+   "alias": [],
+   "fuente": "art/procesado/tiles/detalle-alto"
+  },
+  {
+   "nombre": "detalles-hierba",
+   "w": 40,
+   "h": 8,
+   "anims": [
+    "detalles"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "misc:detalles"
+   ],
+   "fuente": "art/procesado/tiles/detalles-hierba"
+  },
+  {
+   "nombre": "exterior-mosaico",
+   "w": 256,
+   "h": 16,
+   "anims": [
+    "mo-dirt",
+    "mo-flowers",
+    "mo-grass",
+    "mo-plaza",
+    "mo-roadB",
+    "mo-roadL",
+    "mo-roadR",
+    "mo-roadT",
+    "mo-roadX",
+    "mo-tallgrass",
+    "mo-walk"
+   ],
+   "fotogramas": 11,
+   "alias": [],
+   "fuente": "art/procesado/tiles/exterior-mosaico"
+  },
+  {
+   "nombre": "muelle-tiles",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "dockR"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:dockR"
+   ],
+   "fuente": "art/procesado/tiles/muelle-tiles"
+  },
+  {
+   "nombre": "props-16",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "barcounter",
+    "bench",
+    "bottles",
+    "btable",
+    "bush",
+    "counter",
+    "crate",
+    "display",
+    "fence",
+    "iwin",
+    "jukebox",
+    "lab",
+    "lab2",
+    "luces",
+    "pc",
+    "plantDeco",
+    "poster",
+    "shelfW",
+    "sign",
+    "stool",
+    "table"
+   ],
+   "fotogramas": 21,
+   "alias": [
+    "obj:bench",
+    "obj:bottles",
+    "obj:btable",
+    "obj:bush",
+    "obj:display",
+    "obj:fence",
+    "obj:iwin",
+    "obj:lab",
+    "obj:lab2",
+    "obj:pc",
+    "obj:plantDeco",
+    "obj:poster",
+    "obj:shelfW",
+    "obj:sign",
+    "obj:stool",
+    "obj:table"
+   ],
+   "fuente": "art/procesado/tiles/props-16"
+  },
+  {
+   "nombre": "props-32",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "bedB",
+    "bedT",
+    "fridge"
+   ],
+   "fotogramas": 3,
+   "alias": [
+    "obj:bedB",
+    "obj:bedT"
+   ],
+   "fuente": "art/procesado/tiles/props-32"
+  },
+  {
+   "nombre": "sotano-tiles",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "bajS1",
+    "bajS2",
+    "bajS3",
+    "bajS4",
+    "escS"
+   ],
+   "fotogramas": 5,
+   "alias": [
+    "tile:bajS1",
+    "tile:bajS2",
+    "tile:bajS3",
+    "tile:bajS4",
+    "tile:escS"
+   ],
+   "fuente": "art/procesado/tiles/sotano-tiles"
+  },
+  {
+   "nombre": "suelo-bilbao",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "cebra",
+    "imbB",
+    "imbT",
+    "tapa"
+   ],
+   "fotogramas": 4,
+   "alias": [],
+   "fuente": "art/procesado/tiles/suelo-bilbao"
+  },
+  {
+   "nombre": "tierra-detalles",
+   "w": 128,
+   "h": 16,
+   "anims": [
+    "tierra"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "misc:tierra"
+   ],
+   "fuente": "art/procesado/tiles/tierra-detalles"
+  },
+  {
+   "nombre": "tiles-bilbao",
+   "w": 64,
+   "h": 16,
+   "anims": [
+    "adoq",
+    "andenE",
+    "andenN",
+    "andenO",
+    "muelleP",
+    "puenteV",
+    "via",
+    "viaE",
+    "viaEF",
+    "viaEFN",
+    "viaEFS",
+    "viaEV",
+    "viaEX",
+    "viaV",
+    "viaX",
+    "viaXV"
+   ],
+   "fotogramas": 16,
+   "alias": [
+    "tile:adoq",
+    "tile:andenE",
+    "tile:andenN",
+    "tile:andenO",
+    "tile:muelleP",
+    "tile:puenteV",
+    "tile:via",
+    "tile:viaE",
+    "tile:viaEF",
+    "tile:viaEFN",
+    "tile:viaEFS",
+    "tile:viaEV",
+    "tile:viaEX",
+    "tile:viaV",
+    "tile:viaX",
+    "tile:viaXV"
+   ],
+   "fuente": "art/procesado/tiles/tiles-bilbao"
+  },
+  {
+   "nombre": "tiles-exterior",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "agua",
+    "bridgeB",
+    "bridgeT",
+    "dirt",
+    "dock",
+    "flores",
+    "flowers",
+    "grass",
+    "hierba-pisada",
+    "plaza",
+    "roadB",
+    "roadT",
+    "tallgrass",
+    "walk",
+    "water"
+   ],
+   "fotogramas": 15,
+   "alias": [
+    "tile:bridgeB",
+    "tile:bridgeT",
+    "tile:dirt",
+    "tile:dock",
+    "tile:flowers",
+    "tile:grass",
+    "tile:plaza",
+    "tile:roadB",
+    "tile:roadT",
+    "tile:tallgrass",
+    "tile:walk",
+    "tile:water"
+   ],
+   "fuente": "art/procesado/tiles/tiles-exterior"
+  },
+  {
+   "nombre": "tiles-firmes",
+   "w": 64,
+   "h": 16,
+   "anims": [
+    "hormigon",
+    "pista",
+    "rotoB",
+    "rotoT"
+   ],
+   "fotogramas": 4,
+   "alias": [
+    "tile:hormigon",
+    "tile:pista",
+    "tile:rotoB",
+    "tile:rotoT"
+   ],
+   "fuente": "art/procesado/tiles/tiles-firmes"
+  },
+  {
+   "nombre": "tiles-interior-extra",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "mat"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "tile:mat"
+   ],
+   "fuente": "art/procesado/tiles/tiles-interior-extra"
+  },
+  {
+   "nombre": "tileset-transiciones",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "agua-01",
+    "agua-02",
+    "agua-03",
+    "agua-04",
+    "agua-05",
+    "agua-06",
+    "agua-07",
+    "agua-08",
+    "agua-09",
+    "agua-10",
+    "agua-11",
+    "agua-12",
+    "agua-13",
+    "agua-14",
+    "plaza-01",
+    "plaza-02",
+    "plaza-03",
+    "plaza-04",
+    "plaza-05",
+    "plaza-06",
+    "plaza-07",
+    "plaza-08",
+    "plaza-09",
+    "plaza-10",
+    "plaza-11",
+    "plaza-12",
+    "plaza-13",
+    "plaza-14",
+    "tierra-01",
+    "tierra-02",
+    "tierra-03",
+    "tierra-04",
+    "tierra-05",
+    "tierra-06",
+    "tierra-07",
+    "tierra-08",
+    "tierra-09",
+    "tierra-10",
+    "tierra-11",
+    "tierra-12",
+    "tierra-13",
+    "tierra-14"
+   ],
+   "fotogramas": 42,
+   "alias": [],
+   "fuente": "art/procesado/tiles/tileset-transiciones"
+  }
+ ],
+ "objetos": [
+  {
+   "nombre": "prop-arbol",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "tree"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/objetos/prop-arbol"
+  },
+  {
+   "nombre": "prop-arbol-alto",
+   "w": 64,
+   "h": 96,
+   "anims": [
+    "tree"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "obj:tree"
+   ],
+   "fuente": "art/procesado/objetos/prop-arbol-alto"
+  },
+  {
+   "nombre": "prop-arbol-alto2",
+   "w": 64,
+   "h": 96,
+   "anims": [
+    "tree2"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "obj:tree2"
+   ],
+   "fuente": "art/procesado/objetos/prop-arbol-alto2"
+  },
+  {
+   "nombre": "prop-farola",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "lamp"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/objetos/prop-farola"
+  },
+  {
+   "nombre": "prop-farola-alta",
+   "w": 32,
+   "h": 64,
+   "anims": [
+    "lamp"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "obj:lamp"
+   ],
+   "fuente": "art/procesado/objetos/prop-farola-alta"
+  },
+  {
+   "nombre": "prop-fuente",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "agua",
+    "fountain"
+   ],
+   "fotogramas": 2,
+   "alias": [
+    "obj:fountain"
+   ],
+   "fuente": "art/procesado/objetos/prop-fuente"
+  },
+  {
+   "nombre": "prop-gramola-alta",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "jukebox"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "obj:jukebox"
+   ],
+   "fuente": "art/procesado/objetos/prop-gramola-alta"
+  },
+  {
+   "nombre": "prop-manzano",
+   "w": 48,
+   "h": 64,
+   "anims": [
+    "manzano"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "obj:manzano"
+   ],
+   "fuente": "art/procesado/objetos/prop-manzano"
+  },
+  {
+   "nombre": "prop-monte",
+   "w": 48,
+   "h": 48,
+   "anims": [
+    "monte",
+    "monte2"
+   ],
+   "fotogramas": 2,
+   "alias": [
+    "obj:monte",
+    "obj:monte2"
+   ],
+   "fuente": "art/procesado/objetos/prop-monte"
+  },
+  {
+   "nombre": "prop-parada",
+   "w": 16,
+   "h": 48,
+   "anims": [
+    "parada"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "obj:parada"
+   ],
+   "fuente": "art/procesado/objetos/prop-parada"
+  },
+  {
+   "nombre": "prop-seto",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "seto"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "obj:seto"
+   ],
+   "fuente": "art/procesado/objetos/prop-seto"
+  },
+  {
+   "nombre": "props-altura",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "barcounter",
+    "counter"
+   ],
+   "fotogramas": 2,
+   "alias": [
+    "obj:barcounter",
+    "obj:counter"
+   ],
+   "fuente": "art/procesado/objetos/props-altura"
+  },
+  {
+   "nombre": "props-bilbao",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "baranda",
+    "bolardo",
+    "papelera"
+   ],
+   "fotogramas": 3,
+   "alias": [
+    "obj:baranda",
+    "obj:bolardo",
+    "obj:papelera"
+   ],
+   "fuente": "art/procesado/objetos/props-bilbao"
+  },
+  {
+   "nombre": "props-bilbao-alto",
+   "w": 32,
+   "h": 64,
+   "anims": [
+    "estatua",
+    "platano"
+   ],
+   "fotogramas": 2,
+   "alias": [
+    "obj:estatua",
+    "obj:platano"
+   ],
+   "fuente": "art/procesado/objetos/props-bilbao-alto"
+  },
+  {
+   "nombre": "props-bilbao-ancho",
+   "w": 48,
+   "h": 48,
+   "anims": [
+    "ascensorZ",
+    "contenedores",
+    "escZ",
+    "metroB"
+   ],
+   "fotogramas": 4,
+   "alias": [
+    "obj:ascensorZ",
+    "obj:contenedores",
+    "obj:escZ",
+    "obj:metroB"
+   ],
+   "fuente": "art/procesado/objetos/props-bilbao-ancho"
+  },
+  {
+   "nombre": "props-escala",
+   "w": 32,
+   "h": 48,
+   "anims": [
+    "crate",
+    "fridge"
+   ],
+   "fotogramas": 2,
+   "alias": [
+    "obj:crate",
+    "obj:fridge"
+   ],
+   "fuente": "art/procesado/objetos/props-escala"
+  },
+  {
+   "nombre": "vallas",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "baranda-0",
+    "baranda-1",
+    "baranda-10",
+    "baranda-11",
+    "baranda-12",
+    "baranda-13",
+    "baranda-14",
+    "baranda-15",
+    "baranda-2",
+    "baranda-3",
+    "baranda-4",
+    "baranda-5",
+    "baranda-6",
+    "baranda-7",
+    "baranda-8",
+    "baranda-9",
+    "fence-0",
+    "fence-1",
+    "fence-10",
+    "fence-11",
+    "fence-12",
+    "fence-13",
+    "fence-14",
+    "fence-15",
+    "fence-2",
+    "fence-3",
+    "fence-4",
+    "fence-5",
+    "fence-6",
+    "fence-7",
+    "fence-8",
+    "fence-9"
+   ],
+   "fotogramas": 32,
+   "alias": [],
+   "fuente": "art/procesado/objetos/vallas"
+  },
+  {
+   "nombre": "vehiculos",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "berlina-atras",
+    "berlina-delante",
+    "bici-atras",
+    "bici-delante",
+    "deportivo-atras",
+    "deportivo-delante",
+    "moto-atras",
+    "moto-delante",
+    "patinete-atras",
+    "patinete-delante",
+    "utilitario-atras",
+    "utilitario-delante"
+   ],
+   "fotogramas": 36,
+   "alias": [],
+   "fuente": "art/procesado/objetos/vehiculos"
+  }
+ ],
+ "fondos": [
+  {
+   "nombre": "carpa-c-fondo",
+   "w": 240,
+   "h": 160,
+   "anims": [
+    "carpa-c-luz",
+    "carpa-c-luz-led",
+    "carpa-c-pared"
+   ],
+   "fotogramas": 3,
+   "alias": [
+    "misc:carpa-c-luz",
+    "misc:carpa-c-luz-led",
+    "misc:carpa-c-pared"
+   ],
+   "fuente": "art/procesado/fondos/carpa-c-fondo"
+  },
+  {
+   "nombre": "fondo-combate-ladron",
+   "w": 240,
+   "h": 160,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "combate:fondo-ladron"
+   ],
+   "fuente": "art/procesado/fondos/fondo-combate-ladron"
+  },
+  {
+   "nombre": "fondo-combate-policia",
+   "w": 240,
+   "h": 160,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "combate:fondo-policia"
+   ],
+   "fuente": "art/procesado/fondos/fondo-combate-policia"
+  }
+ ],
+ "ui": [
+  {
+   "nombre": "gestos",
+   "w": 24,
+   "h": 24,
+   "anims": [
+    "acc-dedo",
+    "acc-f-club",
+    "acc-f-franco",
+    "acc-f-local",
+    "acc-f-nave",
+    "acc-f-portal",
+    "acc-f-setas",
+    "acc-llave-0",
+    "acc-llave-1",
+    "acc-llave-club-0",
+    "acc-llave-club-1",
+    "acc-llave-franco-0",
+    "acc-llave-franco-1",
+    "acc-llave-local-0",
+    "acc-llave-local-1",
+    "acc-llave-nave-v0",
+    "acc-llave-nave-v1",
+    "acc-llave-portal-0",
+    "acc-llave-portal-1",
+    "acc-llave-setas-v0",
+    "acc-llave-setas-v1",
+    "acc-llave-v0",
+    "acc-llave-v1",
+    "gm-abono",
+    "gm-billete",
+    "gm-billete-i",
+    "gm-bolsita",
+    "gm-bolsita-i",
+    "gm-mech0-ab",
+    "gm-mech1-ab",
+    "gm-pincel",
+    "gm-pipa",
+    "gm-porro",
+    "gm-regar",
+    "gm-semilla",
+    "gm-spray",
+    "gm-tij-a",
+    "gm-tij-c",
+    "gm-vacia",
+    "gm-vapo",
+    "gs-bicho",
+    "gs-billete",
+    "gs-billete-m",
+    "gs-bolsita",
+    "gs-bolsita-c",
+    "gs-bong",
+    "gs-botella-0",
+    "gs-botella-1",
+    "gs-brote",
+    "gs-bruma-0",
+    "gs-bruma-1",
+    "gs-bruma-2",
+    "gs-burbuja",
+    "gs-cola",
+    "gs-cola-p",
+    "gs-dormido-0",
+    "gs-dormido-1",
+    "gs-esqueje",
+    "gs-f-calle",
+    "gs-f-cama-d",
+    "gs-f-cama-n",
+    "gs-f-carpa",
+    "gs-f-cuarto",
+    "gs-f-huerta",
+    "gs-f-mesa",
+    "gs-f-revista",
+    "gs-fajo",
+    "gs-gota",
+    "gs-hojita",
+    "gs-humo-0",
+    "gs-humo-1",
+    "gs-humo-2",
+    "gs-maceta",
+    "gs-maceta-m",
+    "gs-mano",
+    "gs-mano-billete",
+    "gs-mechero-0",
+    "gs-mechero-1",
+    "gs-pincel",
+    "gs-pinza-0",
+    "gs-pinza-1",
+    "gs-pipa",
+    "gs-planta-f",
+    "gs-planta-v",
+    "gs-porro",
+    "gs-regar",
+    "gs-rev-mano",
+    "gs-rev-mano-i",
+    "gs-rev-pulgar",
+    "gs-rev-pulgar-i",
+    "gs-semilla",
+    "gs-spray-0",
+    "gs-spray-1",
+    "gs-tierra",
+    "gs-tierra-m",
+    "gs-tijeras-0",
+    "gs-tijeras-1",
+    "gs-vapo-0",
+    "gs-vapo-1",
+    "gs-vaso",
+    "gs-z"
+   ],
+   "fotogramas": 101,
+   "alias": [
+    "misc:acc-dedo",
+    "misc:acc-f-club",
+    "misc:acc-f-franco",
+    "misc:acc-f-local",
+    "misc:acc-f-nave",
+    "misc:acc-f-portal",
+    "misc:acc-f-setas",
+    "misc:acc-llave-0",
+    "misc:acc-llave-1",
+    "misc:acc-llave-club-0",
+    "misc:acc-llave-club-1",
+    "misc:acc-llave-franco-0",
+    "misc:acc-llave-franco-1",
+    "misc:acc-llave-local-0",
+    "misc:acc-llave-local-1",
+    "misc:acc-llave-nave-v0",
+    "misc:acc-llave-nave-v1",
+    "misc:acc-llave-portal-0",
+    "misc:acc-llave-portal-1",
+    "misc:acc-llave-setas-v0",
+    "misc:acc-llave-setas-v1",
+    "misc:acc-llave-v0",
+    "misc:acc-llave-v1",
+    "misc:gm-abono",
+    "misc:gm-billete",
+    "misc:gm-billete-i",
+    "misc:gm-bolsita",
+    "misc:gm-bolsita-i",
+    "misc:gm-mech0-ab",
+    "misc:gm-mech1-ab",
+    "misc:gm-pincel",
+    "misc:gm-pipa",
+    "misc:gm-porro",
+    "misc:gm-regar",
+    "misc:gm-semilla",
+    "misc:gm-spray",
+    "misc:gm-tij-a",
+    "misc:gm-tij-c",
+    "misc:gm-vacia",
+    "misc:gm-vapo",
+    "misc:gs-bicho",
+    "misc:gs-billete",
+    "misc:gs-billete-m",
+    "misc:gs-bolsita",
+    "misc:gs-bolsita-c",
+    "misc:gs-bong",
+    "misc:gs-botella-0",
+    "misc:gs-botella-1",
+    "misc:gs-brote",
+    "misc:gs-bruma-0",
+    "misc:gs-bruma-1",
+    "misc:gs-bruma-2",
+    "misc:gs-burbuja",
+    "misc:gs-cola",
+    "misc:gs-cola-p",
+    "misc:gs-dormido-0",
+    "misc:gs-dormido-1",
+    "misc:gs-esqueje",
+    "misc:gs-f-calle",
+    "misc:gs-f-cama-d",
+    "misc:gs-f-cama-n",
+    "misc:gs-f-carpa",
+    "misc:gs-f-cuarto",
+    "misc:gs-f-huerta",
+    "misc:gs-f-mesa",
+    "misc:gs-f-revista",
+    "misc:gs-fajo",
+    "misc:gs-gota",
+    "misc:gs-hojita",
+    "misc:gs-humo-0",
+    "misc:gs-humo-1",
+    "misc:gs-humo-2",
+    "misc:gs-maceta",
+    "misc:gs-maceta-m",
+    "misc:gs-mano",
+    "misc:gs-mano-billete",
+    "misc:gs-mechero-0",
+    "misc:gs-mechero-1",
+    "misc:gs-pincel",
+    "misc:gs-pinza-0",
+    "misc:gs-pinza-1",
+    "misc:gs-pipa",
+    "misc:gs-planta-f",
+    "misc:gs-planta-v",
+    "misc:gs-porro",
+    "misc:gs-regar",
+    "misc:gs-rev-mano",
+    "misc:gs-rev-mano-i",
+    "misc:gs-rev-pulgar",
+    "misc:gs-rev-pulgar-i",
+    "misc:gs-semilla",
+    "misc:gs-spray-0",
+    "misc:gs-spray-1",
+    "misc:gs-tierra",
+    "misc:gs-tierra-m",
+    "misc:gs-tijeras-0",
+    "misc:gs-tijeras-1",
+    "misc:gs-vapo-0",
+    "misc:gs-vapo-1",
+    "misc:gs-vaso",
+    "misc:gs-z"
+   ],
+   "fuente": "art/procesado/ui/gestos"
+  },
+  {
+   "nombre": "iconos",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "abono",
+    "billetes",
+    "bocadillo",
+    "bolsa",
+    "cogollo",
+    "insecticida",
+    "lampara",
+    "maceta",
+    "monedas",
+    "polinizador",
+    "semillas",
+    "spray",
+    "trofeo"
+   ],
+   "fotogramas": 13,
+   "alias": [
+    "misc:bolsa"
+   ],
+   "fuente": "art/procesado/ui/iconos"
+  },
+  {
+   "nombre": "iconos-equipo",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "armario",
+    "carpa",
+    "filtro",
+    "garrafa",
+    "goteo",
+    "led",
+    "ventilador"
+   ],
+   "fotogramas": 7,
+   "alias": [],
+   "fuente": "art/procesado/ui/iconos-equipo"
+  },
+  {
+   "nombre": "iconos-fumar",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "bong",
+    "filtros",
+    "grinder",
+    "mechero",
+    "papel",
+    "pipa",
+    "tabaco",
+    "vapo"
+   ],
+   "fotogramas": 8,
+   "alias": [],
+   "fuente": "art/procesado/ui/iconos-fumar"
+  },
+  {
+   "nombre": "iconos-menu",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "altavoz",
+    "cogollo",
+    "corazon",
+    "guardar",
+    "movil",
+    "salir"
+   ],
+   "fotogramas": 6,
+   "alias": [],
+   "fuente": "art/procesado/ui/iconos-menu"
+  },
+  {
+   "nombre": "movil",
+   "w": 18,
+   "h": 18,
+   "anims": [
+    "mv-banca",
+    "mv-cal",
+    "mv-gente",
+    "mv-kiko",
+    "mv-llamar",
+    "mv-mapa",
+    "mv-movil",
+    "mv-pisos",
+    "mv-plantilla",
+    "mv-sms",
+    "mv-tienda"
+   ],
+   "fotogramas": 11,
+   "alias": [
+    "misc:mv-banca",
+    "misc:mv-cal",
+    "misc:mv-gente",
+    "misc:mv-kiko",
+    "misc:mv-llamar",
+    "misc:mv-mapa",
+    "misc:mv-movil",
+    "misc:mv-pisos",
+    "misc:mv-plantilla",
+    "misc:mv-sms",
+    "misc:mv-tienda"
+   ],
+   "fuente": "art/procesado/ui/movil"
+  },
+  {
+   "nombre": "titulo",
+   "w": 240,
+   "h": 160,
+   "anims": [
+    "base"
+   ],
+   "fotogramas": 1,
+   "alias": [
+    "misc:hoja-titulo"
+   ],
+   "fuente": "art/procesado/ui/titulo"
+  },
+  {
+   "nombre": "tono",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "base",
+    "fumar",
+    "idle",
+    "nudillos"
+   ],
+   "fotogramas": 9,
+   "alias": [
+    "look:tono",
+    "npc:tono",
+    "npc:tono2"
+   ],
+   "fuente": "art/procesado/ui/tono"
+  }
+ ],
+ "vfx": [
+  {
+   "nombre": "vfx-acaros",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "efecto"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/vfx/vfx-acaros"
+  },
+  {
+   "nombre": "vfx-brillo",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "efecto"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/vfx/vfx-brillo"
+  },
+  {
+   "nombre": "vfx-golpe",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "efecto"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/vfx/vfx-golpe"
+  },
+  {
+   "nombre": "vfx-gotas",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "efecto"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/vfx/vfx-gotas"
+  },
+  {
+   "nombre": "vfx-humo-cigarro",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "efecto"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/vfx/vfx-humo-cigarro"
+  },
+  {
+   "nombre": "vfx-humo-pipa",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "efecto"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/vfx/vfx-humo-pipa"
+  },
+  {
+   "nombre": "vfx-humo-porro",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "efecto"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/vfx/vfx-humo-porro"
+  },
+  {
+   "nombre": "vfx-humo-puro",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "efecto"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/vfx/vfx-humo-puro"
+  },
+  {
+   "nombre": "vfx-monedas",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "efecto"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/vfx/vfx-monedas"
+  },
+  {
+   "nombre": "vfx-nube-vaper",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "efecto"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/vfx/vfx-nube-vaper"
+  },
+  {
+   "nombre": "vfx-polen",
+   "w": 16,
+   "h": 16,
+   "anims": [
+    "efecto"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/vfx/vfx-polen"
+  },
+  {
+   "nombre": "vfx-spray",
+   "w": 32,
+   "h": 32,
+   "anims": [
+    "efecto"
+   ],
+   "fotogramas": 1,
+   "alias": [],
+   "fuente": "art/procesado/vfx/vfx-spray"
+  }
+ ],
+ "otros": []
+}
