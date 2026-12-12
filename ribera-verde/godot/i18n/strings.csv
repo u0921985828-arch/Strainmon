@@ -59,7 +59,7 @@ s3f3ac76b,{n} semillas de {s} y {r} de reputación,{n} seeds of {s} and {r} repu
 s58a1c83c,"Semillas Ondarea sigue preguntando por la Haze de tu tía. Ahora sabe que la tienes tú. Ten cuidado, que esto no se ha acabado.","Semillas Ondarea is still asking about your aunt's Haze. Now they know you have it. Be careful, this isn't over."
 se130e6b8,SMS · DELROY,SMS · DELROY
 se39b2826,"¿Darko? Ese día estaba en la mar, lo sabe todo el puerto. Ya se fue, pero sus chicos se enterarán.","Darko? That day he was at sea, the whole port knows. He's gone now, but his boys will hear of it."
-sbd2d5679,darkoFin,
+sbd2d5679,darkoFin,darkoFin
 s9c77d552,"¿Darko? Ese día estaba en la mar, lo sabe todo el puerto. Se va a enterar de que lo has dicho.","Darko? That day he was at sea, the whole port knows. He's going to hear that you said it."
 sed946f62,"¿Molina? Estaba en Hacienda, en Bilbao, con el sello en la mano. Y ahora sabe que lo has acusado tú.","Molina? He was at the tax office in Bilbao, with the stamp to prove it. And now he knows you accused him."
 s8793440d,Lo dicho no se deshace. El que entró sigue por ahí.,What's said can't be unsaid. Whoever got in is still out there.
@@ -155,7 +155,7 @@ s221d6e34,La caída: Ondarea se llevó la Haze.,The fall: Ondarea took the Haze.
 s05e2172a,III · {n}/{m},III · {n}/{m}
 s42d2c76a,IV · HECHO,IV · DONE
 se327537e,IV · AHORA,IV · NOW
-s6cba58f0,BANCO_TIA,
+s6cba58f0,BANCO_TIA,BANCO_TIA
 sb0633d67, (sin fijar), (not fixed)
 sefbd28ea,Abre la cámara fría: una semilla de lo que hayas guardado cada {d} días.,Opens the cold room: one seed of whatever you have stored every {d} days.
 s041595c6,"Abre el laboratorio, la puerta de al lado de la placa: estabilizar con una semilla en vez de dos, una vez al día y una vez por cosecha de cada línea, con las normas de un laboratorio de verdad.","Opens the lab, the door next to the plaque: stabilise with one seed instead of two, once a day and once per harvest of each line, under the rules of a real lab."
@@ -170,14 +170,14 @@ sd45e1f6e,"Era su banco de semillas. Lo empezó para que las variedades del barr
 s16ed904c,"Si llenas los cajones, el cuarto vuelve a la vida. Entrega las colecciones en el fichero (dos semillas de cada variedad).",Fill the drawers and the room comes back to life. Hand in the collections at the cabinet (two seeds of each strain).
 sdc9d0bc0,puertaLabP,puertaLabP
 se1d8be4b,"La puerta del laboratorio, precintada con cinta. Se abre al entregar «{c}» en el fichero.","The lab door, sealed with tape. It opens when you hand in «{c}» at the card index."
-s1abe8030,btFichero,
-s22304b6a,btTapado,
+s1abe8030,btFichero,btFichero
+s22304b6a,btTapado,btTapado
 s75385b10,Un mueble tapado con una sábana llena de polvo. Se destapa al entregar su colección en el fichero.,Something under a dusty sheet. It is uncovered when you hand in its collection at the cabinet.
-s65b06edb,btCamara,
-s49fef205,btCata,
-sdb7e7086,btArchivo,
-se4804f9c,btMostrador,
-s656582a8,btPlaca,
+s65b06edb,btCamara,btCamara
+s49fef205,btCata,btCata
+sdb7e7086,btArchivo,btArchivo
+se4804f9c,btMostrador,btMostrador
+s656582a8,btPlaca,btPlaca
 s1bbd5284,"La placa de la tía, de madera y latón, con una hoja grabada. Debajo, alguien ha dejado un ramo de flores del monte.","Your aunt's plaque, wood and brass, with a leaf engraved on it. Below, someone has left a bunch of wild flowers."
 s49cccb08,HECHA,DONE
 sb12a357d,"Cada colección, dos semillas de cada variedad (la Haze del 98, cinco, y fijada en F4).","Each collection: two seeds of each strain (the Haze of '98: five, fixed at F4)."
@@ -188,7 +188,8 @@ sdabdcde3,"Te faltan semillas para esa colección. Mira la lista: cada variedad,
 sf9e8dbf0,¿Entregar «{n}»? Las semillas se quedan en el banco.,Hand in «{n}»? The seeds stay in the bank.
 s4ffa4842,Entregar,Hand over
 s0aa75975,"«{c}», en su cajón. {z}: destapado.
-{p}",
+{p}","«{c}», in its drawer. {z}: open.
+{p}"
 s74de5797,EL BANCO DE SEMILLAS,THE SEED BANK
 s12a0c8a7,"El último cajón, el de la Haze del 98. Cierras el fichero y el cuarto está entero.","The last drawer, the Haze of '98. You close the cabinet and the room is whole."
 sb5a634e5,"Delroy cuelga la placa de la tía en la pared. Kiko ha traído a medio barrio, Miren ha bajado del monte y la abuela Txaro se ha sentado en primera fila.","Delroy hangs your aunt's plaque on the wall. Kiko has brought half the neighbourhood, Miren has come down from the hills and grandma Txaro has sat in the front row."
@@ -203,7 +204,7 @@ s2e5069d5,"Una semilla de esa variedad, del banco.","One seed of that strain, fr
 s28beae68,Nada,Nothing
 sb0476a3d,LA CÁMARA FRÍA,THE COLD ROOM
 sf166b2da,"1 semilla de {s}, de la cámara fría","1 {s} seed, from the cold room"
-s4598fea5,TETRA,
+s4598fea5,TETRA,TETRA
 sd4c5d263,"El laboratorio, por hoy, ya está. Vuelve mañana.",The lab is done for today. Come back tomorrow.
 s3fb379b5,Fijar una línea,Fix a line
 s44344f6e,"Una semilla, el microscopio y la cabina: la línea sube una generación.","One seed, the microscope and the hood: the line goes up a generation."
@@ -363,14 +364,14 @@ sd63ded72,"Las plántulas marcadas, tratadas en la cabina.","The marked seedling
 s6cf8b200,"La bandeja, a la estufa con su etiqueta; lo gastado, al contenedor amarillo.","The tray into the incubator with its label; what's used up, into the yellow bin."
 s103eff3e,LABORATORIO,LAB
 s72d67d11,"En el laboratorio no se come, no se bebe y no se fuma. Es la segunda norma del cartel.","No eating, drinking or smoking in the lab. It's the second rule on the sign."
-sbe658eaa,escZ,
+sbe658eaa,escZ,escZ
 s3a223bdb,"La escalera del paso subterráneo, por debajo de las vías.","The stairs to the underpass, under the tracks."
-sb65311bb,CARRETERAS,
+sb65311bb,CARRETERAS,CARRETERAS
 se7166571,"Te despiertas en el banco de la parada, con la cabeza a punto de estallar. Han pasado {h} horas.","You wake up on the bench at the stop, with your head about to burst. {h} hours have gone by."
 s5cdf67e8,Te faltan {e} de la cartera.,{e} is missing from your wallet.
 sf85b7e0e,Y {g} g de lo que llevabas encima.,And {g} g of what you were carrying.
-s682d973f,START,
-s93d6887b,MOVIL,
+s682d973f,START,START
+s93d6887b,MOVIL,MOVIL
 sfbcd6556,Sentarte,Sit down
 s9b672b3b,Usar el ordenador,Use the computer
 se219dae0,Otra cosa,Something else
@@ -429,13 +430,13 @@ s66a8d911,Detrás del táper de alubias hay un bote de cristal con una etiqueta:
 s492d9ba4,El frío las ha conservado: siguen buenas.,The cold has kept them: they're still good.
 s472aae59,Una monstera. La tía Maite le hablaba cada mañana.,A monstera. Aunt Maite talked to it every morning.
 s6067c8b0,Por la ventana se ve la ría. Huele a salitre.,Through the window you see the estuary. Smells of salt.
-s3fa8a73e,escaleraC,
-s6b16655e,estanteC,
+s3fa8a73e,escaleraC,escaleraC
+s6b16655e,estanteC,estanteC
 s97f0c3e9,deshumC,deshumC
 sf013d86a,"El deshumidificador: deja el camarote entre el 58 y el 62 % de humedad, a 18 °C. Los sobres de dentro de los tarros hacen el resto.","The dehumidifier: keeps the loft at 58–62 % humidity, nice and cool. The packs inside the jars do the rest."
-s4e53e243,"El deshumidificador: deja el camarote entre el 58 y el 62 % de humedad, a 18°. Los sobres de dentro de los tarros hacen el resto.",
+s4e53e243,"El deshumidificador: deja el camarote entre el 58 y el 62 % de humedad, a 18°. Los sobres de dentro de los tarros hacen el resto.","The dehumidifier: keeps the attic room between 58 and 62 % humidity, at 18°. The sachets inside the jars do the rest."
 s140f4447,"Cajas de la tía: revistas de jardinería, un ventilador viejo y los adornos de Navidad.","Your aunt's boxes: gardening magazines, an old fan and the Christmas decorations."
-sab3120f3,notaAma,
+sab3120f3,notaAma,notaAma
 see832b0f,Una nota de tu ama: «Te he dejado un táper de alubias en la nevera. Llama cuando llegues. Y no te metas en líos».,A note from your mum: «I left you a tub of beans in the fridge. Call when you get there. And stay out of trouble».
 s6dc5d64f,La nota de ama: «...y no te metas en líos».,Mum's note: «...and stay out of trouble».
 s4d79e856,La nevera de casa. El táper ya va en la mochila.,The fridge at home. The tub's already in your backpack.
@@ -463,7 +464,7 @@ s62b1a2fa,"Una estatua de bronce en su pedestal, verde de tanta lluvia. Nadie se
 sd463f8b5,"La escalera del paso subterráneo, por debajo de las vías. Se baja andando hacia ella.","The stairs to the underpass, under the tracks. Walk into them to go down."
 s485fd2e9,"El ascensor de la estación. La luz roja, la cinta cruzada en las puertas: no funciona. Por la escalera.","The station lift. Red light, tape across the doors: out of order. Take the stairs."
 s2fe02f3f,"Botes de abono, sustrato de coco y medidores de pH.","Tubs of nutrients, coco substrate and watering testers."
-sec377e04,"Botes de abono, sustrato de coco y medidores de riego.",
+sec377e04,"Botes de abono, sustrato de coco y medidores de riego.","Tubs of fertiliser, coco coir and watering meters."
 s57115523,"Sobres de semillas de bancos de todo el mundo, ordenados por tipo.","Seed packs from seed banks all over the world, sorted by type."
 s0cceba2e,"La vitrina iluminada: grinders, pipas de cristal, bongs y vaporizadores. Se piden en el mostrador.","The lit cabinet: grinders, glass pipes, bongs and vaporizers. Ask at the counter."
 s9d44d943,"Cajetillas de todos los colores, en filas. Lo de liar, en el mostrador.",Rows of cigarette packs in every colour. Rolling stuff's at the counter.
@@ -477,8 +478,8 @@ sefa554f8,"Cajas de madera de los astilleros, podridas por la humedad.","Wooden 
 se8305f79,"Cajas de piezas de la fundición, oxidadas.","Crates of foundry parts, rusted."
 s0bbea870,Cajas de fruta vacías. La frutería de la esquina cerró en verano.,Empty fruit crates. The corner greengrocer shut in summer.
 sb0160b68,Cajas de pescado vacías del puerto.,Empty fish crates from the port.
-s0b6cac92,BILBAO,
-s58597f0a,minThc,
+s0b6cac92,BILBAO,BILBAO
+s58597f0a,minThc,minThc
 sd626ce66,Busco {g} g de rosin o de hachís.,I'm after {g} g of rosin or hash.
 sbd8e3014,"Busco {g} g de algo potente, mínimo {thc}% de THC.","I'm after {g} g of something strong, at least {thc}% THC."
 s8b9b8191,Busco {g} g.,I'm after {g} g.
@@ -505,9 +506,9 @@ sac88a715,CHICO DE DARKO,DARKO'S BOY
 s13ce184a,¿Tanto? No.,That much? No.
 s5dbccb21,"A ese precio, paso.","At that price, I'll pass."
 s433c5cd8,Eso es demasiado. Adiós.,That's too much. Bye.
-s94d11512,heatW,
+s94d11512,heatW,heatW
 sb026e9ce,"<small>CUIDADO</small>La policía investiga. Si el calor llega a {n} al cambiar el día, habrá orden de registro.","<small>CAREFUL</small>The police are investigating. If heat hits {n} at day's end, there'll be a search warrant."
-s6005a043,heatA,
+s6005a043,heatA,heatA
 sfb78df50,"<small>CALOR</small>Con {n}, la policía investiga. Vende menos en la calle: Iñaki compra al por mayor con menos calor.","<small>HEAT</small>At {n}, the police investigate. Sell less on the street: Iñaki buys wholesale with less heat."
 s6b15c24b,"<small>CALOR</small>Con {n}, la policía investiga. Vende menos en la calle: Iñaki compra 10 g al día con menos calor.","<small>HEAT</small>At {n}, the police investigate. Sell less on the street: Iñaki buys 10 g a day with less heat."
 s3fdd086d,Lo has despistado.,You've lost him.
@@ -515,9 +516,9 @@ sd526132e,Oyes pasos detrás de ti.,You hear footsteps behind you.
 s757f28db,Un agente te está mirando.,An officer is watching you.
 s7bda9cd9,"<small>¡ALTO, POLICÍA!</small>Corre (B): métete en un portal o aléjate.","<small>STOP, POLICE!</small>Run (B): duck into a doorway or get away."
 s97dc0be5,Un agente te ha visto vender.,An officer saw you dealing.
-sbd1f9630,sinVer,
-s4df66c9c,PUERTAS_INT,
-sdc9578fe,almC,
+sbd1f9630,sinVer,sinVer
+s4df66c9c,PUERTAS_INT,PUERTAS_INT
+sdc9578fe,almC,almC
 sde43f51a,CAMPO,CAMPO
 s7e63f8d8,Un camastro con una manta de lana. Aquí no te busca nadie.,A cot with a wool blanket. Nobody looks for you here.
 s661dd807,Una mesa de castaño con un candil. Alguien dejó un mapa de la comarca con los claros marcados en lápiz.,A chestnut table with an oil lamp. Someone left a map of the county with the clearings marked in pencil.
@@ -537,8 +538,8 @@ sd3dcfd09,Lo metes en el arcón y lo tapas con los sacos.,You put it in the ches
 s90031372,No llevas cogollos encima.,You have no buds on you.
 s4b05791e,El arcón está vacío.,The chest is empty.
 scb82bcdd,Lo sacas todo del arcón y lo guardas en la mochila.,You take everything out of the chest and put it in your backpack.
-s71bbe511,MAPS,
-sf1068a24,IN,
+s71bbe511,MAPS,MAPS
+sf1068a24,IN,IN
 s38acbbcc,"Es una autofloreciente: florece por la edad, no por la luz. Por mucho que la podes no vuelve a crecer, así que la arrancas.","It's an autoflower: it blooms with age, not with light. No matter how hard you prune it, it won't grow back, so you pull it up."
 s0a5140a3,La planta lleva {n} años en la tierra y ya no da para más: la arrancas de raíz.,The plant has spent {n} years in this soil and has nothing left to give: you pull it up by the roots.
 s4074c3b5,"La planta sigue en la tierra, con las ramas bajas intactas. Puedes arrancarla o podarla a dos yemas por rama y dejar que revegete: pasa el invierno parada y el año que viene, con la raíz hecha, da un {p} % más.","The plant is still in the ground, its lower branches untouched. You can pull it up, or cut it back to two buds per branch and let it reveg: it sits out the winter and next year, with the root system already there, it gives {p} % more."
@@ -665,7 +666,7 @@ sf221d2b7,QUESERA,CHEESE SELLER
 s69c88616,PANADERA,BAKER
 se382f399,"«Vamos, que cerramos.» Te acompañan a la puerta.","“Come on, we're closing.” They walk you to the door."
 s9550ad3e,Cerrado. En la puerta: de {a} a {b}.,Closed. On the door: {a} to {b}.
-sd02b34a6,NPC,
+sd02b34a6,NPC,NPC
 s1b9a99cc,«Tú. Las manos donde las vea.» Te mira la mochila de arriba abajo y te deja ir.,“You. Hands where I can see them.” He looks your backpack up and down and lets you go.
 s1b63afbb,«Sin correr por el vestíbulo.»,“No running in the hall.”
 sa345dd96,"«El ascensor de Zorroza, ni lo intentes: lleva dos años roto.»","“The Zorroza lift, don't even try: it's been broken for two years.”"
@@ -677,7 +678,7 @@ seccb95c9,FELIGRESA,PARISHIONER
 s268b4977,"«La ermita la cuido yo, que el cura sube una vez al mes. Tu tía subía en romería todos los años, con sus cuadernos.»","""I look after the chapel; the priest only comes up once a month. Your aunt came up on pilgrimage every year, with her notebooks."""
 s83547788,"«Cierro a las ocho. Si te sientas, no hagas ruido.»","""I lock up at eight. If you sit down, keep quiet."""
 s1547cf1f,"«La campana no la toques, que baja todo el pueblo.»","""Don't touch the bell, or the whole village will come up."""
-s2ccbbfd8,entM,
+s2ccbbfd8,entM,entM
 s8e9c3dea,«Ya tienes la tuya. Siéntate donde quieras; empieza a las nueve.»,"""You've already got yours. Sit wherever you like; it starts at nine."""
 s4fe8726c,"«La taquilla abre a las seis. Esta semana, {o}, a las nueve.»","""The box office opens at six. This week, {o}, at nine."""
 s06b43dc5,"«{o}, esta noche a las nueve. {e} la entrada.»","""{o}, tonight at nine. {e} a ticket."""
@@ -686,7 +687,7 @@ s82ba3be8,"«Platea, sin numerar. Que la disfrutes.»","""Stalls, unnumbered. En
 s39ab1698,Sin entrada no hay función. La taquilla vende de seis a nueve.,"No ticket, no show. The box office sells from six to nine."
 s00ececa7,"La función ya va por la mitad. Hoy, ya no.",The show's already halfway through. Not today.
 s5049aebc,Todavía no hay función. Empieza a las nueve.,No show yet. It starts at nine.
-s964dc592,vipN,
+s964dc592,vipN,vipN
 s2f3a517b,"A la salida, en el vestíbulo, {n} comenta la obra contigo. Habláis de todo un poco y te pide el número: «Me han dicho que tienes de lo bueno».","On the way out, in the foyer, {n} talks the play over with you. You chat about this and that and she asks for your number: ""I hear you have the good stuff."""
 sf89afa91,"«Perdona, estoy ensayando. ¿Vienes a ver la de esta semana? Ven, que la del final la hago yo.»","""Sorry, I'm rehearsing. Coming to see this week's? Do, I do the last scene."""
 s37ce1374,"«Oye, tú. Dicen en el bar de enfrente que tienes algo para después de la función…»","""Hey, you. They say in the bar across the street you've got something for after the show…"""
@@ -698,13 +699,13 @@ s79d88193,«El escenario es más pequeño de lo que parece desde ahí.»,"""The 
 sef4e9be0,"«Tú eres el sobrino de Maite, ¿verdad? Venía los jueves a encender una vela. Se la echa de menos.»","""You're Maite's nephew, aren't you? She came on Thursdays to light a candle. She's missed."""
 s2bdbfe74,«La casa está abierta. Siéntate el rato que quieras.»,"""The house is open. Sit as long as you like."""
 s469a4a80,"«Si algo te pesa, el confesionario está ahí.»","""If something weighs on you, the confessional is right there."""
-s0e9c8def,velasI,
+s0e9c8def,velasI,velasI
 s59df7324,"El lampadario, con velas encendidas. Una vela, un euro.","The candle stand, with lit candles. One candle, one euro."
 safe32572,Encender una,Light one
 s2250927b,No llevas ni un euro suelto.,You don't have a single loose euro.
 s8b10e74d,"Enciendes una por la tía Maite. Te acuerdas de sus cuadernos, de su letra pequeña, de cómo olía la casa.","You light one for aunt Maite. You remember her notebooks, her small handwriting, how the house smelled."
 s2b16fed9,Enciendes una vela. La llama tiembla un rato y se queda quieta.,You light a candle. The flame flickers a while and settles.
-sa090f72d,cepilloI,
+sa090f72d,cepilloI,cepilloI
 s166ee3fd,El cepillo. Hoy ya has echado.,The offering box. You've already given today.
 s4565dba4,El cepillo de las limosnas. ¿Echas {e}?,The alms box. Put in {e}?
 sfb8ba8a7,Echar,Drop in
@@ -714,13 +715,13 @@ s8b66153c,La cortina está echada. Hace nada que viniste.,The curtain is drawn. 
 s03dd23f6,"El confesionario, con la cortina corrida.","The confessional, curtain drawn."
 s7cf5507d,Confesarte,Go to confession
 s08e05f5e,"Hablas sin dar nombres. Al otro lado, una voz cansada: «Ve con cuidado, hijo». Sales más ligero, y con menos ganas de que te vean.","You talk without naming names. On the other side, a tired voice: ""Be careful, son."" You come out lighter, and less keen to be seen."
-s4bf53ecd,pilaI,
+s4bf53ecd,pilaI,pilaI
 sf7b68d89,"La pila del agua bendita, de piedra gastada.","The holy water font, of worn stone."
 s33db055f,"El altar, con su mantel blanco y dos candeleros.","The altar, with its white cloth and two candlesticks."
 sf0ab36d5,"El retablo, dorado y oscuro. Hace falta un rato para ver todo lo que tiene.","The altarpiece, gilded and dark. It takes a while to see everything in it."
-sc0d5df8f,cirioI,
+sc0d5df8f,cirioI,cirioI
 saf2dc6d2,Un cirio alto. La cera le cae a chorretones.,A tall candle. The wax runs down in streams.
-sf05f8e85,columnaI,
+sf05f8e85,columnaI,columnaI
 s8656a624,"Una columna de piedra, fría al tacto.","A stone column, cold to the touch."
 s98551456,Media hora en silencio. Solo se oye la piedra.,Half an hour of silence. Only the stone can be heard.
 sb5516c3e, Aquí no te busca nadie., Nobody looks for you here.
@@ -747,7 +748,7 @@ s42a3d95e,La chimenea de la fundición vieja. Al pie ya no queda nada que valga.
 sa618231e,"La chimenea de la fundición vieja. Lleva treinta años sin echar humo; al pie, chatarra y cable viejo.","The old foundry chimney. No smoke for thirty years; at its foot, scrap and old cable."
 s2e57b983,Rebuscar,Rummage
 s0f8dc4a6,"Media hora entre ladrillos rotos. Sacas un rollo de cobre y Bixente, en la chatarrería, te da {e}.","Half an hour among broken bricks. You pull out a coil of copper and Bixente, at the scrapyard, gives you {e}."
-s6edc51e7,gruaT,
+s6edc51e7,gruaT,gruaT
 s1141013d,"La grúa vieja, con el saco colgando del gancho. Ya has entrenado hoy.","The old crane, the bag hanging from its hook. You've already trained today."
 scfecfe59,"Una grúa de astillero, oxidada. Del gancho cuelga un saco de arena que alguien usa para entrenar.",A rusty shipyard crane. A sandbag someone uses for training hangs from the hook.
 s73d47915,Darle al saco,Hit the bag
@@ -779,7 +780,7 @@ sba654637,"El panel de salidas: trenes a la comarca cada media hora, de seis de 
 s20550815,Una columna de mármol. El palacio entero huele a cera y a papel.,A marble column. The whole palace smells of wax and paper.
 see53314c,"La marea sube: el agua entra en el estanque y la compuerta está abierta. La muela, quieta.","The tide is rising: water flows into the pond and the sluice is open. The millstone, still."
 s011b218c,"La marea baja: el agua sale por el canal y la muela gira despacio, rascando la piedra.","The tide is going out: water runs down the channel and the millstone turns slowly, grinding stone."
-s9a3ad8e5,cajasMe,
+s9a3ad8e5,cajasMe,cajasMe
 s7afad1fc,"Cajas de herramientas del molinero, con su candado.","The miller's toolboxes, padlocked."
 sa869b933,"Cajas de la carga, flejadas. Huelen a pescado y a gasoil.",Strapped cargo crates. They smell of fish and diesel.
 sb9a97970,"Sacos de café verde, esperando al camión.","Sacks of green coffee, waiting for the lorry."
@@ -787,11 +788,11 @@ s8c87a495,El cartel de la semana: «{t}». Función a las nueve.,"This week's po
 s32dca89c,"El telón de terciopelo, recogido con su cordón dorado.","The velvet curtain, tied back with its golden cord."
 s283f1da9,"El decorado de la obra: una casa pintada en tela, con su ventana y todo.","The set: a house painted on canvas, window and all."
 s4492d7b6,"Un palco, con sus cortinas. Se sube por otra escalera que está cerrada.","A box, with its curtains. Reached by another staircase, which is locked."
-s3281113e,plantaT,
+s3281113e,plantaT,plantaT
 sc9bfa05f,"Una planta de interior, mustia. Le haría falta un buen abono.",A wilted houseplant. It could do with a good feed.
 s9889d409,"Cajas de fruta vacías, apiladas para el camión.","Empty fruit crates, stacked for the lorry."
-sbff7cf22,PUEBLOS,
-s52463f0a,viaE,
+sbff7cf22,PUEBLOS,PUEBLOS
+s52463f0a,viaE,viaE
 s573f51a6,{e} · {m} min,{e} · {m} min
 sdbbdd47d,¿A dónde vas en tren?,Where are you going by train?
 s544c97a5,El billete hasta {d} cuesta {e}. No te llega.,The ticket to {d} costs {e}. You can't afford it.
@@ -844,7 +845,7 @@ s4fc6f726,¿Qué presentas?,What are you entering?
 s5f978161,Tú,You
 s6920efc3,El jurado ha catado y analizado.,The jury has tasted and tested.
 sb242e207,"{e}, el trofeo del {p}.º puesto y {n} de prestigio","{e}, the place {p} trophy and {n} prestige"
-se9a4e0a4,cupVip,
+se9a4e0a4,cupVip,cupVip
 s5d362a4d,"Con ese palmarés, en los clubs de Hiriburu ya saben quién eres.","With that record, the Hiriburu clubs know who you are."
 s06642cc8,Esta vez no hay podio. Vuelve el próximo trimestre con algo mejor.,No podium this time. Come back next quarter with something better.
 s21acd7eb,Gasóleo del generador ({s}): −{e},Generator diesel ({s}): −{e}
@@ -901,7 +902,7 @@ se9320495, En {mes}: {l}., In {mes}: {l}.
 safca64c9,"
 Flechas: otro mes · B: cerrar.","
 Arrows: other month · B: close."
-sede08f14,fenoN,
+sede08f14,fenoN,fenoN
 se623766f,Sin extractor: 0 de {p} m³/h,No extractor: 0 of {p} m³/h
 s911d13a1,{c}: {m} de {p} m³/h · sin intractor,{c}: {m} of {p} m³/h · no intake fan
 s587c9e5f,{c}: {m} de {p} m³/h,{c}: {m} of {p} m³/h
@@ -911,14 +912,14 @@ s7106e485,Vegetativo,Vegetative
 s155aeee2,Floración,Flowering
 s79101fe1,RAREZAS,RAREZAS
 s960ae85c,REVISTA,MAGAZINE
-sac3c2d3a,POTENCIA,
-s606c9e88,DEX,
-s9c2c1caf,RECIPES,
+sac3c2d3a,POTENCIA,POTENCIA
+s606c9e88,DEX,DEX
+s9c2c1caf,RECIPES,RECIPES
 s808a2361,BANCO,BANK
 s9affa116,SHOP,SHOP
 scfd02651,METRO,METRO
-s24af7e89,PCT,
-s3c69629d,KAIA,
+s24af7e89,PCT,PCT
+s3c69629d,KAIA,KAIA
 se0facbd4,día {n},day {n}
 s8bb5e92a,{d} de {m} de {y},"{m} {d}, {y}"
 sd082fef9,{d} de {m},{m} {d}
@@ -934,7 +935,7 @@ s2810388d,{n} MIN,{n} MIN
 s0fb757dd,plazo de Don Baltasar ({e}),Don Baltasar's deadline ({e})
 sdae1bf29,recibo de {n},{n} bill
 sa7db23b7,encargo de Toño,Toño's order
-sa18d2ff0,clubEnc,
+sa18d2ff0,clubEnc,clubEnc
 s9ac664bd,encargo del club,club order
 s6e4c7019,se puede comprar la nave,the warehouse can be bought
 s3973d77f,asamblea de la asociación,association assembly
@@ -1175,28 +1176,28 @@ s44c512bd,Bienvenido a KAIA. Aquí el dispensario lo llenas tú: déjame {g} g o
 s04febd5c,¿Qué lote?,Which batch?
 s50932797,{n} a {p} € el gramo para los socios. ¿Cuánto dejas?,{n} at {p} € a gram for members. How much do you leave?
 s2a09d7ec,"Al dispensario. Cada mañana, {g} para los socios.","Into the dispensary. Every morning, {g} for the members."
-s0407b610,Rellenar,
-seddaa968,Subir el precio,
-s3352fb2b,Bajar el precio,
-s1fc45483,Retirar lo que queda,
-s487e035f,"Tu dispensario, jefe: {g} de {n} a {p} € el gramo. Salen unos {d} al día. Llevamos {e}.",
-scdf9da60,"No llevas más {n}. Para cambiar de género, retira lo que queda y deja otro.",
-s42a301a8,¿Cuánta {n} más dejas? Llevas {g}.,
-sc14844ca,¿Te llevas los {g} de {n} que quedan?,
+s0407b610,Rellenar,Rellenar
+seddaa968,Subir el precio,Raise the price
+s3352fb2b,Bajar el precio,Lower the price
+s1fc45483,Retirar lo que queda,Take out what is left
+s487e035f,"Tu dispensario, jefe: {g} de {n} a {p} € el gramo. Salen unos {d} al día. Llevamos {e}.","Your dispensary, boss: {g} of {n} at {p} € a gram. About {d} go out a day. We have taken {e}."
+scdf9da60,"No llevas más {n}. Para cambiar de género, retira lo que queda y deja otro.","You are not carrying any more {n}. To change strain, take out what is left and leave another."
+s42a301a8,¿Cuánta {n} más dejas? Llevas {g}.,How much more {n} do you leave? You have {g} in.
+sc14844ca,¿Te llevas los {g} de {n} que quedan?,Do you take the {g} of {n} that are left?
 s8bc98a40,No te cabe más en la mochila.,Your bag is full.
 s9dc2880e,Te llevas {g}; el resto se queda en la vitrina.,You take {g}; the rest stays in the display case.
-s87f8ff32,"Vaciado. El dispensario, a la espera de lo que traigas.",
-s7d5218b4,Marinero,
-s2cde5944,De barrio,
-sc04399aa,Industrial,
-s505e262a,Moderno,
-sf94c5dba,Clásico,
-sb75a6248,el de ahora,
-s69ccc367,KAIA · el diseño,
-scd9afde9,"Suelo, paredes y muebles {e}: {p} por transferencia, listo mañana. ¿Adelante?",
-s4a7bf43f,KAIA · reforma,
-sa86ce5c0,En la cuenta no llega para la reforma.,
-sde4c73b2,Mañana lo verás cambiado. Los socios ya están preguntando.,
+s87f8ff32,"Vaciado. El dispensario, a la espera de lo que traigas.",Empty. The dispensary waits for what you bring.
+s7d5218b4,Marinero,Marinero
+s2cde5944,De barrio,Neighbourhood
+sc04399aa,Industrial,Industrial
+s505e262a,Moderno,Moderno
+sf94c5dba,Clásico,Classic
+sb75a6248,el de ahora,the current one
+s69ccc367,KAIA · el diseño,KAIA · the design
+scd9afde9,"Suelo, paredes y muebles {e}: {p} por transferencia, listo mañana. ¿Adelante?","Floor, walls and furniture {e}: {p} by transfer, ready tomorrow. Go ahead?"
+s4a7bf43f,KAIA · reforma,KAIA · refurbishment
+sa86ce5c0,En la cuenta no llega para la reforma.,The account does not cover the refurbishment.
+sde4c73b2,Mañana lo verás cambiado. Los socios ya están preguntando.,Tomorrow you will see it changed. The members are already asking.
 sbf12966a,"La licencia de cultivo y distribución: {p} por transferencia. Con ella, {n} te compra hasta {kg} al día, sin calor. ¿La sacas?","The growing and distribution licence: {p} by transfer. With it, {n} buys up to {kg} a day from you, no heat. Get it?"
 sb030ecc0,Licencia · cannabis,Licence · cannabis
 s6f9c612e,En la cuenta no llega. El ministerio no fía.,Your account won't cover it. The ministry gives no credit.
@@ -1270,7 +1271,7 @@ s5c469b60,{s} · {e} al día,{s} · {e} a day
 s28eedb05,"El sueldo de {n}. Con el bajo, su lealtad se resiente; con el alto, sube poco a poco.","{n}'s wage. On low, their loyalty suffers; on high, it rises little by little."
 sd887eb8e,El dispensario,The dispensary
 saa689dda,El almacén,The storeroom
-s898ad417,El diseño,
+s898ad417,El diseño,The design
 sda690bb2,Ordenar el local,Arrange the venue
 sd9249f84,"¿Qué miramos, presidente?","What shall we look at, president?"
 sdcdb3bdc,"¿Qué miramos, jefe?","What shall we look at, boss?"
@@ -1282,7 +1283,7 @@ sb463d0d8, · THC +{p}, · THC +{p}
 sb8da33d0,{l} L · hasta {cap} g por planta{rend}{crec} · riego ×{agua}{plaga},{l} L · up to {cap} g per plant{rend}{crec} · water ×{agua}{plaga}
 sb11a6cbf,cosecha,yield
 s338862f7, · menos plagas, · fewer pests
-sd9da8a96,protHasta,
+sd9da8a96,protHasta,protHasta
 s6d2d38ad,Se acabó lo pagado.,Your paid time is up.
 s848e4c43,"Si quieres que mis agentes sigan mirando hacia otro lado, ya sabes dónde está la comisaría.","If you want my officers to keep looking the other way, you know where the station is."
 s968b4a57,SMS · MOLINA,SMS · MOLINA
@@ -1396,17 +1397,20 @@ saad5e521,"
 Con el medidor, el pH al {ph}: lo aprovecha entero.","
 With the meter, acidity at {ph}: it takes it all in."
 s3a1b5cee,"
-Con el medidor, la acidez al {ph}: lo aprovecha entero.",
+Con el medidor, la acidez al {ph}: lo aprovecha entero.","
+With the meter, acidity at {ph}: it uses all of it."
 s26bcb5a7,"
 Corriges el pH a ojo, sin medidor: lo aprovecha casi todo.","
 You correct the water by eye, no meter: it takes in almost all of it."
 s5d3188af,"
-Corriges el riego a ojo, sin medidor: lo aprovecha casi todo.",
+Corriges el riego a ojo, sin medidor: lo aprovecha casi todo.","
+You fix the watering by eye, without a meter: it uses almost all of it."
 sb23b2721,"
 Sin pH−, la tierra amortigua el agua del grifo: lo aprovecha al {p} %.","
 Without corrector, the soil buffers the tap water: it takes in {p} %."
 s2f0fde63,"
-Sin corrector, la tierra amortigua el agua del grifo: lo aprovecha al {p} %.",
+Sin corrector, la tierra amortigua el agua del grifo: lo aprovecha al {p} %.","
+Without pH down, the soil buffers the tap water: it uses {p} % of it."
 s21013f9d,"
 Sin corrector, el agua del grifo bloquea {p} % del abono.","
 Without corrector, the tap water locks out {p} % of the nutrients."
@@ -1414,9 +1418,10 @@ s86c06aea,"
 Sin pH−, el agua del grifo (pH {ph}) bloquea {p} % del abono.","
 Without corrector, the tap water (acidity {ph}) locks out {p} % of the nutrients."
 sfba4850b,"
-Sin corrector, el agua del grifo (acidez {ph}) bloquea {p} % del abono.",
+Sin corrector, el agua del grifo (acidez {ph}) bloquea {p} % del abono.","
+Without pH down, the tap water (acidity {ph}) blocks {p} % of the fertiliser."
 sfffbf656,No te queda pH− de su marca: gastas una dosis de {p}.,You're out of that brand's corrector: you use a dose of {p}.
-sd7d8e5b3,No te queda corrector de su marca: gastas una dosis de {p}.,
+sd7d8e5b3,No te queda corrector de su marca: gastas una dosis de {p}.,You have no pH down of that brand left: you use a dose of {p}.
 s04bf4193," Con el mineral, el sustrato ya no está vivo."," With mineral feed, the soil is no longer living."
 s76c1b6d9,crecimiento bio,organic growth
 sfe14566d,crecimiento,growth
@@ -1431,7 +1436,7 @@ sc3d67527,a ojo,by eye
 s15ce48f2,a medias,halfway
 s45edc386,bien,good
 s40ed2c1b, · EC {ec} · pH {ph}, · EC {ec} · acidity {ph}
-sd54cb1a0, · EC {ec} · acidez {ph},
+sd54cb1a0, · EC {ec} · acidez {ph}, · EC {ec} · acidity {ph}
 sfb64f927,"Temporizador · {n}: {c}
 Luz {e} al día con plantas","Timer · {n}: {c}
 Power {e} a day with plants"
@@ -1447,7 +1452,7 @@ s228e2460,"{c} · {p} plantas · {f}
 {w} W/m² · power {e} a day with plants{gt}"
 safd5fcf8,Llenas el depósito del goteo: {l} L.,You fill the drip tank: {l} L.
 s81a0f617,Llenas las garrafas: {l} L.,You fill the jugs: {l} L.
-se5853efa,Armario,
+se5853efa,Armario,Armario
 s2f94d3ab,Pones las {x} en el {c}.,You put the {x} in the {c}.
 s069285a6,Pones las {x} en la {c}.,You put the {x} in the {c}.
 sbf591634,Pones el {x} en el {c}.,You put the {x} in the {c}.
@@ -1567,7 +1572,7 @@ s5d087e9e,Cambias {q} del {m}: {v}.,You change {q} of the {m}: {v}.
 sfbcb0797,Cambias {q} de {m}: {v}.,You change {q} of the {m}: {v}.
 sdde6ecee,Listo,Done
 s30b28fc8, · en casa, · at home
-sdd3289de,PAGADO,
+sdd3289de,PAGADO,PAGADO
 s0fe9a2c7,"
 {q} viene mañana.","
 {q} comes tomorrow."
@@ -1735,7 +1740,7 @@ s2b9b937a,Bajo de la Kale Zaharra,Kale Zaharra basement
 s5ec5217b,Seguro,Insurance
 s2e361416,Impuesto de circulación,Road tax
 s058aee8d,Sargento Molina,Sergeant Molina
-s90a9583a,molS,
+s90a9583a,molS,molS
 sd7f15dd7,de la cuenta,from the account
 sf62e1c5f,en efectivo,in cash
 s0fc0aebb,"en mano, en la comisaría","by hand, at the station"
@@ -1889,7 +1894,7 @@ s8493fe09,Trozos: {n}/3.,Pieces: {n}/3.
 sea412c7d,Has decidido contarlo en la asociación. Habla con Delroy.,You decided to tell it at the association. Talk to Delroy.
 sdd6703a0,Has decidido ir a por Baltasar. Está en el bar El Ancla.,You decided to go after Baltasar. He's at the El Ancla bar.
 se14c30d7,Has decidido guardártelo.,You decided to keep it to yourself.
-s0f6fb3ba,HOJA,
+s0f6fb3ba,HOJA,HOJA
 s275c721f,Sativa · landrace pura · ~{n} % sativa,Sativa · pure landrace · ~{n} % sativa
 s7bac9260,Sativa · ~{n} % sativa,Sativa · ~{n} % sativa
 sab9ba5e9,Híbrido de dominancia sativa · ~{a}/{b} sativa,Sativa-dominant hybrid · ~{a}/{b} sativa
@@ -1904,14 +1909,14 @@ sfa93e4df,anchos y cortos,broad and short
 s1abf7093,medianos,medium
 sbb9565ab,"Hoja de {fo} {an}, con las puntas caídas.","Leaf with {fo}, {an}, drooping tips."
 sd74aade8,Hoja de {fo} {an}.,"Leaf with {fo}, {an}."
-sb6a7650f,potsOwned,
-s5c7d87d7,clubReg,
-s0100b22c,clubDia,
-s75956547,metB,
+sb6a7650f,potsOwned,potsOwned
+s5c7d87d7,clubReg,clubReg
+s0100b22c,clubDia,clubDia
+s75956547,metB,metB
 s392ab431,pH− ,corrector 
 sc818dd81,corrector ,corrector 
 s2e93f16a, 250 ml, 250 ml
-s21b2a9c2,vendDia,
+s21b2a9c2,vendDia,vendDia
 s7bf5d948,Landrace Hunters es un juego de ficción para mayores de 18 años.,Landrace Hunters is a work of fiction for players 18 and over.
 s45693243,AVISO,NOTICE
 s88785484,"Ficción. No es una guía de cultivo. Trata del cannabis, que es delito en muchos países.","Fiction. Not a growing guide. It deals with cannabis, which is a crime in many countries."
@@ -2007,7 +2012,16 @@ sdd409df2,"Landrace Hunters no vende, no alquila y no usa tus datos para anuncio
 · La partida y los ajustes se guardan en este móvil, en la carpeta privada de la app. Se borran al desinstalarla (o desde OPCIONES · BORRAR PARTIDA).
 · Si tienes activada la copia de seguridad de Android, el sistema la guarda en tu cuenta de Google (no pasa por nosotros).
 
-Si tienes dudas, escribe a la dirección de contacto de la ficha de la tienda.",
+Si tienes dudas, escribe a la dirección de contacto de la ficha de la tienda.","Landrace Hunters does not sell, rent or use your data for ads.
+
+· It plays offline and without ads. The whole game comes with the app. In THE SHOP there are optional extras paid with golden seeds, the currency you earn by playing; golden seed packs are bought through Google Play: Google handles the card and the payment, we only know the purchase is made.
+· Play Games (if you sign in): achievements and the cloud save are stored in your Google Play Games account.
+· Error reports (OPTIONS · ERROR REPORTS, off by default): if you turn them on and the game fails, an anonymous technical report is sent (phone model, Android and game version, and what failed), without your name, account or save. They are turned off in the same place.
+· No notifications: this version does not send notifications or ask for that permission.
+· The save and the settings are stored on this phone, in the app's private folder. They are deleted when you uninstall it (or from OPTIONS · DELETE SAVE).
+· If you have Android backup on, the system stores it in your Google account (it does not go through us).
+
+If you have doubts, write to the contact address on the store listing."
 sc82210fe,LICENCIAS,LICENSES
 sa2e6b0b3,PRIVACIDAD,PRIVACY
 sfd6ac111,"Este juego usa Godot Engine, con licencia MIT:
@@ -2019,7 +2033,11 @@ s076eead0,"
 
 ANDROID: BIBLIOTECAS DE TERCEROS
 
-",
+","
+
+ANDROID: THIRD-PARTY LIBRARIES
+
+"
 sc4af1884,"
 
 GODOT ENGINE: PARTES DE TERCEROS","
@@ -2058,7 +2076,7 @@ sa99d31ba,"Soy Kiko, el del growshop de la calle de tu tía Maite, en Ribera Ver
 s57a5399c,"«{N}: el piso y el armario de cultivo son tuyos. Le debo dinero a Baltasar, el del bar El Ancla. Lo siento.»","""{N}: the flat and the grow cabinet are yours. I owe money to Baltasar, from the El Ancla bar. I'm sorry."""
 s1809cf3b,«Kiko te ayudará. Empieza plantando: A delante del armario.»,"""Kiko will help you. Start by planting: A in front of the cabinet."""
 s6da88bdd,"Te he dejado en el armario 3 semillas de SKUNK #1, abono y pH−. Julen, mi hijo, está en el piso: te explica cada paso.","I've left 3 SKUNK #1 seeds, nutrients and corrector in the cabinet. Julen, my son, is at the flat: he'll explain each step."
-s7981896b,"Te he dejado en el armario 3 semillas de SKUNK #1, abono y corrector. Julen, mi hijo, está en el piso: te explica cada paso.",
+s7981896b,"Te he dejado en el armario 3 semillas de SKUNK #1, abono y corrector. Julen, mi hijo, está en el piso: te explica cada paso.","I left 3 SKUNK #1 seeds, fertiliser and pH down in the cupboard. Julen, my son, is in the flat: he will explain each step."
 sadac835f,ALCOHOL,ALCOHOL
 s030a70fc,COLOCÓN,HIGH
 s88550f6d,SATIVA,SATIVA
@@ -2067,8 +2085,8 @@ s4929112a, · {g} g rosin, · {g} g rosin
 s52e4628c,EFECTIVO,CASH
 s26e3f421,FLORES,BUDS
 s99a32bef,ROSIN,ROSIN
-s26909437,REND %s %.1f fps · proceso %.1f ms · %s,
-s0e6e6084,REND fin,
+s26909437,REND %s %.1f fps · proceso %.1f ms · %s,REND %s %.1f fps · process %.1f ms · %s
+s0e6e6084,REND fin,REND end
 s4c0acb47,Kits de carpa devueltos (KAIA),Tent kits refunded (KAIA)
 sa4f130fc,La sala de cultivo de KAIA pasa a las carpas nuevas. Lo que no cabe se devuelve: {e} a la cuenta por los kits de más y {n} semillas por las plantas que no caben.,KAIA's grow room moves to the new tents. What doesn't fit is refunded: {e} to your account for the extra kits and {n} seeds for the plants that don't fit.
 s23317412,KAIA_CULT,KAIA_CULT
@@ -2103,7 +2121,7 @@ sa6dbc08a,"Pedido: la primera {c} llega mañana, con sus LED, el extractor y el 
 sf47682b4,"La sala entera como la nave: {l}. En total, {e}, con la tarjeta; la obra dura {d} días. Después, las mesas las lleva alguien de tu plantilla.","The whole room like the warehouse: {l}. {e} in total, by card; the works take {d} days. Afterwards, someone from your crew runs the tables."
 s110640e9,Las carpas se desmontan y se venden de segunda mano por {e}.,The tents are taken down and sold second-hand for {e}.
 s82ef3618,"Antes, cosecha o arranca lo que tengas en las carpas.","First, harvest or pull up whatever you have in the tents."
-safbefe26,"Antes, espera a que llegue la carpa que tienes pedida.",
+safbefe26,"Antes, espera a que llegue la carpa que tienes pedida.","First, wait for the tent you ordered to arrive."
 sc303f5e0,Hacer la obra,Do the works
 s0b8f532d,Obra de la sala de cultivo (KAIA),Grow room works (KAIA)
 s5ca3c99d,Carpas de segunda mano (KAIA),Second-hand tents (KAIA)
@@ -2144,7 +2162,7 @@ Fitted: {l}"
 s37ccdf59,nada más,nothing else
 s32b5dfd9,Pones el {x} en la carpa.,You fit the {x} in the tent.
 sadd8f94d,"El esquema se cambia con la carpa vacía: primero, cosecha o quita lo que lleva.",The layout can only change with the tent empty: harvest or remove what is in it first.
-s39d6b660,Me,
+s39d6b660,Me,Me
 s0c931c56,"cortada, secándose","cut, drying"
 s1bfe98d7,"LED doble encendido, a 18/6.","Double LED on, at 18/6."
 sbff008d4,"LED doble encendido, a 12/12.","Double LED on, at 12/12."
@@ -2154,7 +2172,7 @@ s15deb414,"Mesa {i} · {que}. {l}
 A: la mesa · B: cerrar.","Table {i} · {que}. {l}
 A: the table · B: close."
 s575a0ac6,LAS MESAS,THE TABLES
-s324d6f9f,carpaG2,
+s324d6f9f,carpaG2,carpaG2
 s5742a7d0,Arrancar y plantar,Uproot and plant
 sbfb12456,Llevarte lo seco · {g},Take the dried buds · {g}
 se7b42179,"Mesa {i} · {que} · {foco}
@@ -2173,7 +2191,7 @@ se14080f3,A la sala de KAIA,To the KAIA room
 sc44dfde1,"{n}: «Mañana empiezo en la sala de cultivo de KAIA: las ocho mesas, el riego y los cortes. {e} al día».","{n}: ""I start in KAIA's grow room tomorrow: the eight tables, the watering and the harvests. {e} a day."""
 s3bc2ab46,sala de KAIA,KAIA room
 s3b43529a,"Lleva las mesas de la sala de cultivo de KAIA por {e} al día: con su cuidado, la cosecha da un {p} %.","Runs the tables in KAIA's grow room for {e} a day: with their care, the harvest yields {p} %."
-s5ef79f60,lookObj,
+s5ef79f60,lookObj,lookObj
 se56a8ca1,"«Las {n} mesas que tienen plantas van bien: riego, poda y el corte cuando toca. Lo seco, al almacén del club».","""The {n} tables with plants are doing well: watering, pruning and the cut when it's due. The dried buds go to the club's storeroom."""
 sc63b883b,"«Las mesas, vacías. Planta en ellas y me encargo del resto».","""The tables are empty. Plant them and I'll take care of the rest."""
 s0d7963e0,EL CLIMA DE LA NAVE,WAREHOUSE CLIMATE
@@ -2202,7 +2220,7 @@ s4e08c0e3,cap. {n},ch. {n}
 s5f80d09d,GUARDAR,SAVE
 sff4f3417,REGISTRO,LOG
 s75d99c49,LA TIENDA,THE STORE
-s7fd53b78,startCloses,
+s7fd53b78,startCloses,startCloses
 sb228bc3e,Todavía no has hablado con nadie.,You haven't talked to anyone yet.
 sba049328,Partida copiada al portapapeles. Pégala en una nota o en un correo para guardarla.,Game copied to the clipboard. Paste it into a note or an email to keep it.
 sb4f25d06,GUARDAR EN UN ARCHIVO,SAVE TO A FILE
@@ -2241,7 +2259,7 @@ s2a99e2ea,4.ª generación,4th generation
 se5d5a345,Autoflorecientes,Autoflowering
 s1a43c910,Otras,Others
 s632c1c71,POR FAMILIAS,BY FAMILY
-sea204f5f,Las variedades por su zona de origen y por sus líneas de cruces. Cosecha todas las de una familia y te quedas su bono para siempre.,
+sea204f5f,Las variedades por su zona de origen y por sus líneas de cruces. Cosecha todas las de una familia y te quedas su bono para siempre.,Varieties by their region of origin and by their cross lines. Harvest every one in a family and you keep its bonus for good.
 s1eada0aa,POR GENERACIÓN,BY GENERATION
 s8e009714,"Las landraces y los cruces de 1.ª a 4.ª generación, las autoflorecientes y las demás.","Landraces and 1st to 4th generation crosses, autoflowers and the rest."
 sb77d412c,RECETARIO,RECIPE BOOK
@@ -2249,7 +2267,7 @@ sbf00acff,"Cómo se consigue cada una, por vía: el growshop, el banco del PC, l
 sa4558d6b,TODAS,ALL
 s34150029,"Todas las variedades, en su orden.","Every strain, in order."
 s45d814aa,TUS CRUCES,YOUR CROSSES
-s48ec4192,Las variedades que has sacado tú en la mesa de cruces.,
+s48ec4192,Las variedades que has sacado tú en la mesa de cruces.,The varieties you have made yourself on the crossing table.
 s41122cc5,CUADERNO DE FENOTIPOS,PHENOTYPE NOTEBOOK
 s6488bb7f,"Cada planta rara que has cosechado, con sus rasgos, el día y el sitio, y lo que lleva ya su línea.","Every rare plant you've harvested, with its traits, the day and the place, and what its line already carries."
 s6e55b5c5,LA ÚLTIMA PÁGINA,THE LAST PAGE
@@ -2315,7 +2333,7 @@ s1b13779b,nivel {n},level {n}
 s37d8b028,Medidor de pH y EC,Water meter
 sdf390699,medidor de riego,water meter
 s80f619d1,Con él corriges el pH justo y ves la EC y el pH de cada maceta en PLANTAS.,Lets you fix the water just right and see how each pot is doing in PLANTS.
-s592c6bea,Con él corriges el riego justo y ves cómo va cada maceta en PLANTAS.,
+s592c6bea,Con él corriges el riego justo y ves cómo va cada maceta en PLANTAS.,With it you fix the watering exactly and see how each pot is doing in PLANTS.
 s1530650b,Tarros de curado,Curing jars
 se9fc7f13,en casa,at home
 sf4f634b0,Los cogollos en la caja fuerte y los extractos en la nevera se curan en {d} días: suben un {t} % de THC y se venden un {p} % más caros.,Buds in the safe and extracts in the fridge cure in {d} days: +{t} % THC and they sell for {p} % more.
@@ -2367,13 +2385,13 @@ s240d9493,"De 5 g de cogollo, 1 g de rosin con el triple de THC. Se usa en la me
 s1ad382d4,Tamices de seda,Silk screens
 s73025733,"Dry sift: de la flor, el kief con algo más del doble de THC. Se usa en la mesa del piso.",Dry sift: kief from the flower with just over double the THC. Used at the flat table.
 s767bcfa8,Kit Ice-o-lator,Ice water kit
-s2954f6a4,Kit Ice Hash,
+s2954f6a4,Kit Ice Hash,Ice Hash kit
 sb390a67a,Agua con hielo y bolsas de malla: la resina más limpia. Se usa en la mesa del piso.,Ice water and mesh bags: the cleanest resin. Used at the flat table.
 sfabfa85b,Mallas 00,00 mesh
 sed6caa2f,"La malla «doble cero» de la tía: dry sift de lo más fino, solo las cabezas. Se usa en los tamices del piso.","Auntie's «double zero» mesh: the finest dry sift, heads only. Used with the flat's screens."
 s5e7c66ae,Lavadora de extracción,Extraction washer
 s541ec757,Ice-o-lator en grande: bate sola con las bolsas de malla. Está montada junto a la nevera.,"An ice water kit, but big: it churns the mesh bags by itself. Set up by the fridge."
-s0d3f15da,Ice Hash en grande: bate sola con las bolsas de malla. Está montada junto a la nevera.,
+s0d3f15da,Ice Hash en grande: bate sola con las bolsas de malla. Está montada junto a la nevera.,"Ice Hash, full size: it stirs by itself with the mesh bags. It is set up next to the fridge."
 s5f95b5cf,Máquina de static,Static machine
 sfa70e666,La placa cargada levanta las cabezas de resina de la flor fría: la resina más pura.,The charged plate lifts the resin heads off cold flower: the purest resin.
 s73cedc16,{n} g encima · {c} g en la caja,{n} g on you · {c} g in the safe
@@ -2491,8 +2509,8 @@ s07d587f4,{f} se retiran de media {b}: {c} % de control.,{f} pull out of half of
 sd0f41e61,{b} es tuyo.,{b} is yours.
 s2224fe4b,Os separáis sin más. Nadie gana nada.,You go your separate ways. Nobody wins anything.
 sb983f460,Te sacan de {b} a empujones: {c} % de control.,They shove you out of {b}: {c} % control.
-s4d12c577,flashE,
-s21cf98f1,shakeP,
+s4d12c577,flashE,flashE
+s21cf98f1,shakeP,shakeP
 s14da80ca,{j} y los suyos te cortan el paso: «{b} no es tuya.»,{j} and his crew block your way: “{b} isn't yours.”
 s1668d5ed,Plantarles cara,Stand up to them
 s3939eef0,Pagarles ({e}),Pay them ({e})
@@ -2535,7 +2553,9 @@ A: abrir · B: colgar.","{op} · {f}, {h}
 A: open · B: hang up."
 s2c5dfe35,"{op} · {f}, {h}
 {d} · Fuera: {n}, {t}° (máx. {mx}, mín. {mn}), {e}.
-A: abrir · B: colgar.",
+A: abrir · B: colgar.","{op} · {f}, {h}
+{d} · Outside: {n}, {t}° (max {mx}, min {mn}), {e}.
+A: open · B: hang up."
 s0e4fa0e8,"{op} · {f}, {h}
 {d} · A: abrir · B: colgar.","{op} · {f}, {h}
 {d} · A: open · B: hang up."
@@ -2616,7 +2636,7 @@ s570dcfda,"Como quieras. Si me necesitas, aquí estoy.","As you like. If you nee
 s2b65566c,Contratarla,Hire her
 saa26f05f,"Tu tía me dejaba cuidarle las plantas cuando se iba. Con confianza, se habla de todo.","Your aunt let me mind her plants when she was away. With trust, we can talk about anything."
 sad2d4d3d,"Hola, majo. ¿Cómo van esas plantas?","Hi, love. How are those plants doing?"
-sb8490859,regBeg,
+sb8490859,regBeg,regBeg
 s045afe68,"Hoy ya me has dado, majo. Mañana más.","You already gave me some today, love. More tomorrow."
 se2e5e2d2,¿Qué le das?,What do you give them?
 s9ab54675,"Ay, gracias. Para dormir, como hacía tu tía.","Oh, thanks. For sleeping, like your aunt did."
@@ -2634,7 +2654,7 @@ s26b1cc26,Vender al club,Sell to the club
 s2e2aa303,Entregar las semillas,Hand over the seeds
 s9dbeacc4,Encargo de semillas,Seed order
 sdebf1307,¿Qué te trae?,What brings you here?
-s446d4be6,Encargo,
+s446d4be6,Encargo,Encargo
 s6be3137a,"Aquí no compramos a cualquiera. Antes te tienes que ganar mi confianza y la de {p}, el {t}.","We don't buy from just anyone. First you have to earn my trust and that of {p}, the {t}."
 s42e54577,"Aquí no compramos a cualquiera. Antes te tienes que ganar mi confianza y la de {p}, la {t}.","We don't buy from just anyone. First you have to earn my trust and that of {p}, the {t}."
 s8f7e1b17,"Aquí no compramos a cualquiera. Antes te tienes que ganar mi confianza y la de {p}, {a} {t}.","We don't buy from just anyone. First you have to earn my trust and that of {p}, {a} {t}."
@@ -2711,9 +2731,9 @@ s70231a6f,"{n} no volverá por {s} en {d} días. Mientras, sus clientes te pagan
 s5a62c8e2,{n}: «Vale. Pero no te quiero ver tanto por aquí.»,"{n}: ""Fine. But I don't want to see you around here so much."""
 se1194822,{n} se guarda el dinero. «Así me gusta. Hasta la próxima.»,"{n} pockets the money. ""That's how I like it. Until next time."""
 scf5ddead,Te apartas. {n} se queda mirándote.,You back off. {n} keeps staring at you.
-sb07558db,^(water|roof|wall|win|iwT|iwB|void|hito_),
-s7a0737f6,bumpT,
-s656930f7,pisT,
+sb07558db,^(water|roof|wall|win|iwT|iwB|void|hito_),^(water|roof|wall|win|iwT|iwB|void|hito_)
+s7a0737f6,bumpT,bumpT
+s656930f7,pisT,pisT
 sa0d2acbe,SMS: ,SMS: 
 sa267487a,Índica {i} % · sativa {s} % · {m} % madre · {p} % padre,Indica {i} % · sativa {s} % · {m} % mother · {p} % father
 sa699142c,Índica {i} % · sativa {s} %,Indica {i} % · sativa {s} %
@@ -2751,17 +2771,17 @@ s2e273e39,{n} semillas de {nom},{n} {nom} seeds
 s9f0ecb03,floorN,floorN
 s7844f227,iwT_nave,iwT_nave
 sadcb13a1,iwB_nave,iwB_nave
-s4c2cce78,conceK,
-sa0be55f0,carpasK,
+s4c2cce78,conceK,conceK
+sa0be55f0,carpasK,carpasK
 sbd7f05cd,elevT,elevT
 s6bc1a629,fosoT,fosoT
 s6b6c92cc,boxL,boxL
-s4a6d1d63,NEGOCIO,
+s4a6d1d63,NEGOCIO,NEGOCIO
 sa84d49a7,ESTANCO,TOBACCONIST
-s2f027ac5,floorTc,
+s2f027ac5,floorTc,floorTc
 s02b713bc,neumT,neumT
-secbada89,demoG,
-sebd71e90,demoC,
+secbada89,demoG,demoG
+sebd71e90,demoC,demoC
 s58094308,«Circule.»,«Move along.»
 s1ff6cd0f,«Buenas. Nada que ver aquí.»,«Evening. Nothing to see here.»
 sa3646472,«¿Todo bien? Siga.»,«All good? Carry on.»
@@ -2799,7 +2819,7 @@ s66377f69,"Aquí la gente cobra poco y paga poco. Y de noche, cuidado con la car
 sd7b60c46,"De Valdehierro a Ribera Verde, veinte minutos de autobús.",Valdehierro to Ribera Verde: twenty minutes by bus.
 s1444f9e6,OBRERO,WORKER
 s54e40091,Hoy no toca aquí.,Nothing to do here today.
-se8b03c86,SECUNDARIAS,
+se8b03c86,SECUNDARIAS,SECUNDARIAS
 s15a01798,2 × SPRAY DE PIMIENTA,2 × PEPPER SPRAY
 s1669f450,3 dosis de MEATZA FLORACIÓN,3 doses of MEATZA BLOOM
 s80a86695,2 × BOCATA,2 × SANDWICH
@@ -2829,68 +2849,68 @@ s8e4cc7d0,Sacos de sal gorda de la conservera.,Sacks of coarse salt from the can
 s7d4067bb,"Una red de pesca vieja, colgada de un clavo.",An old fishing net hanging from a nail.
 s15a719e3,estanteN,estanteN
 sb2fb6688,Una estantería con latas oxidadas y cuerdas.,A shelf with rusty tins and rope.
-se281c41c,barrilT,
+se281c41c,barrilT,barrilT
 s57eb5667,Un bidón azul. Huele a gasoil.,A blue drum. Smells of diesel.
 s278881ae,grifoG,grifoG
 sae8158ac,El grifo del garaje con el enrollador de la manguera verde: la que llega hasta la huerta.,The garage tap with the green hose reel: the one that reaches the vegetable plot.
 se0f79c1d,garrafasG,garrafasG
 s5bfb92d7,"Dos garrafas de gasolina de 20 litros, el embudo y un trapo. Con A en un coche, se le llena el depósito.","Two 20-litre petrol cans, the funnel and a rag. Press A on a vehicle to fill its tank."
-se48c97a0,calT,
-s2e5456a3,"El calendario de la tía, todavía en la hoja del mes en que se fue.",
+se48c97a0,calT,calT
+s2e5456a3,"El calendario de la tía, todavía en la hoja del mes en que se fue.","Your aunt's calendar, still on the page of the month she left."
 s4fa746c3,bancoT,bancoT
 s22eebcdd,"El banco de la tía: un tornillo de mesa, latas de tornillos y una radio con la antena rota.","Your aunt's workbench: a vice, tins of screws and a radio with a broken aerial."
 s18f78a41,bancoT2,bancoT2
 s0e456fec,aceiteT,aceiteT
 s84a1b7b8,"Garrafas de aceite de motor y de líquido de frenos, a medias.",Half-empty jugs of engine oil and brake fluid.
-s24916b2b,Una pila de ruedas viejas. Nadie sabe de qué coche son.,
-s1b98ca14,cajonT,
-s2e944970,"El armario de herramientas: llaves, vasos y un gato pequeño.",
-s147a80e4,extinT,
+s24916b2b,Una pila de ruedas viejas. Nadie sabe de qué coche son.,A pile of old wheels. Nobody knows which car they came from.
+s1b98ca14,cajonT,cajonT
+s2e944970,"El armario de herramientas: llaves, vasos y un gato pequeño.","The tool cupboard: spanners, sockets and a small jack."
+s147a80e4,extinT,extinT
 s74e8c69d,"El extintor del garaje, colgado junto al portón.","The garage fire extinguisher, hanging by the door."
-s006b2543,bidonT,
+s006b2543,bidonT,bidonT
 s9c1575e6,Un bidón con serrín para las manchas de aceite.,A drum of sawdust for oil stains.
-s20e95a20,mangT,
+s20e95a20,mangT,mangT
 s01174abe,"El enrollador de la manguera del aire, colgado encima del elevador: se estira hasta el coche y vuelve solo.",The air hose reel above the lift: it stretches to the car and winds itself back.
 sa46b2c68,"Un calendario de pared con un coche de rally de los noventa, sin marca. Los días de las citas, en rojo.",A wall calendar with an unbranded nineties rally car. Booking days in red.
-s562af2e0,lavabT,
+s562af2e0,lavabT,lavabT
 s5d114e31,"El lavabo de acero con el jabón de taller, el de la piedra pómez, y un rollo de papel azul.",The steel sink with pumice workshop soap and a roll of blue paper.
-s6634862c,rackT,
+s6634862c,rackT,rackT
 s3fc7c7c3,"La estantería de las ruedas nuevas, de pie y con su etiqueta de medida.","The rack of new tyres, standing up with their size labels."
 s4be71108,"El extintor de polvo de 6 kg, con la revisión al día y su placa encima.","The 6 kg powder extinguisher, inspection up to date, sign above."
 sd7f95de5,"Un bidón de 200 litros de aceite usado, esperando al gestor de residuos.","A 200-litre drum of used oil, waiting for the waste collector."
-sb331ee2f,gatoT,
+sb331ee2f,gatoT,gatoT
 sadc4b633,El gato de carretilla de 3 toneladas: se mete debajo del coche y se bombea con la palanca.,The 3-tonne trolley jack: slide it under the car and pump the handle.
 s8bf19e15,"La grúa de motores, plegada: con la pluma y la cadena se saca un motor entero.","The engine crane, folded: boom and chain lift out a whole engine."
 sad754c24,"El armario de herramientas grande: siete cajones de llaves, carracas y vasos, y encima la caja de las brocas.","The big tool chest: seven drawers of spanners, ratchets and sockets, the drill bits on top."
-s888b7e04,sillaT,
+s888b7e04,sillaT,sillaT
 s65e57a6e,"Las sillas de la espera, de plástico. Una revista de coches de hace dos años.",Plastic waiting-room chairs. A two-year-old car magazine.
-sc7977fbb,cafeM,
+sc7977fbb,cafeM,cafeM
 sc07adc76,"La máquina de café de la espera: solo, cortado y chocolate. El de chocolate sale aguado.","The waiting-room coffee machine: black, cortado and hot chocolate. The chocolate's watery."
 s872ff315,Una planta de interior en su maceta. Alguien se acuerda de regarla.,A houseplant in its pot. Someone remembers to water it.
-sac114f0b,comisaria:plantDeco,
+sac114f0b,comisaria:plantDeco,comisaria:plantDeco
 sf74e98fd,Un ficus de plástico con dos dedos de polvo.,A plastic ficus under an inch of dust.
-s837a2914,franco:plantDeco,
+s837a2914,franco:plantDeco,franco:plantDeco
 sbf3dcdb3,Un potus medio seco. Gorka no la riega.,A half-dead pothos. Gorka never waters it.
-s8811e6bd,txaro:plantDeco,
+s8811e6bd,txaro:plantDeco,txaro:plantDeco
 sf5b44c60,"Un geranio de Txaro, con más flores que hojas.","One of Txaro's geraniums, more flowers than leaves."
-s654dce48,shop:plantDeco,
+s654dce48,shop:plantDeco,shop:plantDeco
 sf8fa6796,"Un potus en una maceta de tela, de muestra.","A pothos in a fabric pot, for display."
-sf29549d7,growcity:plantDeco,
+sf29549d7,growcity:plantDeco,growcity:plantDeco
 s1ad64e2f,"Un póster con el ciclo de la planta: de la semilla a la cosecha, semana a semana.","A poster of the plant's cycle: from seed to harvest, week by week."
-s036776d1,alto:banderaK,
+s036776d1,alto:banderaK,alto:banderaK
 sc3352983,"La banderola de AUTOS RIBERA, ondeando en la acera.","The AUTOS RIBERA banner, flapping on the pavement."
 sd2d19754,Una mesa alta con el servilletero y los palillos de los pintxos.,A high table with the napkin holder and the pintxo sticks.
 s120ef599,La barra de Josune: pintxos bajo la campana de cristal. Se pide a ella.,Josune's bar: pintxos under the glass dome. You order from her.
-s7c2a09be,disco:barraD,
+s7c2a09be,disco:barraD,disco:barraD
 sdb24dd56,La barra de GAUA. Se pide a la camarera.,GAUA's bar. You order from the bartender.
 sfdf0d107,"Una lámina de un velero, de las que vienen con el piso.","A print of a sailboat, the kind that comes with the flat."
 sb39e739a,Una mesita con un cenicero lleno y el mando de la tele.,A coffee table with a full ashtray and the TV remote.
 s2c2842b4,"La nevera de Gorka: cervezas, hielo y un limón.","Gorka's fridge: beers, ice and a lemon."
 sf3d0ba23,La mesa de Gorka: una libreta con números y un rollo de cinta de embalar.,Gorka's table: a notebook full of numbers and a roll of packing tape.
 sb4351ebb,"Un noray de hierro fundido, gastado por las amarras.","A cast-iron bollard, worn by the mooring lines."
-s8934630b,nave:filtroN,
+s8934630b,nave:filtroN,nave:filtroN
 s79751709,El filtro de carbón activo: el olor de la nave se queda dentro.,The activated carbon filter: the warehouse smell stays inside.
-s28fc6949,nave:extrG,
+s28fc6949,nave:extrG,nave:extrG
 sa8440353,"El extractor grande de la nave, con el tubo hasta el tejado.","The warehouse's big extractor, ducted up to the roof."
 s992912d6,El perchero de la entrada: un chubasquero y la bufanda de la tía.,The coat rack by the door: a raincoat and your aunt's scarf.
 s120b3794,"Una foto de la tía Maite de joven, en la ría.",A photo of a young aunt Maite by the estuary.
@@ -2898,8 +2918,8 @@ s0ced5f81,Una mesita con un termohigrómetro y un bote de lápices.,A small tabl
 sa4aa04d0,Un sofá.,A sofa.
 sb4fcf685,Un sillón.,An armchair.
 s7273a170,Una silla.,A chair.
-sf2e78f6a,doorX,
-s3197fb97,naveVer,
+sf2e78f6a,doorX,doorX
+s3197fb97,naveVer,naveVer
 sd64e1e70,CURADO_NAVE,CURADO_NAVE
 sb4168386,sofaF,sofaF
 sa9a193e2,sofaV,sofaV
@@ -2908,8 +2928,8 @@ s0c353fda,sillaG,sillaG
 s1ceb806c,sillaTs,sillaTs
 s7fedecb5,sillaTn,sillaTn
 sd3eea720,taburTb,taburTb
-s2ca12a1a,bancoI,
-sd68a9b9b,taburMe,
+s2ca12a1a,bancoI,bancoI
+sd68a9b9b,taburMe,taburMe
 sada002a1,Un sofá del club.,A club sofa.
 s54b166e2,El sofá del reservado.,The VIP sofa.
 s9aa5e4c0,Un banco.,A bench.
@@ -2938,7 +2958,7 @@ saff5a022,Liarte un porro,Roll a joint
 s98b79e83,Una pipa,A pipe
 se5b25907,Un bong,A bong
 s3e472d26,El vaporizador,The vaporizer
-sd5734ed9,^(bedT|pc|gpc|.*2)$,
+sd5734ed9,^(bedT|pc|gpc|.*2)$,^(bedT|pc|gpc|.*2)$
 s57660f91,Abono,Nutrients
 s132c9f36,Focos,Lights
 s97c813d5,La cuida {n}.,{n} looks after it.
@@ -3171,14 +3191,14 @@ sa53e7404,"Déjame {a} g o más y los socios lo retiran, {d} g al día. El diner
 s5149286d,"¡{v} votos de {t}! Eres el presidente de la asociación, sobrino. Como tu tía.","{v} votes out of {t}! You're the association's president, nephew. Like your aunt."
 sb01fe413,{v} votos de {t}: gana {r}. Gánate al barrio y preséntate otra vez desde el {f}.,{v} votes out of {t}: {r} wins. Win the neighbourhood over and run again from {f}.
 sa62db9b4,"Se acabó lo del dispensario: {e} en total, en tu buzón.","The dispensary batch is done: {e} in total, in your mailbox."
-s9d04c821,carpaC,
-s9eaa4605,encVeto,
+s9d04c821,carpaC,carpaC
+s9eaa4605,encVeto,encVeto
 s37303b08,cristalV,cristalV
 s02f739be,roadT,roadT
 sf6238cef,roadB,roadB
-s119ba1e8,roadL,
-seb949c8b,roadR,
-s0b417595,roadX,
+s119ba1e8,roadL,roadL
+seb949c8b,roadR,roadR
+s0b417595,roadX,roadX
 sfbee81ee,rotoT,rotoT
 s0f3a34bf,rotoB,rotoB
 seb54ecd7,cartelC,cartelC
@@ -3193,11 +3213,11 @@ s2c2a3a96,neonH,neonH
 scdc589d4,tuboS,tuboS
 sb4c03f0c,botesW,botesW
 sbc952707,neonG,neonG
-s0eeb28db,drenKS,
+s0eeb28db,drenKS,drenKS
 se00620e0,baldaS,baldaS
-sa802c4ea,humoHecho,
-s3b89fd06,aE,
-sf71f95d4,MASCARAS,
+sa802c4ea,humoHecho,humoHecho
+s3b89fd06,aE,aE
+sf71f95d4,MASCARAS,MASCARAS
 s25a7c22a,VIDA,HP
 s7271ca1f,SOSP.,SUSP.
 s09ad9948,Darko se quita la sudadera y la tira al suelo.,Darko pulls off his hoodie and throws it down.
@@ -3304,7 +3324,7 @@ s2cb2a166,"Dentro hay {e} y una nota de la tía: «Para ti, {N}. Lo que guardes 
 se104bef9,Caben {e} y {g}. Lo que está dentro no lo llevas encima.,It holds {e} and {g}. What's inside isn't on you.
 s29719190,"Al fondo de la caja hay un sobre de papel de estraza: «Oaxaca, 1979».","At the back of the safe there's a brown paper envelope: «Oaxaca, 1979»."
 s1eb4a41e,Bien secas y a oscuras: siguen buenas.,Kept dry and dark: they're still good.
-sf1f1b89d,cajaSem,
+sf1f1b89d,cajaSem,cajaSem
 s51c28a0d,Sacas {g} de {l}.,You take out {g} of {l}.
 sd52ae1de,Guardar todo,Store all
 s7575caa1,Sacar todo,Take all
@@ -3363,12 +3383,14 @@ s89643364,"{m} · de día {d}{dm} · de noche {n}{nm}
 Bien: {t0}-{t1} °C y {h0}-{h1} %. Aparatos: {ap} · {f} al día.","{m} · day {d}{dm} · night {n}{nm}
 Good: {t0}-{t1}° and {h0}-{h1} %. Devices: {ap} · {f} a day."
 s0b096957,"{m} · de día {d}{dm} · de noche {n}{nm}
-Bien: {t0}-{t1}° y {h0}-{h1} %. Aparatos: {ap} · {f} al día.",
+Bien: {t0}-{t1}° y {h0}-{h1} %. Aparatos: {ap} · {f} al día.","{m} · by day {d}{dm} · by night {n}{nm}
+Good: {t0}-{t1}° and {h0}-{h1} %. Units: {ap} · {f} a day."
 scc6bd09d,"{m} · de día {d}{dm} · de noche {n}{nm}
 Bien: {t0}-{t1} °C y {h0}-{h1} %. Aparatos: {ap}.","{m} · day {d}{dm} · night {n}{nm}
 Good: {t0}-{t1}° and {h0}-{h1} %. Devices: {ap}."
 s2f649687,"{m} · de día {d}{dm} · de noche {n}{nm}
-Bien: {t0}-{t1}° y {h0}-{h1} %. Aparatos: {ap}.",
+Bien: {t0}-{t1}° y {h0}-{h1} %. Aparatos: {ap}.","{m} · by day {d}{dm} · by night {n}{nm}
+Good: {t0}-{t1}° and {h0}-{h1} %. Units: {ap}."
 s4ca52c91,MIENTRAS ESTABAS FUERA,WHILE YOU WERE AWAY
 sa28e8b8f,Has estado fuera {h} h (cuenta como mucho {t} h).,You've been away {h} h (counts {t} h at most).
 s154999ba,Has estado fuera {m} min (cuenta como mucho {t} h).,You've been away {m} min (counts {t} h at most).
@@ -3384,7 +3406,7 @@ s7dc8005b,Tienes plantas listas para cosechar.,You have plants ready to harvest.
 sda654f78,<small>OBJETIVO DIARIO</small>{t} · +1 abono,<small>DAILY GOAL</small>{t} · +1 nutrient
 s8c70f118,Cada objetivo hecho da un abono. Cambian cada día (la fecha del móvil).,Each goal done gives you a nutrient. They change every day (by the phone date).
 sdcbd360e,OBJETIVOS DIARIOS,DAILY GOALS
-s528f9ff7,{m} de {y},
+s528f9ff7,{m} de {y},{m} {y}
 s1d4613fb,Dentro: {q} semillas de {s}.,Inside: {q} {s} seeds.
 s18362af9,Despégalo al acabar el número.,Peel it off when you finish the issue.
 s60d7e2d4,Del sobre del mes: {q} semillas de {s},From the envelope of the month: {q} {s} seeds
@@ -3396,14 +3418,14 @@ s2fb59d1a,con una investigación abierta,with an investigation open
 s3586512d,con una orden de registro firmada,with a search warrant signed
 sd6b2175a,{n} · nota {q},{n} · score {q}
 s38a89d31,"No hay número anterior, así que esta vez no hemos podido equivocarnos. El mes que viene, sin falta.","There is no previous issue, so this time we could not get anything wrong. Next month, without fail."
-se76c1fbf,Dónde conseguirla: {p}.,
-s087ed473,De esta no dicen de dónde sale. Alguien de la comarca la tendrá.,
-sf09c72fa,Esta ya la tienes en la GENOTECA.,
-s98320be0,CAZA,
-sada3041d,REGALO,
-s329afdaf,la tía la escondió en algún sitio de la comarca,
-sd8774a62,de receta: {r},
-s89bd8eb8,"Flor al por mayor, en la lonja: {e} el gramo al {t} % de THC.",
+se76c1fbf,Dónde conseguirla: {p}.,Where to get it: {p}.
+s087ed473,De esta no dicen de dónde sale. Alguien de la comarca la tendrá.,Nobody says where this one comes from. Someone in the area will have it.
+sf09c72fa,Esta ya la tienes en la GENOTECA.,You already have this one in the CANNADEX.
+s98320be0,CAZA,CAZA
+sada3041d,REGALO,REGALO
+s329afdaf,la tía la escondió en algún sitio de la comarca,your aunt hid it somewhere in the area
+sd8774a62,de receta: {r},from recipe: {r}
+s89bd8eb8,"Flor al por mayor, en la lonja: {e} el gramo al {t} % de THC.","Wholesale flower, at the market: {e} a gram at {t} % THC."
 s8e26bd1a,En los clubs: {e} el gramo al {t} %.,At the clubs: {e} a gram at {t} %.
 s29b193bc,"Extracción, a los catadores: {e} el gramo al {t} %.","Extraction, to the tasters: {e} a gram at {t} %."
 sca30e275,"Precios de referencia: lo curado y lo manicurado sube, y lo verde baja.","Reference prices: cured and trimmed goes up, green goes down."
@@ -3422,7 +3444,7 @@ sf1574a09,Aprendes una técnica: {n},You learn a technique: {n}
 s645e46ab,Tienes en el buzón el número de {m}: «{t}».,The {m} issue is in your mailbox: “{t}”.
 s4f8b62fa,Te quedan {q} números de la suscripción.,You have {q} issues left on the subscription.
 s7c766478,Era el último de la suscripción: se renueva en la tienda online.,That was the last one of the subscription: renew it in the online shop.
-sb99ec400,Volver.,
+sb99ec400,Volver.,Volver.
 sec466510,{n} de {t} números,{n} of {t} issues
 sac063dd2,{n} números guardados · {t} técnicas aprendidas.,{n} issues kept · {t} techniques learned.
 s7ebb3f07,cosecha +{p} %,harvest +{p} %
@@ -3431,13 +3453,13 @@ s546f9c98,THC +{p} %,THC +{p} %
 s7c4428ee,menos moho ({p} %),less mould ({p} %)
 s0b2504d4,esquejes más resistentes,hardier cuttings
 s3a5af9f5,Pulsa A para releer cualquier número.,Press A to read any issue again.
-s547275d3,RUTINA,
+s547275d3,RUTINA,RUTINA
 s01d89ffd,Cerrado hasta las %s. Es la hora de comer.,Closed until %s. It's the lunch break.
 s6c466316,%s cerrada. Abre a las %s y cierra a las %s.,%s closed. Opens at %s and closes at %s.
 s19bd506f,"—Voy con prisa, perdona.","—I'm in a hurry, sorry."
 s8e8309bc,—Buenas.,—Afternoon.
 s3bab4bbc,—Hoy hay más gente que de costumbre.,—There are more people about than usual today.
-sd063a769,FRIA,
+sd063a769,FRIA,FRIA
 sa55ad4e6,"La sala de al lado del sótano, a {t} °C: {l}. Las máquinas de extracción bajan allí y rinden más en frío.","The room next to the basement, at {t} °C: {l}. The extraction machines go down there and yield more in the cold."
 s0562b6e7,"La sala de al lado del sótano, a {t}°: {l}. Las máquinas de extracción bajan allí y rinden más en frío.","The room next to the basement, at {t}°: {l}. The extraction machines go down there and yield more in the cold."
 s97c9db5b,"Con la obra, también se habilita el sótano: sin trastos, con luz y desagüe.","The works also fit out the basement: cleared out, with light and a drain."
@@ -3554,19 +3576,19 @@ sb78d6bc4,{n} días,{n} days
 sb2104248,Recoges las setas y las dejas secando en el bajo: {g} g.,You pick the mushrooms and leave them drying in the basement: {g} g.
 sdb1333ec,Tiras {n} bandejas.,You bin {n} trays.
 s5a1ccfbe,Tiras la bandeja.,You bin the tray.
-sd9597cb4,Microdosis:,
-sc6ea20b9,Comestibles:,
-saafac1a8,Micro,
+sd9597cb4,Microdosis:,Microdosis:
+sc6ea20b9,Comestibles:,Comestibles:
+saafac1a8,Micro,Micro
 sc5d52238,+{e} · {n} caja de microdosis,+{e} · {n} box of microdoses
 s102b0a4c,+{e} · {n} cajas de microdosis,+{e} · {n} boxes of microdoses
 s0c035c11,+{e} · {n} caja de comestibles,+{e} · {n} box of edibles
 s5bbe171c,+{e} · {n} cajas de comestibles,+{e} · {n} boxes of edibles
 s6405e9f2,Esto se mueve solo. {e}.,This stuff sells itself. {e}.
-se707807f,Deshidratador,
-sfe9dd95e,Encapsuladora,
-sf6ceccae,Moldes,
-s3c55dae2,Desh,
-sa6d5e0f2,Enc,
+se707807f,Deshidratador,Deshidratador
+sfe9dd95e,Encapsuladora,Encapsuladora
+sf6ceccae,Moldes,Moldes
+s3c55dae2,Desh,Desh
+sa6d5e0f2,Enc,Enc
 s75b575b7,Sin {e} no hay trato.,"No {e}, no deal."
 s32d1b301,"Te lo bajo yo y lo enchufo junto al secadero: lo que recojas, seco en un día.","I'll bring it down and plug it in by the drying rack: whatever you pick, dry in a day."
 s895294d7,"La encapsuladora, en la mesa de trabajo. Con setas secas del armario, cajas de microdosis.","The capsule filler, on the workbench. With dried mushrooms from the cupboard, boxes of microdoses."
@@ -3706,7 +3728,7 @@ sae9014f9,En ese hueco no hay bandeja. Las prepara Txomin: se las compras en la 
 sb0bd45e2,secaS,secaS
 s47e72013,"La malla del secadero, sin usar: ahora secas en el deshidratador.","The drying mesh, unused: now you dry in the dehydrator."
 sf18c86a4,El deshidratador está vacío. Lo que recojas se seca aquí y pasa al armario.,The dehydrator is empty. What you pick dries here and goes to the cupboard.
-s4eb932d0,deshidS,
+s4eb932d0,deshidS,deshidS
 sc4513ce0,La malla del secadero está vacía. Lo que recojas se seca aquí y pasa al armario.,The drying mesh is empty. What you pick dries here and goes to the cupboard.
 s1d615dbd,"En el deshidratador, {g} de setas secándose; las primeras pasan al armario el {d}.","In the dehydrator, {g} of mushrooms drying; the first go to the cupboard on {d}."
 s30ceb3d1,"En la malla del secadero, {g} de setas secándose; las primeras pasan al armario el {d}.","On the drying mesh, {g} of mushrooms drying; the first go to the cupboard on {d}."
@@ -3725,8 +3747,8 @@ B: cerrar.","Dried mushrooms: {g}{c} · microdoses: {m} · edibles: {k}.{s}
 B: close."
 s6b3afe29,"Secándose, {g}.","Drying, {g}."
 sd2d810d5,EL ARMARIO,THE CUPBOARD
-sebed1a6d,MUS_ALIAS,
-s303e22b8,TIENDA,
+sebed1a6d,MUS_ALIAS,MUS_ALIAS
+s303e22b8,TIENDA,TIENDA
 s846a24f6,<small>LA TIENDA</small>+{n},<small>THE STORE</small>+{n}
 s76f27714,"Compraste el juego completo cuando los capítulos del 4 al 8 iban aparte. Ya no: el juego entero viene con la aplicación. Por las molestias, {n} en LA TIENDA.",You bought the full game back when chapters 4 to 8 were sold separately. Not any more: the whole game comes with the app. Sorry for the trouble — here are {n} for THE STORE.
 scde538c7,una semilla de {s},one {s} seed
@@ -3744,7 +3766,7 @@ s96369ca7,Te faltan {n}.,You are {n} short.
 sa6dc0bc0,CÓMO SE GANAN,HOW TO EARN THEM
 sb3d197d6,De dónde salen las semillas doradas.,Where golden seeds come from.
 s9e041f7d,LAS SEMILLAS DORADAS,GOLDEN SEEDS
-s2b7b85e4,YA,
+s2b7b85e4,YA,YA
 sa5c5623b,Los paquetes solo se compran en la versión de Google Play. Aquí las semillas doradas se ganan jugando.,Packs are only on sale in the Google Play build. Here golden seeds are earned by playing.
 s08c64a86,{n} por {p}. Se paga por Google Play.,{n} for {p}. Paid through Google Play.
 s1a861e2d,¡Gracias! {n} en LA TIENDA.,Thanks! {n} in THE STORE.
@@ -4006,7 +4028,7 @@ s375e30a8,Tu imperio · {n}. Facturado desde la deuda: {a} de {b} para ser {s}. 
 s88c353c4,Tu imperio · {n}. Completa la {g}.,Your empire · {n}. Complete the {g}.
 sdd751da5, Llevas {e}., You have {e}.
 s4af19e44,<small>OBJETIVO</small>{t},<small>GOAL</small>{t}
-scaa446a0,mDay,
+scaa446a0,mDay,mDay
 sad5ecebf,<small>MISIÓN CUMPLIDA</small>{t},<small>MISSION COMPLETE</small>{t}
 s3220cfaf,<small>MISIÓN</small>{t},<small>MISSION</small>{t}
 s67c6cc45,<small>LOGROS · {a}/{b}</small>{l},<small>ACHIEVEMENTS · {a}/{b}</small>{l}
@@ -4064,16 +4086,16 @@ sc51ac28d,Testimonio: {h},Testimony: {h}
 s7d509355,EN MARCHA,ONGOING
 s3943074d,Nada todavía,Nothing yet
 s34c6f84d,Los recados salen por la comarca según el capítulo: busca a la gente con el «!».,Errands pop up around the district by chapter: look for people with a «!».
-s19633201,gRiego,
-s24d829bd,gVeg,
-s4eec0e9d,gFlor,
+s19633201,gRiego,gRiego
+s24d829bd,gVeg,gVeg
+s4eec0e9d,gFlor,gFlor
 sf8effb2d,"{d} Si no te quedan semillas, mi aita tiene.","{d} If you're out of seeds, my aita has some."
 sd805f088,{d} No te queda: mi aita lo vende en el growshop.,{d} You're out: my aita sells it at the growshop.
 s33ac791f,{d} Y te falta pH−: lo tiene mi aita.,{d} And you need corrector: my aita has it.
-sf488fa66,{d} Y te falta corrector: lo tiene mi aita.,
+sf488fa66,{d} Y te falta corrector: lo tiene mi aita.,{d} And you are missing pH down: my aita has it.
 sb988b5ba,2 dosis de ORTUA BIO CRECIMIENTO,2 doses of ORTUA BIO GROW
 s1f57ba59,4 dosis de pH− ORTUA BIO,4 doses of ORTUA BIO Corrector
-sd063b2fd,4 dosis de Corrector ORTUA BIO,
+sd063b2fd,4 dosis de Corrector ORTUA BIO,4 doses of ORTUA BIO pH down
 s2012636d,¿Qué pasa?,What's up?
 sec386d6b,¿Qué hago ahora?,What do I do now?
 scbc59e6f,Mineral u orgánico,Mineral or organic
@@ -4096,24 +4118,24 @@ s43e57eb8,"Tú vives en el piso de Maite, ¿no?","You live in Maite's flat, righ
 sd558e533,Don Baltasar quiere verte. En el bar El Ancla. Hoy.,Don Baltasar wants to see you. At El Ancla bar. Today.
 sd57cf1f2,Y ve contando: tienes {n} días para el primer pago.,And start counting: you have {n} days for the first payment.
 s6642fcec,No me hagas venir a buscarte.,Don't make me come looking for you.
-s993e2a87,impN,
+s993e2a87,impN,impN
 sdc286b8f,<small>TU IMPERIO</small>{n},<small>YOUR EMPIRE</small>{n}
 sd04dbc1b,Se corre la voz: {e} vendidos desde que pagaste a Baltasar.,Word's getting around: {e} sold since you paid Baltasar.
 s48d78383,Desde hoy te cargo hasta {g} al día en el barco.,From today I'll load up to {g} a day on the boat.
 s9601bcd7,Don Baltasar quiere {e} en {n} días.,Don Baltasar wants {e} in {n} days.
 s44490db5,Otra cosa: un tal SARGENTO MOLINA pregunta por ti en la plaza.,Another thing: some SERGEANT MOLINA is asking about you in the square.
-sa4bd9185,setasSms,
+sa4bd9185,setasSms,setasSms
 sacb98dca,SMS · JULEN,SMS · JULEN
-s923903f4,koldoSms,
+s923903f4,koldoSms,koldoSms
 sd570f824,"Soy Koldo, del muelle de Puerto Viejo. Fui amigo de tu tía Maite: tengo una cosa suya para ti.","I'm Koldo, from the Puerto Viejo docks. I was your aunt Maite's friend: I've got something of hers for you."
 s571824bd,"Al final de la plaza del puerto, a la derecha, el muelle de la cofradía. Estoy en la acera, delante de los barcos.","At the end of the harbour square, on the right, the guild dock. I'm on the pavement, by the boats."
-s34da8d2b,PLAZO_DIAS,
+s34da8d2b,PLAZO_DIAS,PLAZO_DIAS
 s06e9f565,siete,seven
 s7a5c4827,diez,ten
 saff0e52e,catorce,fourteen
 sb7f810c6,dieciséis,sixteen
 s4f87c0c4,veinte,twenty
-s2998344f,RESCATE,
+s2998344f,RESCATE,RESCATE
 s6cda1d20,TOÑO te estaba esperando.,TOÑO was waiting for you.
 sda5546f9,"Don Baltasar dice que llegas tarde. Por ser la primera vez, te deja arreglarlo.","Don Baltasar says you're late. Since it's the first time, he'll let you make it right."
 s71195bde,Le llevas un paquete a Puerto Viejo y te da {n} días más. Solo son {e} de recargo.,Take a package to Puerto Viejo and he gives you {n} more days. Only {e} surcharge.
@@ -4169,7 +4191,7 @@ s6ad9c75c,◀▶ PÁGINA · B CERRAR,◀▶ PAGE · B CLOSE
 sd9841e85,◀▶ PÁGINA · ▲▼ · B CERRAR,◀▶ PAGE · ▲▼ · B CLOSE
 sbac3fff5,B CERRAR,B CLOSE
 s494f8b86,▲▼ ◀▶ · B VOLVER,▲▼ ◀▶ · B BACK
-s1dce015c,RECORTE,
+s1dce015c,RECORTE,RECORTE
 s70cb3908,B VOLVER,B BACK
 s167c0d67,ORDEN,WARRANT
 s71ddfd6a,CALOR,HEAT
@@ -4249,9 +4271,9 @@ s36962a83,"Sin nadie que las cuide, se han muerto {n} madres de la nave.","With 
 s72a1c2dd,"Sin nadie que la cuide, se ha muerto una madre de la nave.","With nobody tending it, a warehouse mother has died."
 sbfff8767,"La nave no se alquila. Ahora mismo, no.",The warehouse isn't for rent. Not right now.
 sa2248539,Alquilarla,Rent it
-s72005cac,Verla por dentro,
+s72005cac,Verla por dentro,See it inside
 sb6e607dc,"La nave está vacía: {f} de fianza y {r} cada {d} días, en efectivo; el primero, ahora. Paso a cobrar y te aviso antes. Sin preguntas.","The warehouse is empty: {f} deposit and {r} every {d} days, cash; the first one now. I come round to collect and warn you first. No questions."
-s4e77ee77,"Vamos, te abro. Está como la dejó el último: polvo y trastos. Si te la quedas, la vacío y te meto las mesas.",
+s4e77ee77,"Vamos, te abro. Está como la dejó el último: polvo y trastos. Si te la quedas, la vacío y te meto las mesas.","Come on, I'll open it. It is as the last one left it: dust and junk. If you take it, I'll empty it and put the tables in."
 s7cd159a3,la llave de la nave,the warehouse key
 s1d9bf67c,"Dentro hay {n} mesas de cultivo, una por persona. Pon a tu gente desde el móvil y planta tú lo que quieras.","Inside there are {n} grow tables, one per person. Assign your crew from the phone and plant whatever you like."
 sf1e231ba,Dejar la nave,Give up the warehouse
@@ -4283,11 +4305,11 @@ s4ab5a04a,Una puerta gris con un candado. No es la tuya.,A grey door with a padl
 s4374da3b,"La puerta del bajo de Txomin, con un candado. La llave te la da él, si lo alquilas.","The door to Txomin's basement, padlocked. He gives you the key if you rent it."
 sd3654415,"Cerrado. En el cristal, el cartel de SE TRASPASA.",Closed. A BUSINESS FOR SALE sign hangs in the window.
 sa8adefc7,{n} abre de 23:00 a 6:00.,{n} opens from 23:00 to 6:00.
-s42cd9c20,"¿Qué? Con una limpieza y las mesas, queda como nueva.",
+s42cd9c20,"¿Qué? Con una limpieza y las mesas, queda como nueva.","What? With a clean and the tables, it will be like new."
 se97a94bd,"El camastro de la nave, detrás de las mesas: se oyen los extractores toda la noche.","The warehouse cot, behind the tables: the extractors hum all night."
 s210335de,Neumáticos viejos y bidones vacíos.,Old tyres and empty drums.
-s56a40d26,Sacos rotos de algo que ya no se sabe qué era.,
-sf2a6cfcb,"Cajas con polvo del último inquilino. Si la alquilas, Arrieta las saca.",
+s56a40d26,Sacos rotos de algo que ya no se sabe qué era.,Torn sacks of something nobody remembers any more.
+sf2a6cfcb,"Cajas con polvo del último inquilino. Si la alquilas, Arrieta las saca.","Boxes dusty from the last tenant. If you rent it, Arrieta takes them out."
 sd33dfb7f,cajaD,cajaD
 s65fc8191,"Redes de la cofradía, remendadas mil veces.","The fishermen's guild nets, mended a thousand times."
 se8bccce5,"Nasas para el bogavante, apiladas a secar.","Lobster pots, stacked to dry."
@@ -4346,8 +4368,8 @@ s19ee32b7,humidS,humidS
 sfcf08633,El pulverizador de mochila de Txomin. Con él se tienen húmedas las bandejas.,Txomin's backpack sprayer. It keeps the trays moist.
 sd1be0a6b,"En el secadero, {g} de setas secas. Txomin te las compra en la puerta.","In the drying rack, {g} of dried mushrooms. Txomin buys them at the door."
 s001cddd3,El secadero está vacío. Lo que recojas se seca aquí.,The drying rack is empty. Whatever you pick dries here.
-sd79ae6e0,armS,
-s734bcf71,mesaS,
+sd79ae6e0,armS,armS
+s734bcf71,mesaS,mesaS
 s3fe6bc39,Una tubería vieja que suda. Por eso aquí la humedad nunca baja.,An old sweating pipe. That's why the humidity never drops here.
 sfaf75a10,"Cajas de bandejas vacías de Txomin, apiladas.","Txomin's boxes of empty trays, stacked."
 s2bc9df1a,"Un cubo y un cepillo. Lo que se echa a perder, fuera.","A bucket and a brush. Whatever goes bad, out."
@@ -4382,12 +4404,12 @@ s8a84a463,El cordón del reservado. Lo abre la RRPP.,The VIP rope. The promoter 
 sdc8ff22d,El encargado,The manager
 s6d0aa8bc,La encargada,The manager
 s0243260d,"—Siéntate, que me queda medio.","—Sit down, I've got half of it left."
-s84fcd819,—Este sabe a pino. Lo cultiva el de la vitrina.,
-s47a0f56c,"—Un rato aquí y me voy, que mañana trabajo.",
+s84fcd819,—Este sabe a pino. Lo cultiva el de la vitrina.,—This one tastes of pine. The man at the display case grows it.
+s47a0f56c,"—Un rato aquí y me voy, que mañana trabajo.","—A while here and I'm off, I work tomorrow."
 s285abcbe,SOCIA,MEMBER
 scfe291b9,SOCIO,MEMBER
 s7abce526,carpaM,carpaM
-s40d11498,clonN,
+s40d11498,clonN,clonN
 sbe720618,"¿Qué tal? Siéntate, hay sitio.","How's it going? Sit down, there's room."
 sb11eb08b,"Aquí se está tranquilo, ¿eh?","Nice and quiet here, eh?"
 sfd243353,Compartir uno,Share one
@@ -4398,7 +4420,7 @@ s6d8ef762,Compartes {l} en el sofá. {n}: «Esto es otra liga. Se lo cuento a lo
 s6fe2b8f5,"Compartes {l} en el sofá. {n}: «Suave, de los de charlar. Gracias.»","You share {l} on the sofa. {n}: ""Smooth, good for chatting. Thanks."""
 s62f4ed41,BILLAR,POOL
 sd6096bb2,"{n}: necesitas 1 g de kief, del tamiz o del Ice-o-lator, como mínimo.","{n}: you need at least 1 g of kief, from the sieve or the ice bags."
-sa7b15e92,"{n}: necesitas 1 g de kief, del tamiz o del Ice Hash, como mínimo.",
+sa7b15e92,"{n}: necesitas 1 g de kief, del tamiz o del Ice Hash, como mínimo.","{n}: you need at least 1 g of kief, from the sieve or the Ice Hash."
 sdda56c1e,{n}: necesitas 5 g de cogollos como mínimo.,{n}: you need at least 5 g of buds.
 s31272d2b,MOONROCK: necesitas rosin para bañar el cogollo y kief para rebozarlo.,MOONROCK: you need rosin to coat the bud and kief to roll it in.
 s6e6a6ae4,{n}: ¿de qué?,{n}: from what?
@@ -5172,93 +5194,93 @@ sadcfbd05,Hiriburu,Hiriburu
 s0c2032d1,Club Zenit,Club Zenit
 sb619fb10,Club Ilargi,Club Ilargi
 s1b330732,Carretera de la costa,Coast road
-s59025c2b,cvR-u-00,
-s40196d6a,cvR-u-10,
-s6b343ea9,cvR-u-20,
-s722f0fe8,cvR-u-30,
-sb1a76cd1,cvR-d-00,
-sa8bc5d90,cvR-d-10,
-s83910e53,cvR-d-20,
-s9a8a3f12,cvR-d-30,
-s2e056cbd,cvR-u-01,
-s371e5dfc,cvR-u-11,
-s1c330e3f,cvR-u-21,
-s05283f7e,cvR-u-31,
-sc6a05c47,cvR-d-01,
-sdfbb6d06,cvR-d-11,
-sf4963ec5,cvR-d-21,
-sed8d0f84,cvR-d-31,
-sb70c3d07,cvR-u-02,
-sae170c46,cvR-u-12,
-s853a5f85,cvR-u-22,
-s9c216ec4,cvR-u-32,
-s5fa90dfd,cvR-d-02,
-s46b23cbc,cvR-d-12,
-s6d9f6f7f,cvR-d-22,
-s74845e3e,cvR-d-32,
+s59025c2b,cvR-u-00,cvR-u-00
+s40196d6a,cvR-u-10,cvR-u-10
+s6b343ea9,cvR-u-20,cvR-u-20
+s722f0fe8,cvR-u-30,cvR-u-30
+sb1a76cd1,cvR-d-00,cvR-d-00
+sa8bc5d90,cvR-d-10,cvR-d-10
+s83910e53,cvR-d-20,cvR-d-20
+s9a8a3f12,cvR-d-30,cvR-d-30
+s2e056cbd,cvR-u-01,cvR-u-01
+s371e5dfc,cvR-u-11,cvR-u-11
+s1c330e3f,cvR-u-21,cvR-u-21
+s05283f7e,cvR-u-31,cvR-u-31
+sc6a05c47,cvR-d-01,cvR-d-01
+sdfbb6d06,cvR-d-11,cvR-d-11
+sf4963ec5,cvR-d-21,cvR-d-21
+sed8d0f84,cvR-d-31,cvR-d-31
+sb70c3d07,cvR-u-02,cvR-u-02
+sae170c46,cvR-u-12,cvR-u-12
+s853a5f85,cvR-u-22,cvR-u-22
+s9c216ec4,cvR-u-32,cvR-u-32
+s5fa90dfd,cvR-d-02,cvR-d-02
+s46b23cbc,cvR-d-12,cvR-d-12
+s6d9f6f7f,cvR-d-22,cvR-d-22
+s74845e3e,cvR-d-32,cvR-d-32
 sc13ab548,Carretera del valle,Valley road
-s0eef7d94,cvO-d-00,
-s17f44cd5,cvO-d-10,
-s3cd91f16,cvO-d-20,
-s25c22e57,cvO-d-30,
-se64a4d6e,cvO-u-00,
-sff517c2f,cvO-u-10,
-sd47c2fec,cvO-u-20,
-scd671ead,cvO-u-30,
-s79e84d02,cvO-d-01,
-s60f37c43,cvO-d-11,
-s4bde2f80,cvO-d-21,
-s52c51ec1,cvO-d-31,
-s914d7df8,cvO-u-01,
-s88564cb9,cvO-u-11,
-sa37b1f7a,cvO-u-21,
-sba602e3b,cvO-u-31,
-se0e11cb8,cvO-d-02,
-sf9fa2df9,cvO-d-12,
-sd2d77e3a,cvO-d-22,
-scbcc4f7b,cvO-d-32,
-s08442c42,cvO-u-02,
-s115f1d03,cvO-u-12,
-s3a724ec0,cvO-u-22,
-s23697f81,cvO-u-32,
+s0eef7d94,cvO-d-00,cvO-d-00
+s17f44cd5,cvO-d-10,cvO-d-10
+s3cd91f16,cvO-d-20,cvO-d-20
+s25c22e57,cvO-d-30,cvO-d-30
+se64a4d6e,cvO-u-00,cvO-u-00
+sff517c2f,cvO-u-10,cvO-u-10
+sd47c2fec,cvO-u-20,cvO-u-20
+scd671ead,cvO-u-30,cvO-u-30
+s79e84d02,cvO-d-01,cvO-d-01
+s60f37c43,cvO-d-11,cvO-d-11
+s4bde2f80,cvO-d-21,cvO-d-21
+s52c51ec1,cvO-d-31,cvO-d-31
+s914d7df8,cvO-u-01,cvO-u-01
+s88564cb9,cvO-u-11,cvO-u-11
+sa37b1f7a,cvO-u-21,cvO-u-21
+sba602e3b,cvO-u-31,cvO-u-31
+se0e11cb8,cvO-d-02,cvO-d-02
+sf9fa2df9,cvO-d-12,cvO-d-12
+sd2d77e3a,cvO-d-22,cvO-d-22
+scbcc4f7b,cvO-d-32,cvO-d-32
+s08442c42,cvO-u-02,cvO-u-02
+s115f1d03,cvO-u-12,cvO-u-12
+s3a724ec0,cvO-u-22,cvO-u-22
+s23697f81,cvO-u-32,cvO-u-32
 sb74a28df,Carretera del monte,Mountain road
 s862791dd,La general,The main road
 s44d7374a,Carretera del molino,Mill road
-sfc6fcdda,cvP-d-00,
-se574fc9b,cvP-d-10,
-sce59af58,cvP-d-20,
-sd7429e19,cvP-d-30,
-s14cafd20,cvP-u-00,
-s0dd1cc61,cvP-u-10,
-s26fc9fa2,cvP-u-20,
-s3fe7aee3,cvP-u-30,
-s8b68fd4c,cvP-d-01,
-s9273cc0d,cvP-d-11,
-sb95e9fce,cvP-d-21,
-sa045ae8f,cvP-d-31,
-s63cdcdb6,cvP-u-01,
-s7ad6fcf7,cvP-u-11,
-s51fbaf34,cvP-u-21,
-s48e09e75,cvP-u-31,
-s1261acf6,cvP-d-02,
-s0b7a9db7,cvP-d-12,
-s2057ce74,cvP-d-22,
-s394cff35,cvP-d-32,
-sfac49c0c,cvP-u-02,
-se3dfad4d,cvP-u-12,
-sc8f2fe8e,cvP-u-22,
-sd1e9cfcf,cvP-u-32,
+sfc6fcdda,cvP-d-00,cvP-d-00
+se574fc9b,cvP-d-10,cvP-d-10
+sce59af58,cvP-d-20,cvP-d-20
+sd7429e19,cvP-d-30,cvP-d-30
+s14cafd20,cvP-u-00,cvP-u-00
+s0dd1cc61,cvP-u-10,cvP-u-10
+s26fc9fa2,cvP-u-20,cvP-u-20
+s3fe7aee3,cvP-u-30,cvP-u-30
+s8b68fd4c,cvP-d-01,cvP-d-01
+s9273cc0d,cvP-d-11,cvP-d-11
+sb95e9fce,cvP-d-21,cvP-d-21
+sa045ae8f,cvP-d-31,cvP-d-31
+s63cdcdb6,cvP-u-01,cvP-u-01
+s7ad6fcf7,cvP-u-11,cvP-u-11
+s51fbaf34,cvP-u-21,cvP-u-21
+s48e09e75,cvP-u-31,cvP-u-31
+s1261acf6,cvP-d-02,cvP-d-02
+s0b7a9db7,cvP-d-12,cvP-d-12
+s2057ce74,cvP-d-22,cvP-d-22
+s394cff35,cvP-d-32,cvP-d-32
+sfac49c0c,cvP-u-02,cvP-u-02
+se3dfad4d,cvP-u-12,cvP-u-12
+sc8f2fe8e,cvP-u-22,cvP-u-22
+sd1e9cfcf,cvP-u-32,cvP-u-32
 sf544e072,Pista de los acantilados,Cliff track
 sf31f4075,Carretera de la ribera,Riverside road
-sb7900600,btTapado2,
-s3c163021,btFichero2,
+sb7900600,btTapado2,btTapado2
+s3c163021,btFichero2,btFichero2
 sf90c2954,floorLabL,floorLabL
-s2bba7e85,frioF,
-s1e962b9a,mesaF,
-s08c6a1ed,iwT_kcs,
-se766c3cf,iwB_kcs,
-s1c032c45,mesaKP,
-s1c7f083e,mesaKP2,
+s2bba7e85,frioF,frioF
+s1e962b9a,mesaF,mesaF
+s08c6a1ed,iwT_kcs,iwT_kcs
+se766c3cf,iwB_kcs,iwB_kcs
+s1c032c45,mesaKP,mesaKP
+s1c7f083e,mesaKP2,mesaKP2
 s30a02292,ESTUDIANTE,STUDENT
 sf07acb89,Hola. Me ha dicho un amigo que tienes.,Hi. A friend said you've got some.
 s42927016,"Aupa, ¿tienes algo? Voy justo de dinero.","Hey, got anything? I'm a bit short on cash."
@@ -5940,13 +5962,13 @@ sd210739c,Superdeportivo,Supercar
 sd6d81ff9,el deportivo,the supercar
 se2399468,"El superdeportivo descapotable: el más rápido de la calle, y el que más mira la policía.","The convertible supercar: fastest on the street, and the one the police watch most."
 saaa43fb2,"pH del agua de riego: entre 6 y 6,5 en tierra (en coco o hidro, 5,5-6). Fuera de ahí la planta no coge bien el abono.","Watering pH: 6 to 6,5 in soil (5,5-6 in coco or hydro). Outside that, the plant can't take up nutrients well."
-s41ddd2d3,"acidez del agua de riego: entre 6 y 6,5 en tierra (en coco o hidro, 5,5-6). Fuera de ahí la planta no coge bien el abono.",
+s41ddd2d3,"acidez del agua de riego: entre 6 y 6,5 en tierra (en coco o hidro, 5,5-6). Fuera de ahí la planta no coge bien el abono.","watering water acidity: between 6 and 6.5 in soil (in coco or hydro, 5.5-6). Outside that the plant does not take the fertiliser well."
 se505b487,"En floración, la humedad por debajo del 50 % y el aire moviéndose: el moho empieza por dentro del cogollo y no se ve hasta tarde.","In flower, humidity under 50 % and air moving: mold starts inside the bud and you don't see it until late."
 s8d7a34e2,"Las madres, siempre a 18/6. Un esqueje es un clon: mismo sexo y mismo fenotipo que la madre. Saca esquejes antes de pasarla a flor.","Mothers, always at 18/6. A cutting is a clone: same sex and pheno as the mother. Take cuttings before flipping her."
 s0edfe503,"Una fuga de luz en la noche del 12/12 estresa a la planta y puede salir hermafrodita. La carpa, bien cerrada y el temporizador, fijo.","A light leak in the 12/12 night stresses the plant and it can go hermie. Tent zipped tight, timer fixed."
 s644df48a,"Cosecha con los tricomas lechosos y algo de ámbar. Transparentes, pronto; todos ámbar, el efecto es más pesado.","Harvest with milky trichomes and some amber. Clear, too early; all amber, the high is heavier."
 s1dd3ef86,"Secado lento: 10-14 días a 18-20 °C y 55-60 % de humedad, a oscuras. Después, curado en tarros, abriéndolos un rato cada día.","Slow dry: 10-14 days at 18-20 °C and 55-60 % humidity, in the dark. Then cure in jars, burping them a bit each day."
-s58240fd0,"Secado lento: 10-14 días a 18-20° y 55-60 % de humedad, a oscuras. Después, curado en tarros, abriéndolos un rato cada día.",
+s58240fd0,"Secado lento: 10-14 días a 18-20° y 55-60 % de humedad, a oscuras. Después, curado en tarros, abriéndolos un rato cada día.","Slow drying: 10-14 days at 18-20° and 55-60 % humidity, in the dark. Then curing in jars, opening them for a while each day."
 sf9c57c0c,"Con el abono, mejor quedarse corto: las puntas de las hojas quemadas son exceso. Y riega cuando la maceta pese poco, no por calendario.","With nutrients, better to go short: burnt leaf tips mean too much. And water when the pot feels light, not by the calendar."
 sbd7c29a0,"El foco, a su distancia: si las hojas de arriba amarillean o se curvan hacia arriba, está demasiado cerca. Súbelo.","Lamp at its distance: if top leaves yellow or curl up, it's too close. Raise it."
 sbe734c2b,"Documental: en el Hindu Kush las índicas se cultivan desde hace siglos para hacer hachís a mano, tamizando la resina.","Documentary: in the Hindu Kush, indicas have been grown for centuries to make hash by hand, sifting the resin."
@@ -6136,7 +6158,7 @@ s9fb4c73e,Jugar seguro,Play it safe
 saf36c65b,Rosin,Rosin
 s21c3e562,Prensar rosin,Press rosin
 s9330df26,"La prensa: las planchas a 80-100 °C y la flor sin moler en una bolsa de 90-120 micras, entre papel de horno.","The press: plates at 80-100 °C and unground flower in a 90-120 micron bag, between baking paper."
-se8579e16,"La prensa: las planchas a 80-100° y la flor sin moler en una bolsa de 90-120 micras, entre papel de horno.",
+se8579e16,"La prensa: las planchas a 80-100° y la flor sin moler en una bolsa de 90-120 micras, entre papel de horno.","The press: plates at 80-100° and the flower, not ground, in a 90-120 micron bag, between baking paper."
 sc62661bc,Precalentar las planchas: para la barra en el verde.,Preheat the plates: stop the bar in the green.
 seafa98a0,"Apretar despacio: la presión sube poco a poco, sin reventar la bolsa.","Squeeze slowly: pressure builds bit by bit, without bursting the bag."
 s94af2431,Soltar a tiempo y sacar el papel del calor.,Release in time and pull the paper off the heat.
@@ -6149,9 +6171,9 @@ s062cd336,120 y 73: aquí se quedan las cabezas de resina.,120 and 73: this is w
 s9ed71da3,Ice-o-lator,Ice-o-lator
 s2098f3a0,Ice Hash,Ice Hash
 se75b47cc,"El cubo de 20 L con las bolsas de malla: hielo y agua a partes iguales, por debajo de 4 °C, y la flor congelada.","The 20 L bucket with the mesh bags: equal parts ice and water, below 4 °C, and frozen flower."
-s0b7d76d3,"El cubo de 20 L con las bolsas de malla: hielo y agua a partes iguales, por debajo de 4°, y la flor congelada.",
+s0b7d76d3,"El cubo de 20 L con las bolsas de malla: hielo y agua a partes iguales, por debajo de 4°, y la flor congelada.","The 20 L bucket with the mesh bags: ice and water in equal parts, below 4°, and the flower frozen."
 se8ff4ef9,"El agua con hielo, entre 1 y 3 °C: para la barra en el verde.","Ice water, between 1 and 3 °C: stop the bar in the green."
-sf55ddc09,"El agua con hielo, entre 1 y 3°: para la barra en el verde.",
+sf55ddc09,"El agua con hielo, entre 1 y 3°: para la barra en el verde.","The ice water, between 1 and 3°: to stop the bar in the green."
 s3e2486ee,"Remover suave unos 15 minutos, sin romper la hoja.","Stir gently for about 15 minutes, without breaking the leaf."
 s17f85ddd,"Reposar y colar por las bolsas, de la gruesa a la fina.","Let it settle and strain through the bags, coarse to fine."
 s62e7848b,"Secar la resina en frío, desmenuzada, sin que coja moho.","Dry the resin cold and crumbled, so it doesn't mould."
@@ -6177,7 +6199,7 @@ s09837119,Ice-o-lator en la lavadora,Ice-o-lator in the washer
 sdbe9e04f,Ice Hash en la lavadora,Ice Hash in the washer
 s39d82860,"La lavadora de extracción, de carga superior y cuba de plástico: hielo y agua a partes iguales y la flor congelada, a baja velocidad.","The extraction washer, top-loading with a plastic drum: equal parts ice and water and frozen flower, on low speed."
 s023a4470,Cargarla: el agua con hielo por debajo de 4 °C.,Load it: ice water below 4 °C.
-s7af40ba1,Cargarla: el agua con hielo por debajo de 4°.,
+s7af40ba1,Cargarla: el agua con hielo por debajo de 4°.,Load it: the ice water below 4°.
 s78b30540,"El lavado, 15 minutos a baja velocidad: la barra cambia de ritmo.","The wash, 15 minutes on low: the bar changes rhythm."
 s8ab50521,Reposo de unos minutos y desaguar por la manguera a las bolsas.,Rest a few minutes and drain through the hose into the bags.
 s4a895fc3,"Recoger cada bolsa aparte: 120, 90 y 73 micras.","Collect each bag separately: 120, 90 and 73 microns."
@@ -6252,24 +6274,24 @@ sf220726c,La mesa 3,Table 3
 s6c44e7cf,La mesa 4,Table 4
 sd03524ba,El tanque del riego,The irrigation tank
 s5965fef2,ORDENAR KAIA,ARRANGE KAIA
-sb61b234e,Los sofás de la izquierda,
-sd467cb00,Los sofás de la derecha,
+sb61b234e,Los sofás de la izquierda,The sofas on the left
+sd467cb00,Los sofás de la derecha,The sofas on the right
 s4abfe96e,ORDENAR LA SALA DE CULTIVO,ARRANGE THE GROW ROOM
 sc9f664d2,La carpa 1,Tent 1
-se1a5bf19,carpaKS0,
-sabcb7a7e,depKd,
+se1a5bf19,carpaKS0,carpaKS0
+sabcb7a7e,depKd,depKd
 s50ff3568,La carpa 2,Tent 2
-s96a28f8f,carpaKS1,
+s96a28f8f,carpaKS1,carpaKS1
 s27f805fe,La carpa 3,Tent 3
-s0fabde35,carpaKS2,
-s152d576d,depK,
+s0fabde35,carpaKS2,carpaKS2
+s152d576d,depK,depK
 sb99c905d,La carpa 4,Tent 4
-s78aceea3,carpaKS3,
-s35e480c6,carpaKM0,
-sfe0966c4,depKmd,
-s42e3b050,carpaKM1,
-s2cffb187,carpaKL0,
-se7125785,depKld,
+s78aceea3,carpaKS3,carpaKS3
+s35e480c6,carpaKM0,carpaKM0
+sfe0966c4,depKmd,depKmd
+s42e3b050,carpaKM1,carpaKM1
+s2cffb187,carpaKL0,carpaKL0
+se7125785,depKld,depKld
 sca19c6c2,Ahí no cabe.,It won't fit there.
 sc20453b7,Ahí ya hay algo.,Something's already there.
 s13045d4c,Ese hueco es para la carpa.,That spot is for the tent.
@@ -6315,7 +6337,7 @@ sfeabaccc,"Hace años que vengo. Es como el bar, pero tranquilo.","Been coming f
 s201bd876,Ojo con la mosca blanca: mirad el envés,Watch out for whitefly: check leaf undersides
 s47c73ef7,"Esquejes de los martes, a primera hora","Clones on Tuesdays, first thing"
 sfee80b50,"El pH, entre 5,8 y 6,2. Siempre",pH between 5.8 and 6.2. Always
-sb5e911a7,"El acidez, entre 5,8 y 6,2. Siempre",
+sb5e911a7,"El acidez, entre 5,8 y 6,2. Siempre","The acidity, between 5.8 and 6.2. Always"
 sabaa652a,Lo que se cuelga se seca a oscuras,What hangs dries in the dark
 s87639ee2,Llegar a Ribera Verde,Get to Ribera Verde
 sd1c14b3a,La carta de la tía,Auntie's letter
@@ -6342,7 +6364,7 @@ s7f0f6412,"Paga el primer plazo a Don Baltasar, en el bar El Ancla.",Pay Don Bal
 sd82c8b57,"Kaixo. Soy Julen, el hijo de Kiko. Estudio Agrónomas en Ibarbide y le echo una mano en la tienda.","Kaixo. I'm Julen, Kiko's son. I study agronomy in Ibarbide and help out at the shop."
 s1e7984e6,Mi aita me ha pedido que te ayude hasta tu primera cosecha. A él también le enseñaba tu tía.,My aita asked me to help you until your first harvest. Your aunt used to teach him too.
 s8b8b8025,"Lo primero, el agua. La del grifo sale a pH 7,5 y las raíces la quieren a 6,2: con el pH alto, la planta no puede comer el abono.","Water first. Tap water comes out at pH 7.5 and roots want 6.2: with high pH, the plant can't take up the nutrients."
-s5b61c405,"Lo primero, el agua. La del grifo sale a acidez 7,5 y las raíces la quieren a 6,2: sin corregir, la planta no puede comer el abono.",
+s5b61c405,"Lo primero, el agua. La del grifo sale a acidez 7,5 y las raíces la quieren a 6,2: sin corregir, la planta no puede comer el abono.","Water first. Tap water comes out at acidity 7.5 and roots want it at 6.2: uncorrected, the plant cannot eat the fertiliser."
 sea0c6898,"Cada dosis de abono gasta una de pH−. Con un medidor de pH aciertas siempre; a ojo, casi.","Each nutrient dose uses one of pH−. With a pH meter you nail it every time; by eye, almost."
 s1d561e2b,"Cada dosis de abono gasta una de corrector. Con un medidor de riego aciertas siempre; a ojo, casi.","Each nutrient dose uses one of corrector. With a water meter you nail it every time; by eye, almost."
 se063fe70,"El abono que te ha dado mi aita es mineral, MEATZA. El que te doy yo es orgánico, ORTUA BIO.","The nutrients my aita gave you are mineral, MEATZA. The ones I give you are organic, ORTUA BIO."
@@ -6731,8 +6753,8 @@ s86ed656b,"Tres pisos más en Ibarbide: hasta 1,5 kg al día.","Three more flats
 sbb1eb32a,Despejado,Clear
 sd7a14fdd,Nubes y claros,Partly cloudy
 s178d3494,Lluvia,Rain
-sa4e4b299,Niebla,
-sd1af0d48,Tormenta,
+sa4e4b299,Niebla,Niebla
+sd1af0d48,Tormenta,Tormenta
 s6d6eebd0,Nieve,Snow
 s944d765f,otoño,autumn
 s6a3d0ee6,"Un sofá de lona de vela, cosido a mano, con cojines de red.","A sailcloth sofa, hand-stitched, with net cushions."
@@ -6842,7 +6864,7 @@ s97005fc2,ARGIA,ARGIA
 s85f18529,EGUZKI,EGUZKI
 s79cd05dc,OLATU,OLATU
 s419c09cb,LURRA,LURRA
-sb4a06d43,HAIZE,
+sb4a06d43,HAIZE,HAIZE
 sb41fd9f8,UREZ,UREZ
 s00e5de2a,NEURRI,NEURRI
 s41c0db31,BABESA,BABESA
@@ -6930,220 +6952,220 @@ s2cb6aa77,Generador diésel insonorizado,Silent diesel generator
 s55379088,"Cubre hasta 5 kW por encima de lo contratado, sin ruido: lo que pasa de la potencia no lo ve la compañía. Gasta gasóleo cada día que trabaja (en efectivo).","Covers up to 5 kW over the contract, silently: the power company never sees the excess. Burns diesel every day it runs (paid in cash)."
 s6bcc8de0,Placas solares,Solar panels
 s8784f2d5,"2,5 kW de placas con baterías: lo que pasa de la potencia contratada, hasta ahí, sale del tejado y no de la red. Sin gasto.","2.5 kW of panels with batteries: up to that, anything over the contracted power comes from the roof, not the grid. No running cost."
-s86aca0e1,"La red de carreteras que se andan (con Datos.CAL; tools/carreteras.py): rutas por mapa y, por pueblo, las salidas [x, y, carretera, llegada x, llegada y, lado] y las casillas del borde que se abren [x, y, la salida que la abre x, y].",
-s627348aa,"Bilbao, zonas nuevas (con Datos.CAL; tools/bilbao.py): Zorroza (la parada), La Punta, Abando y el Casco Viejo, en fila por la calle. Datos._aplica_auto los mete en D.MAPS y en sus tablas; DEC, lo del suelo de cada mapa (pinta.gd).",
+s86aca0e1,"La red de carreteras que se andan (con Datos.CAL; tools/carreteras.py): rutas por mapa y, por pueblo, las salidas [x, y, carretera, llegada x, llegada y, lado] y las casillas del borde que se abren [x, y, la salida que la abre x, y].","The road network you can walk (with Datos.CAL; tools/carreteras.py): routes per map and, per village, the exits [x, y, road, arrival x, arrival y, side] and the border cells that open [x, y, the exit that opens it x, y]."
+s627348aa,"Bilbao, zonas nuevas (con Datos.CAL; tools/bilbao.py): Zorroza (la parada), La Punta, Abando y el Casco Viejo, en fila por la calle. Datos._aplica_auto los mete en D.MAPS y en sus tablas; DEC, lo del suelo de cada mapa (pinta.gd).","Bilbao, new zones (with Datos.CAL; tools/bilbao.py): Zorroza (the stop), La Punta, Abando and the Old Town, in a row along the street. Datos._aplica_auto puts them into D.MAPS and its tables; DEC, the ground of each map (pinta.gd)."
 s6620dedf,La Punta,La Punta
-s3eec22fd,muelleP,
-sc764056c,roofT_grua,
-sc46106a7,roofT_molino,
-s12ebe4ea,roofB_grua,
-s7eb53e0b,roofB_molino,
+s3eec22fd,muelleP,muelleP
+sc764056c,roofT_grua,roofT_grua
+sc46106a7,roofT_molino,roofT_molino
+s12ebe4ea,roofB_grua,roofB_grua
+s7eb53e0b,roofB_molino,roofB_molino
 s0da1431f,Zorroza,Zorroza
-s5987a3d6,roofT_bloqueZ,
-s753c4e4f,roofT_bloqueZ2,
-s5b1ae0e5,roofT_estacion,
-s865d982d,roofB_bloqueZ,
-s5f8cbfe0,roofB_bloqueZ2,
-s71aa114a,roofB_estacion,
-s2d27a8f3,wall_bloqueZ,
-s3e4c3a03,wall_bloqueZ2,
-sf54a2421,roofT_torreZ,
-s6a0fe5e5,roofT_iglesiaZ,
-s5649e477,roofT_torreZ2,
-s4f9e1c8d,roofB_torreZ,
-s40bf144a,roofB_iglesiaZ,
-s8993df8c,roofB_torreZ2,
-se4939ba2,wall_torreZ,
-s217f91a9,wall_iglesiaZ,
-s22e9ef52,wall_torreZ2,
-s61065ff9,door_iglesiaZ,
-s3a94b8eb,roofT_apeadero,
-s10244944,roofB_apeadero,
-s2c689175,escZ2,
-se71d3676,ascensorZ,
-sa3547732,ascensorZ2,
-sffb8c831,iglesia:iglesiaZ,
-sf79ce745,bloqueZ,
-s1c9497f5,bloqueZ2,
-s3f64fdc9,torreZ,
-s03a73c5f,iglesiaZ,
-sf852a0e4,torreZ2,
+s5987a3d6,roofT_bloqueZ,roofT_bloqueZ
+s753c4e4f,roofT_bloqueZ2,roofT_bloqueZ2
+s5b1ae0e5,roofT_estacion,roofT_estacion
+s865d982d,roofB_bloqueZ,roofB_bloqueZ
+s5f8cbfe0,roofB_bloqueZ2,roofB_bloqueZ2
+s71aa114a,roofB_estacion,roofB_estacion
+s2d27a8f3,wall_bloqueZ,wall_bloqueZ
+s3e4c3a03,wall_bloqueZ2,wall_bloqueZ2
+sf54a2421,roofT_torreZ,roofT_torreZ
+s6a0fe5e5,roofT_iglesiaZ,roofT_iglesiaZ
+s5649e477,roofT_torreZ2,roofT_torreZ2
+s4f9e1c8d,roofB_torreZ,roofB_torreZ
+s40bf144a,roofB_iglesiaZ,roofB_iglesiaZ
+s8993df8c,roofB_torreZ2,roofB_torreZ2
+se4939ba2,wall_torreZ,wall_torreZ
+s217f91a9,wall_iglesiaZ,wall_iglesiaZ
+s22e9ef52,wall_torreZ2,wall_torreZ2
+s61065ff9,door_iglesiaZ,door_iglesiaZ
+s3a94b8eb,roofT_apeadero,roofT_apeadero
+s10244944,roofB_apeadero,roofB_apeadero
+s2c689175,escZ2,escZ2
+se71d3676,ascensorZ,ascensorZ
+sa3547732,ascensorZ2,ascensorZ2
+sffb8c831,iglesia:iglesiaZ,iglesia:iglesiaZ
+sf79ce745,bloqueZ,bloqueZ
+s1c9497f5,bloqueZ2,bloqueZ2
+s3f64fdc9,torreZ,torreZ
+s03a73c5f,iglesiaZ,iglesiaZ
+sf852a0e4,torreZ2,torreZ2
 se26a8c69,Al paseo de la ría,To the riverside walk
 sba884aad,Al andén de la vía ancha,To the broad-gauge platform
 s5c372de3,A la ladera,To the hillside
 s23b6a7bd,Al andén de la vía estrecha,To the narrow-gauge platform
 s8b7bf861,Abando,Abando
-sa2058449,roofT_chavarri,
-s843d47ef,roofT_ensB2,
-saaa61112,roofT_torreBBVA,
-s88b575e6,roofB_chavarri,
-s8033ee1b,roofB_ensB2,
-sece51f9a,roofB_torreBBVA,
-s5c899834,wall_ensB2,
-sd5876cdd,wall_torreBBVA,
-s2a78522a,roofT_diputacion,
-s8f2c0dab,roofT_abandoE,
-sef18c988,roofT_concordia,
-sc95d1a36,roofB_diputacion,
-s50f63650,roofB_abandoE,
-sa95bc700,roofB_concordia,
-sfb8c068e,wall_abandoE,
-sa3f411c5,roofT_carlton,
-s7c2e2a3e,roofB_carlton,
-s5d493064,door_abandoE,
-sb7eaf544,roofT_milagrosa,
-sf1a9fbcc,roofB_milagrosa,
-s0133113d,roofT_camposE,
-s8c6c4107,roofT_ensB,
-sdee92ac6,roofB_camposE,
-s59e3a081,roofB_ensB,
-s75931a18,wall_camposE,
-s359840af,wall_ensB,
-sd3562cf2,door_camposE,
-s9b87f377,teatro:camposE,
-sf06a5ee9,estacion:abandoE,
-s1026251e,ensB2,
-s817be359,torreBBVA,
-saf2855ae,camposE,
-s21374938,abandoE,
-sf335348e,ensB,
+sa2058449,roofT_chavarri,roofT_chavarri
+s843d47ef,roofT_ensB2,roofT_ensB2
+saaa61112,roofT_torreBBVA,roofT_torreBBVA
+s88b575e6,roofB_chavarri,roofB_chavarri
+s8033ee1b,roofB_ensB2,roofB_ensB2
+sece51f9a,roofB_torreBBVA,roofB_torreBBVA
+s5c899834,wall_ensB2,wall_ensB2
+sd5876cdd,wall_torreBBVA,wall_torreBBVA
+s2a78522a,roofT_diputacion,roofT_diputacion
+s8f2c0dab,roofT_abandoE,roofT_abandoE
+sef18c988,roofT_concordia,roofT_concordia
+sc95d1a36,roofB_diputacion,roofB_diputacion
+s50f63650,roofB_abandoE,roofB_abandoE
+sa95bc700,roofB_concordia,roofB_concordia
+sfb8c068e,wall_abandoE,wall_abandoE
+sa3f411c5,roofT_carlton,roofT_carlton
+s7c2e2a3e,roofB_carlton,roofB_carlton
+s5d493064,door_abandoE,door_abandoE
+sb7eaf544,roofT_milagrosa,roofT_milagrosa
+sf1a9fbcc,roofB_milagrosa,roofB_milagrosa
+s0133113d,roofT_camposE,roofT_camposE
+s8c6c4107,roofT_ensB,roofT_ensB
+sdee92ac6,roofB_camposE,roofB_camposE
+s59e3a081,roofB_ensB,roofB_ensB
+s75931a18,wall_camposE,wall_camposE
+s359840af,wall_ensB,wall_ensB
+sd3562cf2,door_camposE,door_camposE
+s9b87f377,teatro:camposE,teatro:camposE
+sf06a5ee9,estacion:abandoE,estacion:abandoE
+s1026251e,ensB2,ensB2
+s817be359,torreBBVA,torreBBVA
+saf2855ae,camposE,camposE
+s21374938,abandoE,abandoE
+sf335348e,ensB,ensB
 s0a6eb4f3,Casco Viejo,Casco Viejo (Old Town)
-se397c633,roofT_sanNicolas,
-s1b72a457,roofT_plazaN,
-s00b28e2f,roofB_sanNicolas,
-sa1a69cfb,roofB_plazaN,
-se833386f,wall_sanNicolas,
-s0aab1bd4,wall_plazaN,
-sf57cc57b,roofT_plazaL,
-s0f73f818,roofT_plazaR,
-s4fa8fdd7,roofB_plazaL,
-sb5a7c0b4,roofB_plazaR,
-se30b6d17,roofT_kiosko,
-s2e54caf5,door_sanNicolas,
-se4a57af8,wall_plazaL,
-s1eaa479b,wall_plazaR,
-s59df55bb,roofB_kiosko,
-s7874c88e,roofT_plazaS,
-sc2a0f022,roofB_plazaS,
-s69ad770d,wall_plazaS,
-saaebf8f6,roofT_teatro,
-s659dfacf,roofT_catedral,
-s103fc05a,roofB_teatro,
-s4f2d0b60,roofB_catedral,
-s1872769d,roofT_cascoB,
-s94732382,roofT_cascoB2,
-sa2a64e31,roofB_cascoB,
-s4ba91879,roofB_cascoB2,
-s09abc91e,wall_cascoB,
-se0d328a7,wall_cascoB2,
-sadd6c586,roofT_mercadoR,
-s87663429,roofB_mercadoR,
-s9497b3a9,roofT_sanAnton,
-se6a6b1ca,wall_mercadoR,
-sbe274206,roofB_sanAnton,
-sa6df7f9a,door_mercadoR,
-sdfe7c7e5,wall_sanAnton,
-s69ba4085,puenteV,
-s9f9e09b5,door_sanAnton,
-s431c0fea,iglesia:sanNicolas,
-s01209e7d,iglesia:sanAnton,
-s02b283d9,sanNicolas,
-sd15c7dbf,plazaN,
-s3f521c93,plazaL,
-sc55d21f0,plazaR,
-sb25a1166,plazaS,
-sd25caf75,cascoB,
-s3a686711,cascoB2,
-sc47e1c3c,mercadoR,
-sfd3f6a13,sanAnton,
-s1ca8a32e,imbT,
-se87c167f,imbB,
+se397c633,roofT_sanNicolas,roofT_sanNicolas
+s1b72a457,roofT_plazaN,roofT_plazaN
+s00b28e2f,roofB_sanNicolas,roofB_sanNicolas
+sa1a69cfb,roofB_plazaN,roofB_plazaN
+se833386f,wall_sanNicolas,wall_sanNicolas
+s0aab1bd4,wall_plazaN,wall_plazaN
+sf57cc57b,roofT_plazaL,roofT_plazaL
+s0f73f818,roofT_plazaR,roofT_plazaR
+s4fa8fdd7,roofB_plazaL,roofB_plazaL
+sb5a7c0b4,roofB_plazaR,roofB_plazaR
+se30b6d17,roofT_kiosko,roofT_kiosko
+s2e54caf5,door_sanNicolas,door_sanNicolas
+se4a57af8,wall_plazaL,wall_plazaL
+s1eaa479b,wall_plazaR,wall_plazaR
+s59df55bb,roofB_kiosko,roofB_kiosko
+s7874c88e,roofT_plazaS,roofT_plazaS
+sc2a0f022,roofB_plazaS,roofB_plazaS
+s69ad770d,wall_plazaS,wall_plazaS
+saaebf8f6,roofT_teatro,roofT_teatro
+s659dfacf,roofT_catedral,roofT_catedral
+s103fc05a,roofB_teatro,roofB_teatro
+s4f2d0b60,roofB_catedral,roofB_catedral
+s1872769d,roofT_cascoB,roofT_cascoB
+s94732382,roofT_cascoB2,roofT_cascoB2
+sa2a64e31,roofB_cascoB,roofB_cascoB
+s4ba91879,roofB_cascoB2,roofB_cascoB2
+s09abc91e,wall_cascoB,wall_cascoB
+se0d328a7,wall_cascoB2,wall_cascoB2
+sadd6c586,roofT_mercadoR,roofT_mercadoR
+s87663429,roofB_mercadoR,roofB_mercadoR
+s9497b3a9,roofT_sanAnton,roofT_sanAnton
+se6a6b1ca,wall_mercadoR,wall_mercadoR
+sbe274206,roofB_sanAnton,roofB_sanAnton
+sa6df7f9a,door_mercadoR,door_mercadoR
+sdfe7c7e5,wall_sanAnton,wall_sanAnton
+s69ba4085,puenteV,puenteV
+s9f9e09b5,door_sanAnton,door_sanAnton
+s431c0fea,iglesia:sanNicolas,iglesia:sanNicolas
+s01209e7d,iglesia:sanAnton,iglesia:sanAnton
+s02b283d9,sanNicolas,sanNicolas
+sd15c7dbf,plazaN,plazaN
+s3f521c93,plazaL,plazaL
+sc55d21f0,plazaR,plazaR
+sb25a1166,plazaS,plazaS
+sd25caf75,cascoB,cascoB
+s3a686711,cascoB2,cascoB2
+sc47e1c3c,mercadoR,mercadoR
+sfd3f6a13,sanAnton,sanAnton
+s1ca8a32e,imbT,imbT
+se87c167f,imbB,imbB
 sfc386e22,Bilbao,Bilbao
 sf81cd2de,Bilbao · Zorroza,Bilbao · Zorroza
 s8ab69168,Bilbao · La Punta,Bilbao · La Punta
 s392e6e36,Bilbao · Abando,Bilbao · Abando
 sa4f23931,Bilbao · Casco Viejo,Bilbao · Old Town
 s67692428,Teatro,Theatre
-s2fda4964,iwT_teat,
-sfa55a8e2,iwB_teat,
-s688715a5,floorTeat,
-sf7976885,iwB_teatP,
-saf988f6b,escalonT,
-s0343ddd4,iwB_teatF,
-sabb02dd8,palcoT,
-s927654c6,palcoT2,
-s629ab65d,decoT,
-s0f6d09f2,decoT2,
-sb6a66df2,telonI,
-sc817114f,telonD,
-s68876910,cartelT,
-s070a2900,cartelT2,
-sf208c177,taquillaT,
-sd4465253,taquillaT2,
+s2fda4964,iwT_teat,iwT_teat
+sfa55a8e2,iwB_teat,iwB_teat
+s688715a5,floorTeat,floorTeat
+sf7976885,iwB_teatP,iwB_teatP
+saf988f6b,escalonT,escalonT
+s0343ddd4,iwB_teatF,iwB_teatF
+sabb02dd8,palcoT,palcoT
+s927654c6,palcoT2,palcoT2
+s629ab65d,decoT,decoT
+s0f6d09f2,decoT2,decoT2
+sb6a66df2,telonI,telonI
+sc817114f,telonD,telonD
+s68876910,cartelT,cartelT
+s070a2900,cartelT2,cartelT2
+sf208c177,taquillaT,taquillaT
+sd4465253,taquillaT2,taquillaT2
 s022fd0a0,Mercado de la Ribera,Ribera Market
-s1bcfb2ab,iwT_me,
-s6ebdbae8,iwB_me,
-s5d6176e8,floorMe,
-s2e97f6c6,puestoFr,
-s68fc4e7e,puestoFr2,
-sd75e435d,puestoCa,
-s0fd8cd07,puestoCa2,
-se7866150,puestoVe,
-s71596998,puestoVe2,
-sb1dcc6d6,puestoPe,
-s75d4152a,puestoPe2,
-sb570e7f3,puestoQu,
-s3ed46d4c,puestoQu2,
-sd498cba5,puestoFl,
-sbcbd71a1,puestoFl2,
-s31d3807d,barraMe,
-s3450600c,barraMe2,
-sb6b102cf,puestoPa,
-s11b8d02e,puestoPa2,
-s72bd9593,puestoEs,
-s73a1c166,puestoEs2,
+s1bcfb2ab,iwT_me,iwT_me
+s6ebdbae8,iwB_me,iwB_me
+s5d6176e8,floorMe,floorMe
+s2e97f6c6,puestoFr,puestoFr
+s68fc4e7e,puestoFr2,puestoFr2
+sd75e435d,puestoCa,puestoCa
+s0fd8cd07,puestoCa2,puestoCa2
+se7866150,puestoVe,puestoVe
+s71596998,puestoVe2,puestoVe2
+sb1dcc6d6,puestoPe,puestoPe
+s75d4152a,puestoPe2,puestoPe2
+sb570e7f3,puestoQu,puestoQu
+s3ed46d4c,puestoQu2,puestoQu2
+sd498cba5,puestoFl,puestoFl
+sbcbd71a1,puestoFl2,puestoFl2
+s31d3807d,barraMe,barraMe
+s3450600c,barraMe2,barraMe2
+sb6b102cf,puestoPa,puestoPa
+s11b8d02e,puestoPa2,puestoPa2
+s72bd9593,puestoEs,puestoEs
+s73a1c166,puestoEs2,puestoEs2
 s62162b35,La catedral,The cathedral
-s91ad1683,iwT_ig,
-se4df1ec0,iwB_ig,
-sd703d2c0,floorIg,
-s3b763ee4,presbI,
-scc9ee3b2,escalonI,
-sef8f6375,alfombraI,
-s5bbfb87c,retabloI,
-s433d3ca2,retabloI2,
-s91e9938c,altarI,
-sfe4a9895,altarI2,
-sa3d18fb0,confesI,
-sd117dc0e,confesI2,
+s91ad1683,iwT_ig,iwT_ig
+se4df1ec0,iwB_ig,iwB_ig
+sd703d2c0,floorIg,floorIg
+s3b763ee4,presbI,presbI
+scc9ee3b2,escalonI,escalonI
+sef8f6375,alfombraI,alfombraI
+s5bbfb87c,retabloI,retabloI
+s433d3ca2,retabloI2,retabloI2
+s91e9938c,altarI,altarI
+sfe4a9895,altarI2,altarI2
+sa3d18fb0,confesI,confesI
+sd117dc0e,confesI2,confesI2
 sc7873806,San Nicolás,San Nicolás
-scc6d61f4,retabloB,
-sa0c9e569,retabloB2,
+scc6d61f4,retabloB,retabloB
+sa0c9e569,retabloB2,retabloB2
 s551574f0,La parroquia,The parish church
-sd5d211ba,cruzZ,
-s31b4368e,cruzZ2,
+sd5d211ba,cruzZ,cruzZ
+s31b4368e,cruzZ2,cruzZ2
 s003df5dc,San Antón,San Antón
 sd71e2fea,La parroquia de Indautxu,Indautxu parish church
 s879b921e,Teatro del Ensanche,Ensanche Theatre
 s9cb74fc8,Estación de Zorroza,Zorroza station
-s44a9ead0,panelE,
-s9c42c533,panelE2,
-s8c762dd3,maquinaE,
+s44a9ead0,panelE,panelE
+s9c42c533,panelE2,panelE2
+s8c762dd3,maquinaE,maquinaE
 sf91bb82f,Estación de Abando,Abando station
 s29457868,Estación de la Concordia,Concordia station
 s81cfacf4,Diputación,Provincial council
 sc3a4772c,Molino de mareas,Tide mill
-sf1b761d0,ruedaM,
-s9cf7dbb8,ruedaM2,
+sf1b761d0,ruedaM,ruedaM
+s9cf7dbb8,ruedaM2,ruedaM2
 sc9c8a16d,Almacén del muelle,Dock warehouse
 s29d4620f,La ermita,The chapel
-s6e9d8105,"Los pueblos de siempre con su sitio propio y trazados naturales (con Datos.CAL; tools/pueblos.py): cambia = [x, y, suelo, objeto, suelo de antes, objeto de antes]; mundo.gd (pueblos_mapa) los pone y los quita al entrar; los hitos (bld con «hito»), en ciudad.gd (hito_obj).",
-s3a17011a,viaEFN,
-sb08db46d,viaEV,
-sb32dc7c7,andenO,
-sc42af751,andenN,
-s59116dc3,viaEFS,
-sad3aa409,viaEF,
-s53f82ed9,andenE,
+s6e9d8105,"Los pueblos de siempre con su sitio propio y trazados naturales (con Datos.CAL; tools/pueblos.py): cambia = [x, y, suelo, objeto, suelo de antes, objeto de antes]; mundo.gd (pueblos_mapa) los pone y los quita al entrar; los hitos (bld con «hito»), en ciudad.gd (hito_obj).","The usual villages with their own spot and natural layouts (with Datos.CAL; tools/pueblos.py): cambia = [x, y, ground, object, previous ground, previous object]; mundo.gd (pueblos_map) puts them in and takes them out on entry; the landmarks (bld with «hito»), in ciudad.gd (hito_obj)."
+s3a17011a,viaEFN,viaEFN
+sb08db46d,viaEV,viaEV
+sb32dc7c7,andenO,andenO
+sc42af751,andenN,andenN
+s59116dc3,viaEFS,viaEFS
+sad3aa409,viaEF,viaEF
+s53f82ed9,andenE,andenE
 s4952412f,Las del Kush y el Himalaya,The Kush and Himalaya ones
 s349dfad0,Las de la costa,The coastal ones
 s13a4396e,Las de África y el Mediterráneo,The African and Mediterranean ones
@@ -7156,21 +7178,21 @@ s0aa5f652,El mostrador de los socios,The members' counter
 s300cbea9,La sala de catas,The tasting room
 s31870a6f,La placa de la tía,Your aunt's plaque
 s8e22820b,Carpa 200×200,200×200 tent
-sa44d715d,carpaKS,
+sa44d715d,carpaKS,carpaKS
 s4a4eb085,Carpa de 200 × 200 × 200 cm,200 × 200 × 200 cm tent
 s25a45974,Dos LED de 720 W,Two 720 W LEDs
 s0cf9a845,Extractor de 200 mm con filtro de carbón,200 mm extractor with carbon filter
 s2eb44050,Goteo de 4 salidas con su depósito de 100 L,4-outlet drip with its 100 L tank
 s484d8b8c,Carpa 400×200,400×200 tent
-s5e424c3e,carpaKM,
-sd217c2da,depKm,
+s5e424c3e,carpaKM,carpaKM
+sd217c2da,depKm,depKm
 sce6d2d50,Carpa de 400 × 200 × 200 cm,400 × 200 × 200 cm tent
 s21abddcc,Cuatro LED de 720 W,Four 720 W LEDs
 s0334d841,Extractor de 250 mm con filtro de carbón,250 mm extractor with carbon filter
 s2bcbc827,Goteo de 8 salidas con su depósito de 200 L,8-outlet drip with its 200 L tank
 s4cc0f73e,Carpa 400×400,400×400 tent
-s29457ca8,carpaKL,
-sa510f24c,depKl,
+s29457ca8,carpaKL,carpaKL
+sa510f24c,depKl,depKl
 s6e88f28d,Carpa de 400 × 400 × 200 cm,400 × 400 × 200 cm tent
 sa6b494ee,Ocho LED de 720 W,Eight 720 W LEDs
 s2f54420c,Extractor de 315 mm con su filtro de carbón,315 mm extractor with its carbon filter
@@ -7181,11 +7203,11 @@ sd7150e0b,Ocho mesas de flujo y reflujo de 240 × 120 con su LED doble,Eight 240
 s1a47c179,Riego centralizado con su tanque,Central irrigation with its tank
 sa9e51af4,Drenaje: tuberías y depósito de recogida,Drainage: pipes and collection tank
 sc2d98008,Extracción con filtros de carbón,Extraction with carbon filters
-s339fa8d5,carpaKX,
-s0f174f10,tanqueKB,
-sf6974d06,riegoKB,
-s645b0829,drenKB,
-s58037d69,drenKB2,
+s339fa8d5,carpaKX,carpaKX
+s0f174f10,tanqueKB,tanqueKB
+sf6974d06,riegoKB,riegoKB
+s645b0829,drenKB,drenKB
+s58037d69,drenKB2,drenKB2
 sed28d3b4,Paneles de poliuretano de 80 mm y puerta frigorífica,80 mm polyurethane panels and a cold-room door
 s284c4628,"Equipo de frío de 1,5 kW para 4 °C",1.5 kW cooling unit for 4 °C
 s4d95cc43,"Equipo de frío de 1,5 kW para 4°",1.5 kW cooling unit for 4°
@@ -7599,10 +7621,10 @@ s11c86a15,Cada logro,Each achievement
 s6dcdd331,Ganar la Copa de la asociación,Winning the club Cup
 s5145fdc8,SEMILLAS DORADAS,GOLDEN SEEDS
 s39685e73,Paquetes de semillas doradas.,Packs of golden seeds.
-sb1e71111,GENÉTICAS,
+sb1e71111,GENÉTICAS,GENÉTICAS
 sf4777726,Semillas de variedades que también salen jugando.,Seeds of strains you can also get by playing.
 s9a1f3778,"Abono, tarros, sobres, macetas y focos.","Nutrients, jars, humidity packs, pots and lights."
-sd663a257,EXTRAS,
+sd663a257,EXTRAS,EXTRAS
 s4074b7d5,"Trabajo ya hecho: obras, locales y salas.","Work already done: building jobs, premises and rooms."
 s8c726eb1,Puñado de semillas doradas,Handful of golden seeds
 sf73dfb19,Ciento veinte semillas doradas.,One hundred and twenty golden seeds.
@@ -7652,7 +7674,7 @@ sa669e65c,"Las seis colecciones del banco de la tía dadas por entregadas: la c�
 s0bb41950,"Hace falta la llave del cuarto de atrás, la de la lata del cuaderno azul.","You need the back room key, the one from the blue notebook's tin."
 s924b7a6a,"KAIA, con las obras hechas","KAIA, with the work done"
 s04460ff9,"La reforma del muelle pagada y KAIA abierto con su dispensario, sin esperar a la cuadrilla.","The quay refurbishment paid for and KAIA open with its dispensary, without waiting for the crew."
-s84f98330,"Hace falta el muelle de Puerto Viejo, del capítulo ocho.",
+s84f98330,"Hace falta el muelle de Puerto Viejo, del capítulo ocho.","You need the Puerto Viejo quay, from chapter eight."
 sf1e1d1fb,Corte de madre,Mother cut
 sb9f7ab51,Guardas esta planta como madre con nombre propio: cada esqueje suyo sale exactamente igual que ella.,You keep this plant as a mother with a name of its own: every cutting off it comes out exactly like her.
 see51df29,{s} · corte {n},{s} · cut {n}
@@ -7717,7 +7739,7 @@ s44a594a6,"Un CFL da poco. Un LED, el triple.","A CFL gives little. An LED, trip
 s06eb1f5f,Corrector con cada abono. Siempre,Corrector with every feed. Always
 saee59701,"Lo primero, el agua. La del grifo hay que corregirla: si no, la planta no aprovecha el abono.",Water first. Tap water needs correcting: otherwise the plant can't use the nutrients.
 s414d437a,"La escalera baja al sótano de la tía: oscuro, húmedo y lleno de trastos.","The stairs go down to Auntie's basement: dark, damp and full of junk."
-s7e2e8d80,ICE HASH,
+s7e2e8d80,ICE HASH,ICE HASH
 s59ea83d1,"Estanterías de rejilla y trastos del sótano. La sala fría, por la puerta de la pared.",Wire shelves and basement clutter. The cold room is through the door in the wall.
 sbb5dd7a5,Una línea consigo misma: sube sus genes y fija lo raro que tenga. Gastas 1 semilla y salen {n}.,A line crossed with itself: its genes go up and whatever it carries gets fixed. Costs 1 seed and gives {n}.
 s13612e61,"Un híbrido tuyo con una de sus dos parentales: lo que sale tira a esa madre. Variedad nueva, con su número de retrocruce.","One of your hybrids with one of its two parents: what comes out leans to that mother. A new strain, with its backcross number."
@@ -7966,3 +7988,6 @@ s28845d7a,s7dbd7819,"Mandarina en maceta pequeña. Como todas las autos, lo que 
 s34d4a9fa,s29077478,White Russian Auto
 se26b584e,sb046be19,White Russian × Ruderalis
 s1c76225d,s255ef067,La White Russian con ruderalis: resina de sobra para el poco tiempo que tarda. No se saca madre de ella.
+s49316ff3,La partida guardada estaba dañada. Se ha recuperado la copia del día anterior.,The saved game was damaged. The copy from the day before has been recovered.
+s86b0d942,La partida venía de otra versión. Se ha arreglado lo que no encajaba.,The game came from another version. What did not fit has been fixed.
+s2f18ed38,La partida guardada no se ha podido leer. Queda una copia en partida.rota.json y se empieza de cero.,The saved game could not be read. A copy is kept in partida.rota.json and the game starts from scratch.
