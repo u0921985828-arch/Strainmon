@@ -148,7 +148,9 @@ func a2_ayudante() -> bool:
 		return false
 	if await ask(K("¿Le cuentas lo del piso de la tía?"), [K("Sí"), K("Ahora no")], N) != 0:
 		return false
-	await talk(N, [K("A ver, cuéntame lo que tienes."), K("Tres nombres y un piso forzado. Piénsalo bien: acusar a alguien en este barrio no se deshace.")])
+	# aviso antes (estudio: nada de castigos): lo que cuesta y lo que no se pierde aunque te equivoques
+	await talk(N, [K("A ver, cuéntame lo que tienes."), K("Tres nombres y un piso forzado. Piénsalo bien: acusar a alguien en este barrio no se deshace, y el que lo oiga se lo cuenta a los demás: el calor sube."),
+		K("Si te equivocas, la verdad no se pierde del todo: lo que se sepa por otro lado también vale delante de la oficina.")])
 	var ops := SOSPECHOSOS.map(func(k): return a2_sospechoso(k))
 	ops.append(K("Aún no lo tengo claro"))
 	var c: int = await ask(K("¿Quién entró en el piso de la tía?"), ops, N)
@@ -169,6 +171,7 @@ func a2_ayudante() -> bool:
 		var L := [K("Semillas Ondarea sigue preguntando por la Haze de tu tía. Ahora sabe que la tienes tú. Ten cuidado, que esto no se ha acabado.")]
 		queue("a2fin", func(): await talk(K("SMS · DELROY"), L), [[K("SMS · DELROY"), L]])   # i18n-no
 	else:
+		A.nota = 1   # la puerta abierta: el aviso de Kiko vale como prueba en el Acto III aunque el nombre dicho sea otro
 		var darko := k == "darko"
 		S.heat = minf(100.0, float(S.heat) + int(A2.calor_darko if darko else A2.calor_molina))
 		confia(a2_ayuda(), -int(A2.pierde))
@@ -176,7 +179,8 @@ func a2_ayudante() -> bool:
 		await talk(N, [(K("¿Darko? Ese día estaba en la mar, lo sabe todo el puerto. Ya se fue, pero sus chicos se enterarán.") if S.flags.get("darkoFin") else K("¿Darko? Ese día estaba en la mar, lo sabe todo el puerto. Se va a enterar de que lo has dicho.")) if darko else
 			K("¿Molina? Estaba en Hacienda, en Bilbao, con el sello en la mano. Y ahora sabe que lo has acusado tú."),
 			K("Lo dicho no se deshace. El que entró sigue por ahí.")])
-		var L := [K("Me han dicho que un tal Garro, de Semillas Ondarea, va preguntando por la Haze de tu tía. A lo mejor te equivocaste de nombre.")]
+		var L := [K("Me han dicho que un tal Garro, de Semillas Ondarea, va preguntando por la Haze de tu tía. A lo mejor te equivocaste de nombre."),
+			K("Guarda este mensaje: lo que yo sé de Garro también vale delante de la oficina.")]
 		queue("a2fin", func(): await talk(K("SMS · KIKO"), L), [[K("SMS · KIKO"), L]])   # i18n-no
 	return true
 

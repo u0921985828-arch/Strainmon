@@ -166,6 +166,8 @@ func _corre() -> void:
 	QUIERO = ["Sí", "Darko"]
 	chk(corre(func(): r.v = await J.hilo_talk("baltasar")) and r.v and J.a2().acu == "darko", "acusar a Darko")
 	chk(is_equal_approx(float(J.S.heat), minf(100, h0 + 10)), "más calor (%s)" % J.S.heat)
+	# acusar mal avisa antes y no cierra la puerta: el aviso de Kiko cuenta como prueba en el Acto III
+	chk(dicho("no se pierde del todo") and J.a2().nota == 1, "el aviso antes y la puerta abierta")
 	J.queued.clear()
 	# 6 · guardártelo: te ayuda Kiko
 	J.S.erase("a2")

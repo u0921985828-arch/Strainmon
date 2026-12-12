@@ -193,6 +193,7 @@ func _corre() -> void:
 	chk(MENUS.size() > 0 and String(MENUS[0][1]).contains("125.000"), "sin fijar, la mitad: %s" % [MENUS])
 	chk(is_equal_approx(float(J.S.banco), b0 + 125000) and not J.S.seeds.has("silver") and float(J.S.rep) < r0, "125.000 € a la cuenta, sin la Haze, menos reputación")
 	chk(not J.S.buds.has("silver") and not J.S.rosin.has("silver~bho") and J.S.buds.has("kush"), "los cogollos y los extractos de la Haze se van; lo demás, no")
+	chk(String(J.a3_queda_haze()).contains("banco de la tía"), "tras vender, dónde queda la línea")
 	chk(J.hilo_derecha() == "IV · HECHO", "OBJETIVO: %s" % J.hilo_derecha())
 	var it: Array = J.hilo_items()
 	chk(it.size() == 1 + 3 + 4 and String(it[-1].desc).contains("Vendiste"), "OBJETIVO: los pasos del III y el IV (%d)" % it.size())
@@ -215,6 +216,8 @@ func _corre() -> void:
 	LOG = []
 	chk(corre(func(): await J.a3_llamada()) and J.a3().fin == "caida" and dicho("30.000"), "perdida y sin ceder: la caída (sin fijar, 30.000 €)")
 	chk(is_equal_approx(float(J.S.heat), h0 + int(A3.calor)) and not J.S.seeds.has("silver"), "la caída: calor +%d y sin la Haze" % int(A3.calor))
+	chk(dicho("banco de la tía"), "la caída dice dónde queda la línea")
+	chk(int(J.S.a2.get("nota", 0)) == 1 or J.a3_pruebas().has("correo"), "la caída no cierra las pruebas")
 	# 8 · Miren, con la Haze fijada y su confianza
 	J.S.a3 = {"p": 3, "d": {"3": int(J.S.day) - 1}, "pr": [], "gan": 1, "fin": ""}
 	J.S.gen["silver"] = int(D.GEN_ESTABLE)
@@ -240,6 +243,9 @@ func _corre() -> void:
 	J.S.erase("bt")
 	J.S.a3 = {"p": 1, "d": {"1": int(J.S.day)}, "pr": [], "gan": 0, "fin": ""}
 	chk(J.a3_pruebas() == ["cuaderno"], "acusando a Molina y sin la asamblea: %s" % [J.a3_pruebas()])
+	J.S.a2.nota = 1   # el aviso de Kiko (Acto II): acusar mal no cierra la puerta
+	chk(J.a3_pruebas().has("correo") and String(J.a3_prueba_n("correo")).contains("Kiko"), "el aviso de Kiko vale como prueba: %s" % [J.a3_prueba_n("correo")])
+	J.S.a2.erase("nota")
 	QUIERO = ["Abrir", "Presentarla"]
 	chk(corre(func(): await J.pc_action()) and J.a3_p() == 2, "presentada con 1")
 	chk(J.hilo_items().any(func(x): return String(x.get("desc", "")).contains("Sin la Haze fijada")), "OBJETIVO: avisa de que falta la Haze fijada")

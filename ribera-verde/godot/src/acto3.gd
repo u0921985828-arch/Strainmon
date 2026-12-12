@@ -49,8 +49,8 @@ func a3_pruebas() -> Array:
 				ok = a3_fijada()
 			"banco":
 				ok = bt_n() >= int(A3.banco)
-			"correo":
-				ok = String(a2().get("acu", "")) == CULPABLE
+			"correo":   # acusar mal no cierra la puerta: el aviso de Kiko (Acto II) sirve igual
+				ok = String(a2().get("acu", "")) == CULPABLE or int(a2().get("nota", 0)) == 1
 			"asamblea":
 				ok = int(hilo().get("el", 2)) == 0
 			"ruta":   # la ruta de la tía por los pueblos (trama.gd)
@@ -63,7 +63,7 @@ func a3_prueba_n(k: String) -> String:
 	return {"cuaderno": K("El cuaderno azul de 1998, con las notas de cría de la tía"),
 		"fijada": T("La Haze del 98 fijada en F{g}: la línea es estable y es vuestra", {"g": int(D.GEN_ESTABLE)}),
 		"banco": T("El banco de la tía con {n} colecciones entregadas: las landraces eran de todos", {"n": int(A3.banco)}),
-		"correo": K("El correo de Garro ofreciendo dinero por la Haze: sabía que no era suya"),
+		"correo": K("El correo de Garro ofreciendo dinero por la Haze: sabía que no era suya") if String(a2().get("acu", "")) == CULPABLE else K("El aviso de Kiko: Garro preguntaba por la Haze y sabía que no era suya"),
 		"asamblea": K("La firma de la asamblea de la asociación"),
 		"ruta": T("Los testimonios de la comarca: {n} personas que conocieron a la tía y sus semillas", {"n": huellas().size()})}[k]
 
@@ -149,10 +149,10 @@ func a3_llamada() -> void:
 	var it := [{"label": K("El banco de la tía es del barrio"), "disabled": not abierto,
 			"desc": K("Lo que es de todos no se vende.") if abierto else K("Antes tienes que abrir el banco de semillas de la tía: todas sus colecciones, con la Haze del 98 fijada.")},
 		{"label": T("Vender a Semillas Ondarea · {e}", {"e": Datos.eur(a3_oferta())}), "disabled": not a3_tiene_haze(),
-			"desc": (K("Garro se lleva las semillas de la Haze, los tarros y las notas. El barrio se enterará.") + ("" if a3_fijada() else K(" Sin fijar, paga la mitad."))) if a3_tiene_haze() else K("Sin semillas de la Haze del 98 no hay nada que venderle.")},
+			"desc": (K("Garro se lleva las semillas de la Haze, los tarros y las notas: no se puede deshacer, y el barrio se enterará.") + ("" if a3_fijada() else K(" Sin fijar, paga la mitad."))) if a3_tiene_haze() else K("Sin semillas de la Haze del 98 no hay nada que venderle.")},
 		{"label": K("Irte con Miren a Errotabarri"), "disabled": not con_miren,
 			"desc": K("Subir al monte con la Haze fijada, lejos de todo.") if con_miren else T("Hace falta la Haze del 98 fijada y la confianza de Miren ({r}/{m}).", {"r": rel("miren"), "m": int(A3.miren)})},
-		{"label": K("Colgar"), "desc": K("Que vuelva a llamar.") if int(A.gan) else K("Sin la oposición ganada, Ondarea irá a por ti.")}]
+		{"label": K("Colgar"), "desc": K("Que vuelva a llamar.") if int(A.gan) else K("Sin la oposición ganada, Ondarea irá a por ti: su requerimiento, la Haze fuera de tu mano y el calor más alto. Y no se puede deshacer.")}]
 	var i: int = await menu(it, {"cls": "full", "title": K("LA OFERTA DE ONDAREA"), "desc": true, "initial": 3})
 	if i < 0:   # cerrar el menú no es una respuesta: volverá a llamar
 		await say(K("«Piénsatelo. Te vuelvo a llamar.»"), N)
@@ -185,7 +185,8 @@ func a3_final(k: String) -> void:
 			S.rep = float(S.rep) - int(A3.pierde)
 			confia(a2_ayuda(), -int(A3.pierde))
 			await talk(ay, [K("Ya me he enterado. No te voy a decir nada: el dinero también es la vida."),
-				K("Pero la Haze de tu tía ya lleva el nombre de otro. Eso no lo arregla ninguna transferencia.")])
+				K("Pero la Haze de tu tía ya lleva el nombre de otro. Eso no lo arregla ninguna transferencia."),
+				a3_queda_haze()])
 			await got(T("FIN · {e} en la cuenta y la Haze del 98, de Ondarea", {"e": Datos.eur(e)}))
 		"miren":
 			confia("miren", 10)
@@ -200,10 +201,24 @@ func a3_final(k: String) -> void:
 			await talk(K("CARTA · ABOGADOS DE ONDAREA"), [K("Requerimiento: cese inmediato en la reproducción y distribución de la variedad registrada «Haze 98»."),
 				K("Se ha dado traslado a las autoridades. Cualquier semilla de la variedad en su poder será intervenida.")])
 			await talk(ay, [K("Han venido con un notario y se han llevado las semillas de la Haze. La policía ya sabe tu nombre."),
-				K("Lo que queda de la tía es lo que tengas en las carpas y lo que recuerde el barrio. Empieza otra vez, despacio.")])
+				K("Lo que queda de la tía es lo que tengas en las carpas y lo que recuerde el barrio. Empieza otra vez, despacio."),
+				a3_queda_haze()])
 			await got(T("FIN · la caída: sin la Haze del 98 y con calor +{c}", {"c": int(A3.calor)}))
 	update_hud()
 	await say(K("La historia de la tía Maite termina aquí. La partida sigue: tus carpas, tu gente y tus semillas."))
+
+# después de vender o caer: dónde queda la línea, para que ninguna rama se quede sin puerta (el banco guarda dos de cada
+# colección y su cámara fría devuelve una semilla de lo guardado)
+func a3_queda_haze() -> String:
+	var h := String(A3.haze)
+	for c in D.BANCO_TIA.col:
+		if h in c.s:
+			if bt_hecha(String(c.id)):
+				return K("La Haze no se pierde del todo: el banco de la tía guarda dos semillas de cada colección, y la de la tía está en su cámara fría. Con una, la línea vuelve.")
+			break
+	if bt_abierto():
+		return K("El banco de la tía está abierto, pero la Haze no entró en él: su cajón es el último y pide las otras cinco colecciones. Ahí está el camino.")
+	return K("El banco de la tía, sin abrir, es el camino: cuando esté entero, su cámara fría guarda una semilla de lo que hay dentro.")
 
 # OBJETIVO → LA TÍA MAITE: los Actos III y IV debajo del II
 func hilo_items() -> Array:
