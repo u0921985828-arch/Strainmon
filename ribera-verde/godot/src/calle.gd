@@ -2252,7 +2252,222 @@ func coloca_gente(mapa: String) -> void:
 
 var _kaia0 = null   # el club KAIA de serie (casillas y estilo), para cambiarle el diseño
 
+# (lo pidió el usuario: «yo quería varias puertas de acceso, rollo entras desde la calle a un portal, desde ese portal
+# tienes un timbre, que entras a otra sala donde ya hay una ventanilla, ya hablas con el encargado, camarero que haya en
+# ese momento y ya puedes entrar. Esos serían los niveles»; y luego: «que el portal y la recepción no midan lo mismo en todos
+# los clubs: que cada club tenga sus propias medidas» y «uno con dos pisos y ascensor»): cada club, en cuatro niveles (la
+# calle, su portal con el timbre, la recepción con la ventanilla y el camarero, y el club), cada uno con sus medidas y su
+# distribución. Los mapas se hacen al entrar (como el garaje).
+#   pw/ph el portal; rw/rh la recepción; pdx la columna de la puerta del portal; rdx desplaza la ventanilla del centro;
+#   lado 1 pone la puerta de la sala a la izquierda
+const ACCESO := {
+	"rv": {"pw": 5, "ph": 4, "rw": 9, "rh": 7, "pdx": 2, "rdx": 0, "lado": 0},
+	"puerto": {"pw": 4, "ph": 4, "rw": 7, "rh": 6, "pdx": 1, "rdx": 0, "lado": 1},
+	"valde": {"pw": 6, "ph": 5, "rw": 11, "rh": 8, "pdx": 3, "rdx": 1, "lado": 0},
+	"ibar": {"pw": 4, "ph": 6, "rw": 7, "rh": 9, "pdx": 1, "rdx": 0, "lado": 1},
+	"ens": {"pw": 7, "ph": 5, "rw": 13, "rh": 8, "pdx": 4, "rdx": 2, "lado": 0},
+	"muelle": {"pw": 6, "ph": 4, "rw": 10, "rh": 7, "pdx": 2, "rdx": 0, "lado": 0},
+}
+const CLUB_EST := {"rv": "", "puerto": "_itsaso", "valde": "_fundicion", "ibar": "_kalea", "ens": "_ensanche"}   # i18n-no
+const PREM := "ens"                  # el club premium: dos pisos, con ascensor   # i18n-no
+const PREM_ASC := Vector2i(20, 1)    # su ascensor, en la pared del club (22 × 12)
+const VIP_ASC := Vector2i(2, 1)      # el ascensor, en la pared del reservado
+# las salas de los clubs, cada una con sus medidas (tools/clubes.py las escribe en datos.json), de la más pequeña a la más
+# grande: 15 × 8, 14 × 9, 17 × 11, 19 × 10, 18 × 9 y 22 × 12
+const SALAS := {"ibar": Vector2i(15, 8), "rv": Vector2i(14, 11), "puerto": Vector2i(17, 11), "valde": Vector2i(19, 10), "muelle": Vector2i(18, 10), "ens": Vector2i(22, 12)}
+var _accesos_ok := false
+
+func acceso_de(k: String) -> Dictionary:
+	return ACCESO.get(k, ACCESO["rv"])
+
+func _piso_pared(est: String, y: int) -> String:
+	if y == 0:
+		return "iwT_club" + est
+	if y == 1:
+		return "iwB_club" + est
+	return "floorC" + est
+
+# el portal: la puerta de la calle abajo, el timbre y la puerta de dentro en la pared
+func portal_geo(k: String) -> Dictionary:
+	var a: Dictionary = acceso_de(k)
+	var pw: int = int(a.pw)
+	var ph: int = int(a.ph)
+	var dx: int = clampi(int(a.pdx), 1, pw - 1)
+	return {"w": pw, "h": ph, "entra": Vector2i(dx, ph - 2), "sale": Vector2i(dx, ph - 1), "timbre": Vector2i(dx - 1, 1), "puerta": Vector2i(dx, 1)}
+
+# la recepción: la ventanilla, el camarero detrás y la puerta de la sala
+func rec_geo(k: String) -> Dictionary:
+	var a: Dictionary = acceso_de(k)
+	var rw: int = int(a.rw)
+	var rh: int = int(a.rh)
+	var cx: int = clampi(((rw - 1) >> 1) + int(a.rdx), 2, rw - 3)
+	var izq: bool = int(a.lado) == 1
+	return {"w": rw, "h": rh, "cx": cx, "apare": Vector2i(cx, rh - 2), "sale": Vector2i(cx, rh - 1), "vent": Vector2i(cx, 3), "portero": Vector2i(cx, 2), "puerta": Vector2i(1 if izq else rw - 2, 1), "cartel": Vector2i(rw - 2 if izq else 1, 1)}
+
+func mapa_portal(k: String, calle: Dictionary) -> Dictionary:
+	var s: String = String(CLUB_EST.get(k, ""))
+	var G: Dictionary = portal_geo(k)
+	var w: int = int(G.w)
+	var h: int = int(G.h)
+	var g := []
+	var o := []
+	for y in h:
+		g.append([])
+		o.append([])
+		for x in w:
+			g[y].append(_piso_pared(s, y))
+			o[y].append(null)
+	var ti: Vector2i = G.timbre
+	var pu: Vector2i = G.puerta
+	o[ti.y][ti.x] = "cartel"     # i18n-no   # la placa del club, con el timbre
+	o[pu.y][pu.x] = "puertaI"    # i18n-no   # la puerta de dentro
+	var px: int = 1 if int(G.sale.x) != 1 else w - 2
+	o[h - 1][px] = "plantDeco"   # i18n-no
+	var R: Dictionary = rec_geo(k)
+	var m := {"name": "portal-" + k, "w": w, "h": h, "g": g, "o": o, "exits": {}, "doors": {}, "music": "club", "blds": [], "est": null}   # i18n-no
+	m.exits["%d,%d" % [G.sale.x, G.sale.y]] = {"to": String(calle.to), "x": int(calle.x), "y": int(calle.y), "dir": "down"}
+	m._rec = {"to": "rec-" + k, "x": R.apare.x, "y": R.apare.y, "dir": "up"}
+	return m
+
+func mapa_rec(k: String) -> Dictionary:
+	var s: String = String(CLUB_EST.get(k, ""))
+	var G: Dictionary = rec_geo(k)
+	var w: int = int(G.w)
+	var h: int = int(G.h)
+	var g := []
+	var o := []
+	for y in h:
+		g.append([])
+		o.append([])
+		for x in w:
+			g[y].append(_piso_pared(s, y))
+			o[y].append(null)
+	var ca: Vector2i = G.cartel
+	o[ca.y][ca.x] = "cartelC"   # i18n-no   # las normas, junto a la puerta
+	var pu: Vector2i = G.puerta
+	o[pu.y][pu.x] = "puertaI"   # i18n-no   # la puerta de la sala
+	var ve: Vector2i = G.vent
+	for i in 3:
+		o[ve.y][ve.x - 1 + i] = "vitrina"   # i18n-no   # la ventanilla
+	o[h - 2][1] = "plantDeco"       # i18n-no
+	o[h - 2][w - 2] = "plantDeco"   # i18n-no
+	var P: Dictionary = portal_geo(k)
+	var m := {"name": "rec-" + k, "w": w, "h": h, "g": g, "o": o, "exits": {}, "doors": {}, "music": "club", "blds": [], "est": null, "_por": G.portero}   # i18n-no
+	m.exits["%d,%d" % [G.sale.x, G.sale.y]] = {"to": "portal-" + k, "x": P.entra.x, "y": P.entra.y, "dir": "down"}
+	m._club = {"to": "club-" + k, "x": 1, "y": 1, "dir": "up"}
+	return m
+
+# El dispensario de cada club (lo pidió el usuario: «la barra y el encargado, en un cuarto propio al que se llega por una
+# puerta»): un cuarto detrás de la pared de la sala, con la barra del dispensario (la vitrina), el encargado detrás, los tarros
+# de las variedades y la pizarra. Se entra por la puerta de la sala y se vuelve por la suya (PUERTAS_INT, en datos.json)
+const DISP_CLUB := {   # w, h, la puerta de vuelta en la pared, la barra (3 casillas) y lo que cuelga de la pared
+	"rv": {"w": 8, "h": 5, "puerta": Vector2i(3, 1), "barra": [5, 3], "pared": [[1, "pizarra"], [6, "tarros"], [7, "tarros"]],
+		"plantas": [[1, 3]]},
+	"ibar": {"w": 7, "h": 5, "puerta": Vector2i(3, 1), "barra": [4, 3], "pared": [[1, "pizarra"], [5, "tarros"], [6, "tarros"]],
+		"plantas": [[1, 3]]},
+	"puerto": {"w": 9, "h": 5, "puerta": Vector2i(3, 1), "barra": [6, 3], "pared": [[1, "pizarra"], [5, "red"], [7, "tarros"], [8, "tarros"]],
+		"plantas": [[1, 3]]},
+	"valde": {"w": 10, "h": 5, "puerta": Vector2i(4, 1), "barra": [7, 3], "pared": [[1, "pizarra"], [6, "engranaje"], [8, "tarros"], [9, "tarros"]],
+		"plantas": [[2, 3]]},
+	"muelle": {"w": 12, "h": 5, "puerta": Vector2i(3, 1), "barra": [9, 3], "pared": [[0, "ojoBuey"], [1, "pizarra"], [6, "red"], [10, "tarros"], [11, "tarros"]],
+		"plantas": [[1, 3]]},
+	"ens": {"w": 11, "h": 5, "puerta": Vector2i(3, 1), "barra": [8, 3], "pared": [[1, "pizarra"], [5, "neonH"], [9, "tarros"], [10, "tarros"]],
+		"plantas": [[1, 3]]},
+}
+
+func mapa_disp(k: String) -> Dictionary:
+	if not DISP_CLUB.has(k):
+		return {}
+	var c: Dictionary = DISP_CLUB[k]
+	var w: int = int(c.w)
+	var h: int = int(c.h)
+	var s: String = String(CLUB_EST.get(k, ""))
+	var g := []
+	var o := []
+	for y in h:
+		g.append([])
+		o.append([])
+		for x in w:
+			g[y].append(_piso_pared(s, y))
+			o[y].append(null)
+	for q in c.pared:   # [columna, qué cuelga de la pared]
+		o[1][int(q[0])] = q[1]
+	var pu: Vector2i = c.puerta
+	o[pu.y][pu.x] = "puertaI"   # i18n-no   # la vuelta a la sala
+	var b: Array = c.barra
+	for i in 3:
+		o[int(b[1])][int(b[0]) + i] = "vitrina"   # i18n-no   # la barra del dispensario
+	for q in c.plantas:
+		o[int(q[1])][int(q[0])] = "plantDeco"   # i18n-no
+	return {"name": "disp-" + k, "w": w, "h": h, "g": g, "o": o, "exits": {}, "doors": {}, "music": "club", "blds": [], "est": null}   # i18n-no
+
+# el reservado del club premium, en el primer piso (lo pidió el usuario: «uno con dos pisos y ascensor»). La sala es suya, de
+# datos.json (14 × 10, tools/clubes.py); aquí solo se le pone el ascensor en la pared, que es lo que la une con la de abajo
+func mapa_vip(k: String) -> Dictionary:
+	var n: String = "club-" + k + "-2"
+	if not MAPS.has(n):
+		return {}
+	var m: Dictionary = MAPS[n]
+	if int(VIP_ASC.y) < int(m.h) and int(VIP_ASC.x) < int(m.w):
+		m.o[VIP_ASC.y][VIP_ASC.x] = "ascensorP"   # i18n-no   # el ascensor
+	return m
+
+# la puerta de la calle, al portal; la salida del club, a su recepción (una vez por partida)
+func montar_accesos() -> void:
+	if _accesos_ok or not Datos.CAL or S == null:
+		return
+	_accesos_ok = true
+	for k in D.CLUBS:
+		var ck: String = "club-" + String(k)
+		if not MAPS.has(ck):
+			continue
+		var calle := {}
+		var dentro := Vector2i(1, 1)
+		var R: Dictionary = rec_geo(k)
+		for ky in MAPS[ck].exits:
+			var e: Dictionary = MAPS[ck].exits[ky]
+			if calle.is_empty():
+				calle = e.duplicate()
+				dentro = Vector2i(int(String(ky).get_slice(",", 0)), int(String(ky).get_slice(",", 1)) - 1)
+			e.to = "rec-" + k
+			e.x = R.apare.x
+			e.y = R.apare.y
+			e.dir = "down"
+		if calle.is_empty():
+			continue
+		var gp: Dictionary = portal_geo(k)
+		MAPS["portal-" + k] = mapa_portal(k, calle)
+		var r := mapa_rec(k)
+		r._club = {"to": ck, "x": dentro.x, "y": dentro.y, "dir": "up"}
+		MAPS["rec-" + k] = r
+		for mp in MAPS:
+			var dd: Dictionary = MAPS[mp].get("doors", {})
+			for kd in dd:
+				var d: Dictionary = dd[kd]
+				if String(d.get("to", "")) == ck:
+					d.to = "portal-" + k
+					d.x = gp.entra.x
+					d.y = gp.entra.y
+					d.dir = "up"
+	# el dispensario de cada club: su cuarto, con la barra y el encargado (la puerta, en PUERTAS_INT)
+	for k in DISP_CLUB:
+		if MAPS.has("club-" + String(k)):
+			MAPS["disp-" + String(k)] = mapa_disp(k)
+	# el club premium: el ascensor en su pared y el reservado, en el primer piso
+	var pk: String = "club-" + PREM
+	if MAPS.has(pk):
+		var ce: Dictionary = MAPS[pk]
+		if int(PREM_ASC.y) < int(ce.h) and int(PREM_ASC.x) < int(ce.w) and ce.o[PREM_ASC.y][PREM_ASC.x] == null:
+			ce.o[PREM_ASC.y][PREM_ASC.x] = "ascensorP"   # i18n-no
+		var vip := mapa_vip(PREM)
+		MAPS[pk + "-2"] = vip
+		ce._sube = {"to": pk + "-2", "x": VIP_ASC.x, "y": VIP_ASC.y + 1, "dir": "down"}
+		vip._baja = {"to": pk, "x": PREM_ASC.x, "y": PREM_ASC.y + 1, "dir": "down"}
+
 func montar_club(mapa: String) -> void:
+	montar_accesos()
+	if mapa.begins_with("portal-") or mapa.begins_with("rec-"):
+		return
 	if mapa == "club-muelle":   # el diseño de KAIA (S.mar.kd): suelo, paredes y muebles del estilo elegido
 		var mk: Dictionary = MAPS[mapa]
 		if _kaia0 == null:
@@ -2277,7 +2492,7 @@ func montar_club(mapa: String) -> void:
 					m.o[y][x] = null
 		if Datos.CAL and S != null and S.get("aso") is Dictionary and S.aso.get("pres") and puertas_int(mapa).is_empty():
 			for q in [[9, 2], [12, 2], [13, 2], [11, 2]]:
-				if m.o[q[1]][q[0]] == null and m.o[q[1] + 1][q[0]] == null:
+				if q[0] < int(m.w) and m.o[q[1]][q[0]] == null and m.o[q[1] + 1][q[0]] == null:
 					m.o[q[1]][q[0]] = "almC"   # i18n-no
 					break
 	if mapa.begins_with("club-") and puertas_int(mapa).size():   # (lo pidió el usuario): el almacén del dispensario, por su puerta (alm-<club>)

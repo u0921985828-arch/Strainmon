@@ -53,8 +53,8 @@ func _corre() -> void:
 		quien["pres_%s@club-%s" % [k, k]] = J.mujer_nombre(D.PRESI[k].n)
 	for k in D.SOCIO.n:
 		quien["socio@club-" + k] = J.mujer_nombre(D.SOCIO.n[k])
-	for k in D.CLUBS:
-		quien["club_%s@club-%s" % [k, k]] = D.GENERO.enc.has(k)
+	for k in D.CLUBS:   # el encargado del club vive en su dispensario (disp-<k>), no en la sala
+		quien["club_%s@disp-%s" % [k, k]] = D.GENERO.enc.has(k)
 	quien["arantxa@conce"] = true
 	quien["conce2@conce"] = false
 	var vistos := 0

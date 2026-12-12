@@ -198,7 +198,7 @@ func _corre() -> void:
 		chk(J.obra_ya(k), "la obra %s, terminada" % k)
 	chk(fach.call("marinera5") == "club-kaia" and fach.call("marinera6") == "marinera6" and fach.call("marinera3") == "marinera3", "las casas reformadas; la blanca, KAIA")
 	var dk = mu.doors.get("10,6")
-	chk(dk is Dictionary and dk.to == "club-muelle" and dk.gate == "club:muelle" and not J.tile_solid(mu, 10, 6), "la puerta de KAIA")
+	chk(dk is Dictionary and dk.to == "portal-muelle" and dk.gate == "club:muelle" and not J.tile_solid(mu, 10, 6), "la puerta de KAIA, a su portal")
 	# 4 · los alquileres, cada semana
 	b0 = S.banco
 	S.day = int(S.mar.alq)
@@ -217,9 +217,15 @@ func _corre() -> void:
 	# 7 · KAIA por dentro: sin carné, la encargada y el dispensario
 	J.P.x = 10
 	J.P.y = 7
-	chk(pisa_puerta(10, 6, 10, 7) and S.map == "club-muelle", "se entra a KAIA sin carné: %s" % S.map)
-	chk(J.ents.any(func(x): return x.get("id") == "club_muelle"), "la encargada de KAIA")
+	chk(pisa_puerta(10, 6, 10, 7) and S.map == "portal-muelle", "se entra a KAIA sin carné: %s" % S.map)
+	corre(func(): await J.obj_local(J.portal_geo("muelle").timbre.x, J.portal_geo("muelle").timbre.y + 1, "cartel"))
+	chk(S.map == "rec-muelle", "el timbre, a la recepción de KAIA: %s" % S.map)
+	corre(func(): await J.obj_local(J.rec_geo("muelle").puerta.x, J.rec_geo("muelle").puerta.y + 1, "puertaI"))
+	chk(S.map == "club-muelle", "de la recepción, a la sala: %s" % S.map)
 	await foto(dir, "kaia")
+	J.enter_map("disp-muelle", 3, 2, "up")   # la barra y la encargada, en su cuarto (lo pidió el usuario)
+	J.build_ents()
+	chk(S.map == "disp-muelle" and J.ents.any(func(x): return x.get("id") == "club_muelle"), "la encargada de KAIA, en el dispensario")
 	var m0: float = S.money
 	QUIERO = ["El dispensario", lote(), "100 g"]
 	corre(func(): await J.talk_club("muelle"))

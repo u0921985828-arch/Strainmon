@@ -116,7 +116,7 @@ func _corre() -> void:
 	chk(hay_placa, "el texto de la placa salió")
 	chk(hay_delroy, "la frase de Delroy salió")
 	# 5 · la escena, aislada, en otro mapa no toca nada (no monta a Delroy donde no va)
-	J.enter_map("club-rv", 8, 6, "up")
+	J.enter_map("club-rv", 11, 6, "up")
 	chk(corre(func(): await J.escena_placa()), "escena_placa se ejecuta sin bloquearse")
 	chk(ent("escena_delroy").is_empty(), "fuera del cuarto, escena_placa no monta a nadie")
 	chk(J.CAM_FOCO == null, "fuera del cuarto, la cámara sigue al jugador")

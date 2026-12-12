@@ -123,7 +123,9 @@ func shop(T: Dictionary = {}) -> void:
 	while true:
 		var list := []
 		var fuente: Array = D[T.lista].items if T.has("lista") else D.SHOP
-		if Datos.CAL and not T.has("lista"):   # 1.47 (lo pidió el usuario): las pipas y demás, en el grow, en sus vitrinas
+		if T.get("para"):   # el armario de parafernalia de los clubs (lo pidió el usuario): solo eso
+			fuente = D.PARAFERNALIA
+		elif Datos.CAL and not T.has("lista"):   # 1.47 (lo pidió el usuario): las pipas y demás, en el grow, en sus vitrinas
 			fuente = fuente + D.PARAFERNALIA
 		if Datos.CAL and T.get("lista") == "ESTANCO" and D.has("ESTANCO_MAS"):   # MAESTRO [7]: más surtido
 			fuente = fuente + D.ESTANCO_MAS
@@ -158,7 +160,7 @@ func shop(T: Dictionary = {}) -> void:
 			items.append({"label": it.lbl, "right": Datos.eur(it.eur) if it.get("rev") else Datos.eur(precio_t(T, it)) + ("/u" if it.get("sid") else ""), "sw": D.STRAINS[it.sid].c if it.get("sid") else null, "ic": ic,
 				"desc": strain_line(it.sid) if it.get("sid") else (I18n.v(String(it.get("desc", ""))) + ("" if mk == "" else T(" Marca: {m}.", {"m": mk})))})
 		items.append({"label": K("Salir"), "desc": K("Volver al mostrador.")})
-		i = await menu(items, {"cls": "full", "title": T.t, "title2": I18n.T("Tienes {e}", {"e": Datos.eur(S.money)}), "desc": true, "initial": clampi(i, 0, items.size() - 1)})
+		i = await menu(items, {"cls": "full", "title": T.get("t", ""), "title2": I18n.T("Tienes {e}", {"e": Datos.eur(S.money)}), "desc": true, "initial": clampi(i, 0, items.size() - 1)})
 		if i >= 0 and i < filas.size():
 			F = filas[i].f
 			i = 0

@@ -121,10 +121,13 @@ func _corre() -> void:
 		J.set_process(false)
 	var D: Dictionary = J.D
 	# 0 · los datos: cada puerta lleva a un sitio con otra puerta que vuelve a la casilla de delante
+	J.montar_accesos()   # los cuartos del dispensario, los portales y los reservados se montan al andar (calle.gd)
 	for mk in D.PUERTAS_INT:
 		chk(J.MAPS.has(mk), "mapa %s" % mk)
 		for p in D.PUERTAS_INT[mk]:
 			chk(J.MAPS.has(p.to), "%s → %s" % [mk, p.to])
+			if not J.MAPS.has(p.to):
+				continue
 			var vuelta: Array = D.PUERTAS_INT.get(p.to, []).filter(func(q): return q.to == mk and int(q.tx) == int(p.x) and int(q.ty) == int(p.y) + 1)
 			# o una salida por abajo, como la trampilla del camarote (el secadero de la nave: el mismo mapa)
 			vuelta += J.MAPS[p.to].exits.values().filter(func(q): return q.to == mk and int(q.x) == int(p.x) and int(q.y) == int(p.y) + 1)

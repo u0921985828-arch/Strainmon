@@ -612,6 +612,21 @@ func carne_club(k: String) -> bool:
 	await got(T("el carné de {c}", {"c": C.n}))
 	return true
 
+# el camarero de la recepción (lo pidió el usuario: «entras a otra sala donde ya hay una ventanilla, ya hablas con el
+# encargado, camarero que haya en ese momento y ya puedes entrar»): con el carné pasa; sin él, lo vende
+func talk_vent(k: String) -> void:
+	var C: Dictionary = D.CLUBS.get(k, {})
+	if C.is_empty():
+		return
+	var N: String = K("la camarera") if String(D.GENERO.enc.get(k, "")) == "la encargada" else K("el camarero")
+	if S.clubs.get(k) or C.get("tuyo"):
+		await say(K("Todo en orden. La sala, al fondo."), N)
+		return
+	if await carne_club(k):
+		await say(K("Anotado en el libro. Pase, que la sala está al fondo."), N)
+	else:
+		await say(K("Sin carné no se pasa. Cuando lo quiera, aquí estoy."), N)
+
 # el encargado de cada club; 1.30: dentro, detrás de la vitrina del dispensario
 func talk_club(k: String):
 	var N: String = D.CLUBS[k].n

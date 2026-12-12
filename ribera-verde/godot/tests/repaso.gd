@@ -169,8 +169,9 @@ func _corre() -> void:
 		if String(d.id).begins_with("club_"):
 			hay = hay or d.id == "club_muelle"
 	chk(hay, "no hay club_muelle en NPCS")
-	if J.MAPS.has("club-muelle"):
-		entra("club-muelle")
+	if J.MAPS.has("disp-muelle"):   # la encargada, detrás de la barra del dispensario (lo pidió el usuario)
+		J.enter_map("disp-muelle", 3, 2, "up")
+		J.build_ents()
 		for en in J.ents:
 			if en.id == "club_muelle":
 				LOG.clear()
@@ -182,7 +183,7 @@ func _corre() -> void:
 	S.aso = J.aso()
 	S.aso.pres = false
 	entra("club-rv")
-	var pu: Array = J.puertas_int("club-rv").filter(func(q): return String(q.get("to", "")) != "banco-rv")   # la del cuarto de atrás, en tests/banco_tia.gd
+	var pu: Array = J.puertas_int("club-rv").filter(func(q): return String(q.get("to", "")) == "alm-rv")   # la del cuarto de atrás, en tests/banco_tia.gd; la del dispensario, en tests/clubes_acceso.gd
 	chk(pu.size() == 1 and J.MAPS["club-rv"].o[1][int(pu[0].x)] == "puertaI", "club-rv: sin la puerta del almacén")
 	chk(J.MAPS["club-rv"].o[2][int(pu[0].x)] == null, "club-rv: algo delante de la puerta")
 	var t4 := await a_en("club-rv", int(pu[0].x), 1)

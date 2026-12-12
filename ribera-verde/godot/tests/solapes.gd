@@ -58,6 +58,7 @@ func _corre() -> void:
 		J.S.mar = {}
 	if J.S.get("aso") is Dictionary and J.S.aso.get("al") is Dictionary and not J.S.aso.al.has("buds"):
 		J.S.aso.erase("al")   # el almacén del club de la partida vieja, de antes de la 1.45
+	J.montar_accesos()   # los cuartos del dispensario de los clubs (disp-<club>), que se montan al entrar en uno
 	var lista: bool = "--lista" in OS.get_cmdline_user_args()
 	var solo := ""
 	for a in OS.get_cmdline_user_args():

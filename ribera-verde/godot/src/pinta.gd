@@ -944,7 +944,7 @@ func _luz_local():
 	if J.S.map == "nave":
 		return _luz_nave()
 	if J.S.map.begins_with("club-"):   # 1.34: cada club, con la lámpara sobre su billar
-		return J.luz_club(J.S.map.substr(5))   # 1.37: la de la asociación, sobre el billar donde esté
+		return J.luz_club(String(J.S.map.substr(5)).trim_suffix("-2"))   # 1.37: la de la asociación, sobre el billar donde esté; 1.59: el reservado del club premium
 	if Datos.CAL and J.S.map in ["disco", "disco-vip"]:   # 1.47: GAUA grande, los focos sobre la pista nueva (y, arriba, por el cristal)
 		return J.D.DISCO_CAL.luz
 	return J.D.LUZ_DISCO if J.S.map == "disco" else ((J.D.LUZ_BAJO_G if int(J.MAPS.setas.w) > 10 else J.D.LUZ_BAJO) if J.S.map == "setas" else (J.D.LUZ_BAJO if J.S.map == "sotano" else null))   # 1.34: el bajo, con su bombilla
@@ -1544,7 +1544,7 @@ static func tubos_huerta(H: Dictionary, HM: Dictionary, n_ibc: int) -> Dictionar
 const MANG_MARGEN := 10   # px de bancal a cada lado del ramal: dentro de la tierra que se ve (la hierba de la orilla tapa 6)
 
 # los de la pared, subidos a su altura (1.10, ALZA de 01b-arte.js: px)
-const ALZA := {"iwin": -13, "poster": -13, "shelfW": -16, "bottles": -13, "cuadro": -13, "cartel": -13, "tarros": -16, "pizarra": -13, "cartelC": -13, "tacos": -13, "neon": -13, "fotoMaite": -10, "extrN": -14, "extrG": -14, "filtroN": -12, "ctrlN": -12, "fotoK": -13, "ojoBuey": -13, "timon": -13, "red": -13, "diana": -13, "engranaje": -13, "neonH": -13, "copas": -16, "tuboS": -13, "botesW": -16, "neonG": -13, "btPlaca": -10}   # 1.30: los de los locales; 1.32: la foto de la tía (1.33: de 2 casillas, a -10); 1.33: el equipo de la nave en la pared; 1.34: lo de las paredes de los clubs, del bajo y de los grows
+const ALZA := {"iwin": -13, "poster": -10, "shelfW": -10, "bottles": -10, "cuadro": -10, "cartel": -10, "tarros": -10, "pizarra": -10, "cartelC": -10, "tacos": -10, "neon": -10, "fotoMaite": -10, "extrN": -14, "extrG": -14, "filtroN": -12, "ctrlN": -12, "fotoK": -10, "ojoBuey": -10, "timon": -10, "red": -10, "diana": -10, "engranaje": -10, "neonH": -10, "copas": -10, "tuboS": -13, "botesW": -10, "neonG": -10, "btPlaca": -10}   # (lo pidió el usuario: colgaban demasiado altas, pegadas al techo: la fila de la pared libre son los 5..20 y ahí se cuelgan)   # 1.30: los de los locales; 1.32: la foto de la tía (1.33: de 2 casillas, a -10); 1.33: el equipo de la nave en la pared; 1.34: lo de las paredes de los clubs, del bajo y de los grows
 
 # los muebles que dejan sombra en el suelo (1.10 P5, SOMBRA_OBJ de 01b-arte.js): 1 px a cada lado del dibujo en sus 2 últimas filas
 # y la fila de debajo, sin pisar el objeto de la casilla de al lado ni el de debajo; se pintan con todo el suelo ya puesto

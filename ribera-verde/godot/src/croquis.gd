@@ -132,10 +132,13 @@ const ZONA := {"town": "town", "alto": "town", "astilleros": "town", "home": "to
 	"comisaria": "town", "almacen": "town", "club-rv": "town", "puerto": "puerto", "club-puerto": "puerto",
 	"valdehierro": "valdehierro", "club-valde": "valdehierro", "nave": "valdehierro", "mendialde": "mendialde", "casa-ama": "mendialde",
 	"errotabarri": "errotabarri", "ibarbide": "ibarbide", "ensanche": "ibarbide", "callejon": "ibarbide", "growcity": "ibarbide",
-	"club-ibar": "ibarbide", "club-ens": "ibarbide", "disco": "ibarbide", "setas": "ibarbide",
+	"club-ibar": "ibarbide", "club-ens": "ibarbide", "club-ens-2": "ibarbide", "disco": "ibarbide", "setas": "ibarbide",
 	"disco-vip": "ibarbide", "est-rv": "town", "est-puerto": "puerto", "est-valde": "valdehierro", "est-mendi": "mendialde", "est-erro": "errotabarri", "est-ibar": "ibarbide",   # 1.47
 	"pasillo": "town", "sotano": "town", "cuarto-t": "valdehierro", "nave-d": "valdehierro", "nave-h": "valdehierro", "nave-s": "valdehierro", "muelle": "puerto", "franco": "puerto", "alm-rv": "alto", "banco-rv": "alto", "alm-muelle": "puerto",   # 1.51; el almacén del dispensario
 	"metropoli": "metropoli", "vip-zen": "metropoli", "vip-ila": "metropoli",
+	"portal-rv": "town", "rec-rv": "town", "portal-puerto": "puerto", "rec-puerto": "puerto",   # (lo pidió el usuario): el portal y la recepción de cada club
+	"portal-valde": "valdehierro", "rec-valde": "valdehierro", "portal-ibar": "ibarbide", "rec-ibar": "ibarbide",
+	"portal-ens": "ibarbide", "rec-ens": "ibarbide", "portal-muelle": "puerto", "rec-muelle": "puerto",
 	"zorroza": "town", "lapunta": "town", "abando": "town", "casco": "town",   # Bilbao: sin chincheta propia, junto a Ribera Verde
 	"comarcal": "mendialde", "refugio": "mendialde", "carr-costa": "puerto", "carr-valle": "valdehierro", "carr-monte": "mendialde",   # las carreteras: el pueblo más cerca
 	"carr-general": "ibarbide", "carr-molino": "errotabarri", "carr-acantilado": "puerto", "carr-ribera": "errotabarri"}   # MAESTRO [9]: la ciudad no sale en el croquis (la chincheta, en Ibarbide)

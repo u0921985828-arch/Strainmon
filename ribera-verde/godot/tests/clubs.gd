@@ -100,10 +100,12 @@ func _corre() -> void:
 	var md: Dictionary = J.metro_d()
 	for k in MT.vip:
 		md.vip[k] = {"d": S.day, "mj": 0, "tot": 0, "ay": 0}
-	# 1 · todos los clubs: la vitrina, su encargado detrás y se le habla desde delante
+	# 1 · todos los clubs: la vitrina, su encargado detrás y se le habla desde delante; en rv, la barra y el encargado, en su
+	# cuarto (disp-rv, lo pidió el usuario: «la barra y el encargado en su cuarto»)
+	J.montar_accesos()
 	var mapas := []
 	for k in D.CLUBS:
-		mapas.append(["club-" + k, "club_" + k])
+		mapas.append(["disp-" + k, "club_" + k])
 	for k in MT.vip:
 		mapas.append([MT.vip[k].map, "m9_disp_" + k])
 	for par in mapas:
@@ -111,8 +113,14 @@ func _corre() -> void:
 		if not J.MAPS.has(mp):
 			chk(false, "falta el mapa %s" % mp)
 			continue
-		var ex: String = J.MAPS[mp].exits.keys()[0]
-		J.enter_map(mp, int(ex.get_slice(",", 0)), int(ex.get_slice(",", 1)) - 1, "up")
+		var exs: Array = J.MAPS[mp].exits.keys()
+		if exs.is_empty() and D.PUERTAS_INT.has(mp):   # el cuarto del dispensario: delante de su puerta, dentro
+			var e0: Dictionary = D.PUERTAS_INT[mp][0]
+			J.enter_map(mp, int(e0.x), int(e0.y) + 1, "up")
+		elif exs.is_empty():
+			J.enter_map(mp, 3, 2, "up")
+		else:
+			J.enter_map(mp, int(String(exs[0]).get_slice(",", 0)), int(String(exs[0]).get_slice(",", 1)) - 1, "up")
 		J.build_ents()
 		var m: Dictionary = J.MAPS[mp]
 		var vit := []
@@ -131,19 +139,30 @@ func _corre() -> void:
 		var vis := alcanza(m, int(J.P.x), int(J.P.y))
 		chk(vis.has(ep + Vector2i(0, 2)), "%s: se llega delante de la vitrina" % mp)
 		chk(D.ESTILO_OBJ.has("vitrina") or true, "")
-		for o in ["tarros", "pizarra", "cartelC"]:
+		for o in ["tarros", "pizarra"]:
 			var hay := false
 			for fila in m.o:
 				if o in fila:
 					hay = true
 			chk(hay, "%s: con %s" % [mp, o])
-	# 2 · A en la vitrina de un club de la comarca: el encargado (carné o lo de siempre)
-	J.enter_map("club-ibar", 7, 7, "up")
+		var sala: String = "club-" + mp.substr(5) if mp.begins_with("disp-") else mp
+		var hay_c := false
+		var sin_barra := true
+		for fila in J.MAPS[sala].o:
+			if "cartelC" in fila:
+				hay_c = true
+			if "vitrina" in fila:
+				sin_barra = false
+		chk(hay_c, "%s: con las normas" % sala)
+		if sala != mp:
+			chk(sin_barra, "%s: la barra ya no está en la sala, se ha ido al cuarto" % sala)
+	# 2 · A en la barra del dispensario de un club de la comarca: el encargado (carné o lo de siempre)
+	J.enter_map("disp-ibar", 3, 2, "up")
 	J.build_ents()
 	MENUS = []
 	LOG = []
 	QUIERO = ["Nada", "Nada"]
-	chk(corre(func(): await J.obj_local(1, 3, "vitrina")), "vitrina del club bloqueada")
+	chk(corre(func(): await J.obj_local(4, 3, "vitrina")), "la barra del dispensario, bloqueada")
 	chk(MENUS.size() > 0 or LOG.size() > 0, "la vitrina del club abre el dispensario: %s %s" % [MENUS, LOG])
 	chk(not LOG.has("La vitrina del dispensario: tarros con muestras y una báscula de precisión."), "la vitrina ya no es solo un texto")
 	# 3 · la asociación de presidente: la vitrina y el encargado, tu dispensario (no te compran a ti)
@@ -151,14 +170,14 @@ func _corre() -> void:
 	A.pres = true
 	A.lote = null
 	S.erase("staff")
-	J.enter_map("club-rv", 7, 7, "up")
+	J.enter_map("disp-rv", 5, 4, "up")
 	J.build_ents()
 	S.buds = {}
 	S.rosin = {}
 	MENUS = []
 	LOG = []
 	QUIERO = ["El dispensario"]
-	chk(corre(func(): await J.obj_local(1, 3, "vitrina")), "vitrina de la asociación bloqueada")
+	chk(corre(func(): await J.obj_local(5, 3, "vitrina")), "la barra del dispensario, bloqueada")
 	var lg := " ".join(LOG)
 	chk(lg.contains("Déjame") and not lg.contains("¿Qué te trae?"), "de presidente, tu dispensario: %s" % [LOG])
 	LOG = []

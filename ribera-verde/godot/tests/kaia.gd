@@ -104,7 +104,7 @@ func _corre() -> void:
 		S.mar.oba[O.k] = int(S.day)
 	S.mar.alq = int(S.day) + 7
 	chk(J.obra_ya("club"), "KAIA, abierto")
-	J.enter_map("club-muelle", 8, 9, "up")
+	J.enter_map("club-muelle", 6, 8, "up")
 	J.build_ents()
 	J.mode = "world"
 	chk(S.map == "club-muelle", "dentro de KAIA")

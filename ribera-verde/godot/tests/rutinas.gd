@@ -282,7 +282,7 @@ func _corre() -> void:
 		var lib := []
 		for kk in al:
 			var pp: PackedStringArray = String(kk).split(",")
-			if lib.is_empty() and absi(int(pp[0]) - sof[0]) + absi(int(pp[1]) - sof[1]) > 3:
+			if lib.is_empty() and absi(int(pp[0]) - sof[0]) + absi(int(pp[1]) - sof[1]) in [2, 3]:   # un sitio libre cerca: el suyo y el de otro sofá del mismo tipo no valen
 				lib = [int(pp[0]), int(pp[1])]
 		M2.o[sof[1]][sof[0]] = null
 		M2.o[lib[1]][lib[0]] = "sofaF2"

@@ -712,13 +712,8 @@ func entra_local(d: Dictionary):
 			atras_puerta()
 			await say(K("Una puerta sin rótulo, con un timbre. No abre nadie."))
 			return
-		if not S.clubs.get(k) and not D.CLUBS[k].get("tuyo"):
-			atras_puerta()
-			if not await carne_club(k):
-				return
-		if k == "rv":   # 1.32: la asociación
-			await entra_aso(d)
-			return
+		# (lo pidió el usuario): la puerta de la calle lleva al portal del club; el carné se pide en la ventanilla de la
+		# recepción (talk_vent), y de ahí se pasa a la sala
 	elif t == "nave":
 		if S.get("nave") == null:
 			atras_puerta()
@@ -833,6 +828,8 @@ func atras_puerta() -> void:
 func obj_local(x: int, y: int, o) -> bool:
 	if o == null:
 		return false
+	if Datos.CAL and (S.map.begins_with("portal-") or S.map.begins_with("rec-") or S.map.begins_with("club-ens") or S.map.begins_with("disp-")) and await _ol_acceso_club(o):
+		return true
 	if await _ol_pre(x, o):   # R53 (0.78): obj_local era una cadena de 308 líneas con un if por mapa; cada mapa, en su función
 		return true
 	if await _ol_discovip(o):
@@ -864,6 +861,67 @@ func obj_local(x: int, y: int, o) -> bool:
 	if await _ol_conce(o):
 		return true
 	if await _ol_disco(o):
+		return true
+	return false
+
+# (lo pidió el usuario: «desde ese portal tienes un timbre, que entras a otra sala donde ya hay una ventanilla, ya hablas con
+# el encargado, camarero que haya en ese momento y ya puedes entrar»): el portal y la recepción de cada club
+func _ol_acceso_club(o) -> bool:
+	var mp: String = S.map
+	var pk: bool = mp.begins_with("portal-")
+	var rk: bool = mp.begins_with("rec-")
+	var ck: bool = mp.begins_with("club-")
+	var dk: bool = mp.begins_with("disp-")   # el cuarto del dispensario: la barra y el encargado, dentro
+	var k: String = mp.substr(7) if pk else (mp.substr(4) if rk else mp.substr(5))
+	if ck:
+		k = k.trim_suffix("-2")
+	var C: Dictionary = D.CLUBS.get(k, {})
+	if C.is_empty() or not MAPS.has(mp) or (ck and k != PREM):
+		return false
+	if ck and o == "ascensorP":   # el ascensor del club premium (lo pidió el usuario: «uno con dos pisos y ascensor»)
+		sfx("door")
+		if mp == "club-" + PREM:
+			await say(T("El ascensor de {n}. Arriba, el reservado.", {"n": C.n}))
+			await warp(MAPS[mp]._sube)
+		else:
+			await say(K("El ascensor, para abajo: la sala."))
+			await warp(MAPS[mp]._baja)
+		return true
+	if ck:
+		return false
+	var L: Dictionary = MAPS[mp]
+	if o == "cartel" and pk:   # i18n-no   # el timbre, en la placa del club
+		sfx("door")
+		await say(T("La placa de {n}, con el timbre. Suena al otro lado y, detrás del cristal, se mueve una sombra.", {"n": C.n}))
+		await warp(L._rec)
+		return true
+	if o == "puertaI" and pk:   # i18n-no
+		await say(K("La puerta de dentro, cerrada: primero, el timbre."))
+		return true
+	if o == "vitrina" and dk:   # i18n-no   # la barra del dispensario: el encargado, detrás
+		if k == "muelle" and C.get("tuyo", false) and S.get("mar") is Dictionary:   # KAIA, tu club: el dispensario lo llenas tú
+			await dispensario_kaia(String(C.n))
+		else:
+			await talk_club(k)
+		return true
+	if o == "vitrina" and not pk:
+		await talk_vent(k)
+		return true
+	if o == "puertaI" and not pk:   # i18n-no   # la puerta de la sala
+		if not S.clubs.get(k) and not C.get("tuyo"):
+			await say(K("El camarero te para desde la ventanilla: sin carné, no se pasa."))
+			await talk_vent(k)
+			return true
+		if k == "rv":
+			await entra_aso(L._club)   # la asociación: la visita y Delroy, al entrar
+		else:
+			await warp(L._club)
+		return true
+	if o == "cartelC":
+		await say(T("NORMAS DE {n}\nSolo socios mayores de edad, con el carné a la vista. Lo que se retira, se consume dentro.", {"n": C.n}))
+		return true
+	if o == "plantDeco":
+		await say(K("Una kentia en una maceta de barro."))
 		return true
 	return false
 
@@ -1083,6 +1141,82 @@ func _ol_shop(o) -> bool:
 	await say(txt)
 	return true
 
+# la vida del club (lo pidió el usuario: «que haya alguna prensa más allá de la venta de hierba, que haya otro tipo de
+# actividades… igual algún día hay una actividad, talleres»): la pizarra de cada club lleva su prensa y la agenda de la
+# semana, y un día a la semana hay taller: se paga la cuota y sales con la confianza del encargado.
+const CLUB_ACT := {
+	"rv": {"d": 0, "n": "Taller de esquejes", "p": 10, "t": "Cortar esquejes con la madre delante, las tijeras limpias y el taco de turba preparado."},   # i18n-no
+	"ibar": {"d": 2, "n": "Charla de cultivo", "p": 5, "t": "Luz, aire y riego: lo que se aprende en una hora y se nota en el armario."},   # i18n-no
+	"puerto": {"d": 1, "n": "Cata guiada", "p": 8, "t": "Tres variedades del club, una detrás de otra, con la báscula delante."},   # i18n-no
+	"valde": {"d": 3, "n": "Taller de extracción", "p": 15, "t": "El hielo, el tamiz y la prensa: lo que sale y lo que se pierde."},   # i18n-no
+	"ens": {"d": 4, "n": "Feria de semillas", "p": 12, "t": "Los socios cambian semillas y cada uno cuenta de dónde viene la suya."},   # i18n-no
+	"muelle": {"d": 5, "n": "Noche de pinchada", "p": 6, "t": "Un socio pincha vinilos y el club se llena hasta la barra."},   # i18n-no
+}
+const PRENSA_CLUB := {
+	"rv": "LA VOZ DEL BARRIO\n«Las asociaciones piden una ley clara: cultivo compartido, dispensario para socios y nada de venta en la calle.»\nEn la contra: la feria de semillas del barrio y el cartel de la romería.",   # i18n-no
+	"ibar": "EL TXOKO\n«El club de la Kale Zaharra abre el taller de esquejes a los socios nuevos.»\nEn la contra: los bares del Casco Viejo y la queja por el ruido de la plaza.",   # i18n-no
+	"puerto": "LA RÍA\n«El puerto quiere volver a llenar los pantalanes: cuatro barcos más este año.»\nEn la contra: la conservera y el precio del bonito.",   # i18n-no
+	"valde": "LA FUNDICIÓN\n«Los talleres del valle buscan aprendices y el club abre el suyo por las tardes.»\nEn la contra: el horno que ya no encienden.",   # i18n-no
+	"ens": "EL ENSANCHE\n«El club de la Gran Vía abre el reservado del primer piso y estrena ascensor.»\nEn la contra: la Copa de otoño y las obras de la plaza.",   # i18n-no
+	"muelle": "KAIA AL DÍA\n«El club del muelle ya tiene licencia y dispensario para socios.»\nEn la contra: la patrullera y el pedido de la semana.",   # i18n-no
+}
+
+func _act_hoy(k: String) -> bool:
+	return S.get("act") is Dictionary and int(S.act.get(k, -1)) == int(S.day)
+
+# la pizarra: la prensa del club y la agenda de los talleres de la semana
+func tablon_club(k: String) -> void:
+	var C: Dictionary = D.CLUBS[k]
+	var A: Dictionary = CLUB_ACT.get(k, CLUB_ACT["rv"])
+	var hoy: int = int(Datos.fecha(int(S.day)).s) if Datos.CAL else int(S.day) % 7
+	var es_hoy: bool = hoy == int(A.d)
+	var ops := [K("La prensa del club"), K("La agenda de la semana")]
+	var mk: Dictionary = MAPS.get("club-" + k, {})
+	var sin_armario := true
+	for yy in int(mk.get("h", 0)):
+		if (mk.o[yy] as Array).has("vitrinaP"):
+			sin_armario = false
+	if sin_armario:   # rv, sin pared para el armario: se pide desde la pizarra
+		ops.insert(1, K("El armario de parafernalia"))
+	if es_hoy and not _act_hoy(k):
+		ops.append(T("Apuntarme a «{n}» ({e})", {"n": A.n, "e": Datos.eur(int(A.p))}))
+	elif es_hoy:
+		ops.append(K("Hoy ya me he apuntado"))
+	ops.append(K("Nada"))
+	var cab: String = T("HOY, {n}\n{t}", {"n": String(A.n).to_upper(), "t": A.t}) if es_hoy else T("La pizarra de {n}: la prensa y los talleres de la semana.", {"n": C.n})
+	var oi: int = await ask(cab, ops)
+	var op: String = ops[oi]
+	if op == "El armario de parafernalia":
+		await armario_club(k)
+	elif op == "La prensa del club":
+		var p = PRENSA_CLUB.get(k, "")
+		await say(p if p is String else K("El periódico del barrio, con la página del club doblada."))
+	elif op.begins_with("Apuntarme"):
+		if float(S.money) < float(A.p):
+			await say(K("La cuota del taller no te llega."))
+			return
+		S.money = float(S.money) - float(A.p)
+		if not (S.get("act") is Dictionary):
+			S.act = {}
+		S.act[k] = int(S.day)
+		S.rel[k] = clampi(rel(k) + 1, 0, int(D.REL.max))
+		S.heat = maxf(0.0, float(S.heat) - 1.0)
+		await say(T("{t} Sales con la mano más suelta y con la confianza de {n}.", {"t": A.t, "n": C.n}))
+	elif op == "La agenda de la semana":
+		var L := []
+		for kk in ["rv", "puerto", "ibar", "valde", "ens", "muelle"]:
+			var A2: Dictionary = CLUB_ACT[kk]
+			var C2: Dictionary = D.CLUBS[kk]
+			L.append(T("· {d}: {a} · {c}", {"d": Datos.DIA_SEM[int(A2.d)], "a": A2.n, "c": C2.n}))
+		await say(K("LA AGENDA DE LOS CLUBS\n") + "\n".join(L))
+
+# el armario de parafernalia, en la pared de todos los clubs (lo pidió el usuario): se compra ahí mismo
+func armario_club(k: String) -> void:
+	var C: Dictionary = D.CLUBS[k]
+	var N: String = C.n if S.clubs.get(k) or C.get("tuyo") else K("el encargado")
+	await say(K("El armario de parafernalia: grinders, pipas, el bong y el vaporizador, cada uno con su precio."), N)
+	await shop({"N": "", "t": K("PARAFERNALIA"), "f": 1.0, "ch": 0, "para": true})
+
 # club: lo suyo de obj_local (R53)
 func _ol_club(o) -> bool:
 	var txt := ""
@@ -1100,11 +1234,15 @@ func _ol_club(o) -> bool:
 		if o == "vitrina" and Datos.CAL:   # la vitrina es el dispensario (lo pidió el usuario): el tuyo de presidente, o el del encargado
 			await talk_club(k)
 			return true
+		if o in ["vitrinaP", "vitrinaP2"]:   # i18n-no   # el armario de parafernalia de todos los clubs (lo pidió el usuario)
+			await armario_club(k)
+			return true
+		if o == "pizarra":   # la prensa del club y la agenda de los talleres (lo pidió el usuario)
+			await tablon_club(k)
+			return true
 		match o:
 			"tarros":
 				txt = K("Tarros de cristal con la etiqueta de cada variedad que ha pasado por el club.")
-			"pizarra":
-				txt = T("En la pizarra, a tiza: «Hoy, {n}».", {"n": strain(C.sid[int(S.day) % C.sid.size()]).n})
 			"cartelC":
 				txt = T("NORMAS DE {n}\nSolo socios mayores de edad, con el carné a la vista. Lo que se retira, se consume dentro.", {"n": C.n})
 			"tacos":
@@ -1507,13 +1645,20 @@ func talk_billar(k: String):
 	var B: Dictionary = D.BILLAR
 	var nb: String = B.n[k]
 	var N := nb.to_upper()
+	var P: Dictionary = B.get("per", {}).get(k, {})   # su carácter y sus frases (BILLAR.per)
 	var Db = S.billar.get(k)
-	if not (Db is Dictionary and Db.d == S.day):
-		Db = {"d": S.day, "n": 0}
+	if not (Db is Dictionary):
+		Db = {"d": S.day, "n": 0, "g": 0, "p": 0}
 		S.billar[k] = Db
+	elif int(Db.get("d", 0)) != S.day:   # el día cambia: las partidas de hoy a cero, la cuenta con él se queda
+		Db.d = S.day
+		Db.n = 0
+		Db.erase("premio")
 	if Db.n >= B.dia:
 		await say(K("Por hoy ya está bien. Mañana te doy la revancha."), N)
 		return
+	if P.has("sal"):   # cada uno saluda a su manera
+		await say(K(String(P.sal)), N)
 	var ops: Array = [K("Una partida")] if Datos.PLAY else B.apuestas.map(func(e): return T("A {e}", {"e": Datos.eur(e)}))   # Google Play: sin apuestas
 	ops.append(K("Nada"))
 	var pre: String
@@ -1521,6 +1666,9 @@ func talk_billar(k: String):
 		pre = I18n.K("¿Una a la bola 8? Mesa abierta: la primera que metas tras el saque te da lisas o rayadas, y la negra al final. Quien la meta, gana.") if Datos.PLAY else I18n.K("¿Una a la bola 8? Mesa abierta: la primera que metas tras el saque te da lisas o rayadas, y la negra al final. Quien la meta se lleva la apuesta.")
 	else:
 		pre = T("¿Una a la bola 8? {n} lisas para ti, {n} rayadas para mí y la negra al final: quien la meta, gana.", {"n": int(B.bolas)}) if Datos.PLAY else T("¿Una a la bola 8? {n} lisas para ti, {n} rayadas para mí y la negra al final: quien la meta se lleva la apuesta.", {"n": int(B.bolas)})
+	var prop := billar_propuesta(k)   # lo que propone él, según cómo te va con él y lo que llevas encima
+	if prop > 0 and not Datos.PLAY:
+		pre += " " + T("Hoy juego a {e}.", {"e": Datos.eur(prop)})
 	var e := 0
 	var apu := {}
 	if Datos.CAL and not Datos.PLAY:   # apuestas grandes, o su premio contra tu dinero o tus semillas
@@ -1646,9 +1794,11 @@ func talk_billar(k: String):
 		else:
 			billar_cobra(pr)
 			Db.premio = true
+		Db.g = int(Db.get("g", 0)) + 1
 		confia(k, 1)
 		sfx("coin")
 	elif fin == "el":
+		Db.p = int(Db.get("p", 0)) + 1
 		S.money -= e
 		if sem != "":
 			S.seeds[sem] = int(S.seeds[sem]) - int(B.cal.pone)
@@ -1657,6 +1807,10 @@ func talk_billar(k: String):
 		sfx("bad")
 	advance_time(int(B.min))
 	update_hud()
+	if fin == "yo" and P.has("pierde"):   # lo que dice él al perder o al ganar
+		await say(K(String(P.pierde)), N)
+	elif fin == "el" and P.has("gana"):
+		await say(K(String(P.gana)), N)
 	if Datos.PLAY:
 		await say(I18n.T("Ganas tú. {nb}: «La próxima, la revancha».", {"nb": nb}) if fin == "yo" else I18n.T("Gana {nb}.", {"nb": nb}) if fin == "el" else I18n.K("Se hace tarde y lo dejáis en tablas."))
 	elif fin == "yo" and not pr.is_empty():
@@ -1669,6 +1823,21 @@ func talk_billar(k: String):
 		await say(I18n.T("Gana {nb}. Le pagas {e}.", {"nb": nb, "e": Datos.eur(e)}))
 	else:
 		await say(I18n.K("Se hace tarde y lo dejáis en tablas. Nadie paga."))
+	if fin == "el" and P.has("rev"):   # la revancha, dicha por él
+		await say(K(String(P.rev)), N)
+
+# lo que propone el rival: una de las apuestas de su club, más alta cuanto más le has ganado y más baja cuanto más te ha ganado
+# él, y nunca por encima de lo que llevas encima (BILLAR.cal.apuestas y tope)
+func billar_propuesta(k: String) -> int:
+	var BC: Dictionary = D.BILLAR.cal
+	var tope := int(BC.tope.get(k, 50))
+	var am: Array = BC.apuestas.filter(func(x): return int(x) <= tope and int(x) <= int(S.money))
+	if am.is_empty():
+		return 0
+	var Db = S.billar.get(k)
+	var g := int(Db.get("g", 0)) if Db is Dictionary else 0
+	var p := int(Db.get("p", 0)) if Db is Dictionary else 0
+	return int(am[clampi(1 + g - p, 0, am.size() - 1)])
 
 # lo que pone el rival hoy (lo pidió el usuario: «apostar cantidades más grandes o incluso semillas u objetos para cultivar
 # especiales»): semillas de receta o una garrafa de abono, por el día y el club (BILLAR.cal); se gana una vez al día
@@ -1703,7 +1872,11 @@ func billar_apuesta(k: String, Db: Dictionary, pre: String, N: String) -> Dictio
 		return {}
 	if c == 0:
 		var tope := int(BC.tope.get(k, 50))
-		var am: Array = BC.apuestas.filter(func(x): return int(x) <= tope)
+		var am: Array = BC.apuestas.filter(func(x): return int(x) <= tope and int(x) <= int(S.money))   # ni más de su tope ni más de lo que llevas
+		if am.is_empty():
+			sfx("bad")
+			await say(K("Sin dinero encima no se juega."), N)
+			return {}
 		var o2: Array = am.map(func(x): return T("A {e}", {"e": Datos.eur(int(x))}))
 		o2.append(K("Nada"))
 		var c2: int = await ask(T("¿Cuánto? Aquí se juega hasta {t}.", {"t": Datos.eur(tope)}), o2, N)

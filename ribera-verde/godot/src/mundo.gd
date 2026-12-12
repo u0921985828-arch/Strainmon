@@ -82,6 +82,8 @@ func relanzar() -> void:   # → juego.gd
 	pass
 func save():   # → juego.gd
 	return true
+func autoguarda() -> bool:   # → juego.gd (1.61: el día nuevo, guardado)
+	return false
 
 func is_free() -> bool:
 	return mode == "world" and lock == 0 and handlers.is_empty()
@@ -1415,7 +1417,12 @@ func montar_muelle(mapa: String) -> void:
 	if R.has("kaia") and obra_ya("club"):
 		var K: Dictionary = R.kaia
 		mu.g[int(K.door[1])][int(K.door[0])] = K.tile
-		mu.doors["%d,%d" % [int(K.door[0]), int(K.door[1])]] = {"to": "club-muelle", "x": 7, "y": 8, "dir": "up", "gate": "club:muelle"}
+		var kd := {"to": "club-muelle", "x": 7, "y": 8, "dir": "up", "gate": "club:muelle"}
+		if MAPS.has("portal-muelle"):   # (lo pidió el usuario): la puerta de KAIA, a su portal
+			kd.to = "portal-muelle"
+			kd.x = 2   # i18n-no   # la casilla de dentro del portal (PORTAL_ENTRA, calle.gd)
+			kd.y = 2
+		mu.doors["%d,%d" % [int(K.door[0]), int(K.door[1])]] = kd
 	var mar = S.get("mar")
 	for B in R.barcos:
 		if mar is Dictionary and B.k in mar.get("b", []):
@@ -1795,6 +1802,8 @@ func npc_talk(d: Dictionary) -> void:
 			await talk_begona()
 		"club_puerto", "club_valde", "club_ibar", "club_ens", "club_rv", "club_muelle":   # los clubs (1.15); la asociación (1.32); KAIA, la encargada (el repaso)
 			await talk_club(d.id.substr(5))
+		"por_puerto", "por_valde", "por_ibar", "por_ens", "por_rv":   # (lo pidió el usuario): el camarero de la recepción
+			await talk_vent(d.id.substr(4))
 		"delroy":
 			await talk_delroy()
 		# los locales (1.30, 11j-locales)
@@ -1898,6 +1907,17 @@ func build_ents() -> void:
 		ents.append(old["gorka"] if old.has("gorka") else mk_ent({"id": "gorka", "map": "franco", "x": int(Gk.x), "y": int(Gk.y), "look": Gk.look, "dir": "down", "wander": 0}))
 	for dd in metro_npcs(S.map):   # MAESTRO [9]: el concejal, las bandas y los encargados de los clubs VIP
 		ents.append(old[dd.id] if old.has(dd.id) else mk_ent(dd))
+	if Datos.CAL:   # (lo pidió el usuario): el camarero de la recepción de cada club, detrás de su ventanilla
+		for k in D.CLUBS:
+			if S.map != "rec-" + k:
+				continue
+			var cid: String = "por_" + String(k)
+			if old.has(cid):
+				ents.append(old[cid])
+			else:
+				var lk: String = "portera" if String(D.GENERO.enc.get(k, "")) == "la encargada" else "portero"
+				var pr: Vector2i = MAPS[S.map].get("_por", Vector2i(4, 2))
+				ents.append(mk_ent({"id": cid, "map": S.map, "x": pr.x, "y": pr.y, "look": lk, "dir": "down", "wander": 0}))
 	for dd in ciudad_npcs(S.map):   # Bilbao por dentro (ciudad.gd): la gente del teatro, las iglesias y el mercado, por su horario
 		ents.append(old[dd.id] if old.has(dd.id) else mk_ent(dd))
 	for c in S.clients:
@@ -2635,6 +2655,8 @@ func entra_local(_d):   # → venta.gd
 func advance_time(_mn: int) -> void:   # granja (1.47: fumar sentado)   → granja.gd
 	pass
 
+func talk_vent(_k: String) -> void:   # → movil.gd (el camarero de la recepción)
+	pass
 func obj_local(_x: int, _y: int, _o) -> bool:   # → venta.gd
 	return false
 
