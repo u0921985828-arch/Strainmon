@@ -100,6 +100,7 @@ func _corre() -> void:
 		await RenderingServer.frame_post_draw
 		var img := root.get_texture().get_image()
 		_mira_botones(p, img)
+		_mira_filas(p, img)
 		img.save_png(dir.path_join("ui-%d-%s-%s.png" % [n + 1, p, idioma]))
 		n += 1
 		J.queue_free()
@@ -145,7 +146,7 @@ func _mira_maquetado(p: String) -> void:
 			if not (fila is HBoxContainer):
 				continue
 			for n in fila.get_children():
-				if n is Label and String(n.text).strip_edges() != "" and String(n.text) != "▸" and n.size_flags_horizontal == Control.SIZE_EXPAND_FILL:
+				if n.has_meta("fila_txt") and String(n.get("txt")).strip_edges() != "" and n.size_flags_horizontal == Control.SIZE_EXPAND_FILL:
 					xs[roundi(n.get_global_rect().position.x)] = true
 					break
 		if xs.size() > 1:
@@ -155,18 +156,18 @@ func _mira_maquetado(p: String) -> void:
 		if not (n is HBoxContainer):
 			continue
 		var tx: TextureRect = null
-		var lb: Label = null
+		var lb: Control = null
 		for c2 in n.get_children():
 			if c2 is TextureRect and tx == null:
 				tx = c2
-			elif c2 is Label and lb == null and String(c2.text).strip_edges() != "":
+			elif c2.has_meta("fila_txt") and lb == null and String(c2.get("txt")).strip_edges() != "":
 				lb = c2
 		if tx == null or lb == null or not tx.is_visible_in_tree():
 			continue
 		var cy_ic: float = tx.get_global_rect().get_center().y
 		var cy_tx: float = lb.get_global_rect().get_center().y
 		if absf(cy_ic - cy_tx) > 1.0 * J.us:
-			cortes.append("%s: el icono de «%s» a %.1f u de su texto" % [p, lb.text, (cy_ic - cy_tx) / J.us])
+			cortes.append("%s: el icono de «%s» a %.1f u de su texto" % [p, String(lb.get("txt")), (cy_ic - cy_tx) / J.us])
 	# La ficha del diálogo (marco + cinta del nombre), anclada al pie de la caja y con el mismo margen
 	# por la izquierda; el busto que no cabe asoma por arriba y el saliente sube a rodearlo (lo pidió el usuario)
 	if J.dlg.visible and J.retrato.visible:
@@ -284,6 +285,69 @@ func _mira_centrado(p: String) -> void:
 		var md: float = (sb2.content_margin_right if sb2 and sb2.content_margin_right >= 0.0 else 0.0)
 		if ai < mi - 1.0 or ad < md - 1.0:
 			cortes.append("%s: la caja del %s, con %.1f u a la izquierda y %.1f a la derecha (margen %.1f/%.1f)" % [p, par2[0], ai / J.us, ad / J.us, mi / J.us, md / J.us])
+
+# el texto de cada fila de un menú, centrado de arriba abajo: se mide su tinta en la imagen ya pintada y se compara con
+# el centro de la fila (lo pidió el usuario: el texto alto dentro del botón; el título va por el mismo camino, por la H)
+func _mira_filas(p: String, img: Image) -> void:
+	if not J.menu_box.visible or J.menu_box.get_meta("cls", "") == "titulo":
+		return
+	for c in J.menu_col.get_children():
+		if not (c is Container):
+			continue
+		for fila in c.get_children():
+			if not (fila is Control):
+				continue
+			var lb: Control = null
+			for n in fila.get_children():
+				if n.has_meta("fila_txt") and String(n.get("txt")).strip_edges() != "" and n.size_flags_horizontal == Control.SIZE_EXPAND_FILL:
+					lb = n
+					break
+			if lb == null or not lb.is_visible_in_tree():
+				continue
+			var r: Rect2i = Rect2i(lb.get_global_rect()).intersection(Rect2i(Vector2i.ZERO, img.get_size()))
+			if r.size.x < 4 or r.size.y < 6:
+				continue
+			# el fondo de la fila: el color que más sale en su caja; la tinta, todo lo que se aparte de él
+			var cuenta := {}
+			for y in range(r.position.y, r.end.y):
+				for x in range(r.position.x, r.end.x):
+					var cc := img.get_pixel(x, y)
+					cuenta[cc] = int(cuenta.get(cc, 0)) + 1
+			var fb := Color.BLACK
+			var mejor := -1
+			for cc in cuenta:
+				if int(cuenta[cc]) > mejor:
+					mejor = int(cuenta[cc])
+					fb = cc
+			# solo la primera letra (una mayúscula): así la tilde o el palo de una p, y, g no mueven la medida; el centro que
+			# se busca es el de la tinta de la mayúscula, que es como se coloca la línea base
+			var fnt: Font = lb.get("f")
+			var fsz: int = int(lb.get("fs"))
+			var t: String = String(lb.get("txt"))
+			var ancho: float = fnt.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fsz).x
+			if ancho > lb.size.x + 1 and not bool(lb.get("clip")):   # lo que no cabe va con puntos: nada se sale de su fila
+				cortes.append("%s: la fila «%s» no da para su texto (%d > %d)" % [p, t, ancho, lb.size.x])
+			var w1: float = fnt.get_string_size(t.left(1), HORIZONTAL_ALIGNMENT_LEFT, -1, fsz).x
+			var x1: int = mini(r.end.x, r.position.x + maxi(3, roundi(w1) - 1))
+			var y0 := 1 << 30
+			var y1 := -1
+			var n_ink := 0
+			for y in range(r.position.y, r.end.y):
+				for x in range(r.position.x, x1):
+					var c2 := img.get_pixel(x, y)
+					# más oscuro que el fondo: la letra sí, su sombra clara no (si no, la sombra cuenta como tinta de abajo)
+					if c2.a > .5 and c2.get_luminance() < fb.get_luminance() - .15:
+						y0 = mini(y0, y); y1 = maxi(y1, y)
+						n_ink += 1
+			if y1 < 0:
+				continue
+			var cy: float = (y0 + y1 + 1) / 2.0
+			var rc: Rect2 = lb.get_global_rect()
+			var tol: float = maxf(1.5, .75 * fsz / 10.0)
+			if OS.get_environment("LH_DBG") != "":
+				print("DBG fila «%s» caja %s recorte %s tinta y %d-%d centro %.1f · fila centro %.1f pares %d fondo %s" % [t, lb.get_global_rect(), r, y0, y1, cy, rc.get_center().y, n_ink, fb])
+			if absf(cy - rc.get_center().y) > tol:
+				cortes.append("%s: el texto de la fila «%s», %.1f px fuera del centro a lo alto (tope %.1f)" % [p, t, cy - rc.get_center().y, tol])
 
 # el texto de los mandos, centrado de verdad en su pastilla: se mide la tinta clara dentro del botón en la
 # imagen ya pintada y se compara con el centro del botón (lo pidió el usuario: «todos los textos, centrados»)

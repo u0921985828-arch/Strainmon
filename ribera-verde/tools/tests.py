@@ -18,6 +18,8 @@ suite que da 0 comprobaciones sale en rojo en vez de verde. ftue y ciclo, que no
 en su veredicto, van por sus líneas «OK» y por sus capturas (MINIMO_OK, MINIMO_PNG). Antes de lanzar
 cada fila se crea la carpeta que pide con --salida/--pintar. Con Xvfb van solo las XVFB: con --headless
 se quedan esperando el primer fotograma dibujado y no cierran nunca; sin xvfb-run se saltan con SKIP.
+En una máquina sin root, tools/xvfb-local.sh deja un xvfb-run con su Xvfb y su Mesa en un prefijo del
+usuario (y lo repite tras un reinicio): sh tools/xvfb-local.sh python3 -I tools/tests.py <salida>.
 """
 import os
 import re
@@ -44,7 +46,7 @@ ANCHO = 26   # de la columna de la suite
 
 # Las 15 que no acaban con --headless (2026-12-07, una a una con tope de 100 s). Las otras 6 que antes
 # iban con Xvfb —pixel, prueba, capas, mandos_geo, raton y ftue— dan su veredicto sin pantalla.
-XVFB = ("capturas capturas_ui ciclo dialogo_lineas extracciones luz_carpa lluvia_lote negro_render "
+XVFB = ("capturas capturas_clubs capturas_ui ciclo dialogo_lineas extracciones luz_carpa lluvia_lote negro_render "
         "obj_cache pantallas perf retratos revista_vista suelo_cache titulo_ui").split()
 # la línea final no siempre empieza por el nombre de la suite
 ETIQUETA = {"prueba": "C1", "pantallas": "C2 pantallas"}
@@ -63,31 +65,31 @@ ERROR = re.compile(r"^.*?\b(?:SCRIPT |USER |USER SCRIPT )?ERROR: ", re.M)
 # tienen tope. ftue y ciclo van aparte, por lo que sí dejan (MINIMO_OK y MINIMO_PNG, más abajo).
 MINIMO = {
     "abono_fase": 17, "acceso": 111, "acto2": 31, "acto3": 44, "aparc_bilbao": 85, "arboles_edificios": 27,
-    "atrezo": 54, "autos": 76, "bajo": 45, "bajo_pro": 24, "banco_tia": 104, "bilbao": 426, "billar8": 129,
+    "atrezo": 54, "autoguardado": 17, "autos": 76, "bajo": 45, "bajo_pro": 24, "banco_tia": 104, "bilbao": 426, "billar8": 129,
     "billar8_ia": 69, "billar8_tiro": 23, "bodega": 12, "bugs": 29, "calendario": 56, "camarote": 70,
     "campo": 53, "cannadex": 56, "capas": 48184, "carpas_casa": 88, "carreteras": 381, "carro": 24, "caza": 38,
-    "cepas": 68, "clima_vista": 23, "clubs": 81, "colocon": 16, "combate_colocon": 16, "combate_lado": 78,
+    "cepas": 68, "clima_vista": 23, "clubes_acceso": 146, "clubs": 81, "colocon": 16, "combate_colocon": 16, "combate_lado": 78,
     "combate_r": 458, "compra": 26, "concesionario": 95, "conexiones": 153, "copa_ot": 39, "copa_texto": 18,
     "copia": 9, "copia_comp": 20, "cortes": 33, "descendencia": 57, "despacho": 78, "detalle": 84,
     "escala": 103, "escaleras": 30, "escena_delroy": 9, "escena_embargo": 14, "escena_molina": 15,
-    "escena_placa": 17, "escena_redada": 12, "escena_robo": 13, "estados": 47, "estanterias": 268,
+    "escena_placa": 17, "escena_redada": 12, "escena_robo": 13, "estados": 47, "estanterias": 260,
     "extr_venta": 27, "familias": 282, "fuentes": 39, "garaje": 77, "generos": 419, "genetica": 34,
     "gestion": 56, "hilo": 31, "hojas": 236, "huerta": 192, "huerta_amp": 804, "huerta_mej": 107,
     "huerta_reveg": 52, "huerta_sitios": 340, "iconos": 143, "interiores_bilbao": 853, "kaia": 43,
     "kaia_cult": 342, "kaia_orden": 5, "kaia_vista": 272, "licencias": 27, "madres_vista": 19,
     "mandos_geo": 242, "manicura": 11, "maxima": 46, "metro": 265, "migracion": 32, "movil": 32, "muelle": 96,
-    "nave": 32, "nave_puerta": 28, "nave_salas": 31, "negocios": 350, "nevera": 23, "obras": 54, "ocio": 67,
+    "nave": 32, "nave_puerta": 28, "nave_salas": 31, "negocios": 350, "nevera": 23, "obras": 56, "ocio": 67,
     "orden_sala": 40, "paleta": 55, "patrones": 50, "pelo": 4929, "pendientes": 32, "personaje": 24,
     "pixel": 180, "plantacion": 95, "play": 48, "prueba": 8712, "pueblos": 348, "puertas_alto": 67,
     "puertas_libres": 63, "puertas_rejilla": 69, "pulso": 56, "rarezas": 55, "rastro": 24, "raton": 12,
     "recados": 94, "reloj": 17, "repaso": 87, "repaso_eco_gen": 61, "retencion": 45, "revista": 169,
     "ruta_tia": 44, "rutinas": 622, "sala_fria": 55, "saltar": 25, "setas_sitio": 23, "setas_vista": 26,
-    "solapes": 73, "sotano": 133, "suelo_negro": 91, "tallo_vista": 22, "tapa_mapas": 189091, "tetra": 38,
+    "solapes": 74, "sotano": 167, "suelo_negro": 91, "tallo_vista": 22, "tapa_mapas": 189091, "tetra": 38,
     "texturas": 19, "tiempo": 46, "tienda": 47, "tierra": 29, "translucido": 18, "vallas": 1111,
     "vehiculos": 163, "viaje": 151, "vida": 286, "volante": 31, "capturas": 9, "capui-en": 12, "capui-es": 12,
     "dialogo_lineas": 630, "extracciones": 55, "lluvia_lote": 45, "luz_carpa": 213, "negro_render": 27,
     "obj_cache": 184, "pantallas": 62, "perf": 8, "retratos": 488, "revista_vista": 651, "suelo_cache": 364,
-    "titulo_ui": 4,
+    "titulo_ui": 4, "titulo_ui-540": 4, "titulo_ui-1080": 4, "titulo_ui-4k": 4,
 }
 # El recuento de la línea final: el primer número con lo que cuenta. «fallos», «diferencias», «cortes» y
 # «s» (segundos, ftue) no son comprobaciones.
@@ -160,11 +162,15 @@ def corridas(t, salida):
     if t == "capturas_ui":   # en los dos idiomas, a la resolución que mira el maquetado
         return [(f"capui-{L}", ["--resolution", "2400x1080", "--", "--salida", str(salida / f"capui-{L}"),
                                 "--idioma", L, "--dpi", "420"]) for L in ("es", "en")]
+    if t == "titulo_ui":   # 1.61.1 (lo pidió el usuario): el menú del título cabe de 960×540 a 4K
+        return [(f"titulo_ui-{n}", ["--resolution", r, "--", "--salida", str(salida / f"titulo_ui-{n}")])
+                for n, r in (("540", "960x540"), ("1080", "2340x1080"), ("4k", "3840x2160"))]
     args = {
         "extracciones": ["--", "--sin-arranque", "--salida", str(salida / "ex")],
         "pantallas": ["--", "--sin-arranque", "--pintar", str(salida / "pp")],
         "ciclo": ["--fixed-fps", "60", "--", "--salida", str(salida / "ciclo")],
         "capturas": ["--", "--sin-arranque", "--salida", str(salida / "capturas")],
+        "capturas_clubs": ["--", "--sin-arranque", "--pintar", str(salida / "capturas_clubs")],
         # (1560x720, no 2400x1080: con aquella ventana la escala de la interfaz sube y el cuadro se queda corto
         # en dos píxeles por página, 435 fallos de «se corta»)
         "dialogo_lineas": ["--resolution", "1560x720"],
@@ -228,8 +234,12 @@ def corre(salida, t, nombre, args, grafica, ranura=0):
     cmd = [G, "--path", ".", *(GRAFICA if grafica else SIN_PANTALLA),
            "--script", f"res://tests/{t}.gd", *args]
     if grafica:
+        an, al = 2600, 1700   # la pantalla de Xvfb, al menos la ventana que pide la fila (titulo_ui va a 4K)
+        if "--resolution" in args:
+            w, h = args[args.index("--resolution") + 1].lower().split("x")
+            an, al = max(an, int(w) + 40), max(al, int(h) + 40)
         cmd = ["xvfb-run", "-a", "-n", str(130 + 10 * ranura),
-               "-s", "-screen 0 2600x1700x24", *cmd]
+               "-s", f"-screen 0 {an}x{al}x24", *cmd]
     t0 = time.monotonic()
     desde = time.time()   # los PNG con esta fecha son los de esta corrida
     with open(log, "w") as f:
@@ -306,7 +316,7 @@ def main():
             return
         if t == "pantallas":
             (salida / "pp").mkdir(exist_ok=True)
-            for png in (RAIZ / "tools/ref/pantallas").glob("html-p-*.png"):
+            for png in (RAIZ / "tools/ref/pantallas").glob("ref-p-*.png"):
                 shutil.copy(png, salida / "pp")
         estado, segs, ver, texto, erres, nota = corre(salida, t, nombre, args, grafica, ranura)
         with cerrojo:

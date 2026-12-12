@@ -372,6 +372,20 @@ func mandos_raton() -> void:
 		if botones.has(k):
 			botones[k].visible = false
 
+# (lo pidió el usuario: «quitaría los controles, que sea táctil… cuando entras al juego que haya controles»): en el título no hay
+# cruceta ni A/B, y START y SONIDO van centrados, bajo el lema y encima del aviso; entrando al juego, cada mando a su sitio
+var en_titulo := false
+var tit_fila := Rect2()   # la fila de START y SONIDO en el título: el menú no se le sube encima
+func mandos_titulo(on: bool) -> void:
+	if en_titulo == on or oraculo:
+		return
+	en_titulo = on
+	if not on:
+		for kt in MANDOS_TACTILES:
+			if botones.has(kt):
+				botones[kt].visible = not solo_raton()
+	ajusta()
+
 func _zona_segura() -> Array:
 	if ZONA_PRUEBA.size() == 4:
 		return ZONA_PRUEBA
@@ -469,8 +483,10 @@ func ajusta() -> void:
 	var mc: float = MANDO_CANTO if Datos.CAL else .22
 	for b in ["A", "B"]:
 		_estilo(botones[b], Color(109 / 255.0, 44 / 255.0, 75 / 255.0, ma), Color(154 / 255.0, 74 / 255.0, 114 / 255.0, .9), Color(1, 210 / 255.0, 230 / 255.0, maxf(.4, mc)), G.A.size.x / 2, kp * 3.8, "")
+	# 1.61.1 (lo pidió el usuario: «subí el contraste de START y SONIDO»): el relleno, casi negro y opaco, y el canto
+	# blanco, más marcado: el botón se separa del asfalto y de la pared clara, y el texto blanco queda a 15:1
 	for b in ["START", "MOVIL", "SONIDO"]:   # i18n-no
-		_estilo(botones[b], Color(24 / 255.0, 28 / 255.0, 34 / 255.0, ma), Color(70 / 255.0, 80 / 255.0, 96 / 255.0, .75), Color(1, 1, 1, mc), kp * 3.5, kp * 2.6, "")
+		_estilo(botones[b], Color(10 / 255.0, 14 / 255.0, 20 / 255.0, maxf(ma, .9)), Color(70 / 255.0, 80 / 255.0, 96 / 255.0, .75), Color(1, 1, 1, maxf(mc, .8)), kp * 3.5, kp * 2.6, "")
 	# después de la letra: un botón no encoge por debajo de lo que pide la letra que tenía (de una ventana más grande)
 	_pon(botones.up, cruz.position + Vector2(a, 0), Vector2(a, a - g))
 	_pon(botones.left, cruz.position + Vector2(0, a), Vector2(a - g, a))
@@ -496,7 +512,7 @@ func ajusta() -> void:
 	var lg := _tit_logo()
 	if lg[0] != null:
 		lw = (lg[0] as Texture2D).get_width() * int(lg[1]) * .5
-	tt = maxf(4 * s, roundf(so.end.y - ye + kp * 1.5)) if so.position.x < x + cw / 2 + lw * s and so.end.y > ye + 4 * s else 4 * s
+	tt = maxf(4 * s, roundf(so.end.y - ye + kp * 1.5)) if so.position.x < x + cw / 2 + lw * s and so.end.y > ye + 4 * s and not en_titulo else 4 * s
 	# caja de vida del jugador en el combate (bP, abajo a la derecha de la escena, ~46 u de alto): a la izquierda de A, B y START
 	# si le caen encima (--bpr en el HTML)
 	var er := x + cw / 2 + 120 * s
@@ -520,6 +536,14 @@ func ajusta() -> void:
 		_pon(n, scr.position, scr.size)
 	_pon(escena, Vector2(x + cw / 2 - 120 * u, ye), Vector2(240 * u, 160 * u))
 	_pon(titulo, Vector2.ZERO, escena.size)
+	tit_fila = Rect2()
+	if en_titulo:   # 1.62: START y SONIDO, uno al lado del otro y centrados, bajo el lema
+		_tit_fila_pon()
+		if _tit_cabe(m_items.size()):   # 1.61.1: si el menú no cabe, el bloque sube y la fila se recoloca
+			_tit_fila_pon()
+		for kt in MANDOS_TACTILES:
+			if botones.has(kt):
+				botones[kt].visible = false
 	mandos_raton()
 	_estilos()
 	if menu_redraw.is_valid():
@@ -1954,17 +1978,72 @@ func filas_menu(n: int, o: Dictionary) -> int:
 	var d: float = ui_rect().size.y / us - (6 if o.get("cls") == "start" else 52) - 14 - (19.5 if o.get("title") else 0.0)
 	return n if n * 14.5 <= d + .01 else maxi(1, floori((d - 10) / 14.5 + .01))
 
+# la caja de la tinta de la H, en píxeles desde la línea base (arriba, abajo): para centrar el texto por lo que se ve y no
+# por ascent y descent, que en Ribera Pixel dejan la letra alta dentro de su pastilla (lo vio el usuario: «el texto de los
+# botones no está centrado… tiene más aire de un lado»). La misma para todos los botones, así las líneas base coinciden.
+static var CAP_T := {}
+func _tinta_cap(f: Font, fs: int) -> Vector2:
+	var k := "%d|%d" % [f.get_instance_id(), fs]
+	if CAP_T.has(k):
+		return CAP_T[k]
+	var ts := TextServerManager.get_primary_interface()
+	var r := Vector2(-fs * .75, 0)
+	for rid in f.get_rids():
+		var g: int = ts.font_get_glyph_index(rid, fs, "H".unicode_at(0), 0)
+		if g == 0:
+			continue
+		var o: Vector2 = ts.font_get_glyph_offset(rid, Vector2i(fs, 0), g)
+		var z: Vector2 = ts.font_get_glyph_size(rid, Vector2i(fs, 0), g)
+		r = Vector2(o.y, o.y + z.y)
+		break
+	CAP_T[k] = r
+	return r
+
+# El texto de una fila de menú: reserva su hueco y pinta la letra con la línea base en el centro de la tinta de la H
+# (lo pidió el usuario: «el texto no está centrado en los botones»). Antes era un Label con la letra transparente y el
+# texto dibujado encima; ahora un solo nodo hace las dos cosas, y sigue recortando con puntos lo que no cabe.
+class TxtFila extends Control:
+	var txt := ""
+	var f: Font
+	var fs := 16
+	var col := Color.WHITE
+	var sombra := Color(0, 0, 0, 0)
+	var cp := Vector2.ZERO
+	var clip := false
+	func _init() -> void:
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		resized.connect(queue_redraw)
+	func _draw() -> void:
+		if txt == "" or f == null:
+			return
+		var s := txt
+		if clip:
+			while s.length() > 1 and f.get_string_size(s + "…", HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > size.x:
+				s = s.substr(0, s.length() - 1)
+			if s != txt:
+				s += "…"
+		var y := roundf((size.y - (cp.y - cp.x)) / 2 - cp.x)
+		var som := maxi(1, roundi(fs * .08))
+		draw_string(f, Vector2(som, y + som), s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, sombra)
+		draw_string(f, Vector2(0, y), s, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, col)
+
 # el menú del título (1.35): un botón por fila, centrados; el elegido, en amarillo con su sombra verde y ◀ ▶. Se tocan como las filas
 func _menu_titulo() -> void:
 	var n := m_items.size()
-	var hueco: float = ui_rect().end.y - 6 * us - _tit_fin() - 4 * us
-	var h := clampf(48 * _dp(), TIT_H * us, maxf(TIT_H * us, (hueco - (n - 1) * TIT_SEP * us) / n))
+	if _tit_cabe(n):   # 1.61.1: si el menú no cabe, el bloque sube antes de medir el hueco
+		_tit_fila_pon()
+	var tope: float = maxf(_tit_fin() + 4 * us, tit_fila.end.y + 4 * us)
+	var hueco: float = ui_rect().end.y - 6 * us - tope
+	# 1.61.1 (lo pidió el usuario: «CRÉDITOS se sale de la pantalla»): con CAL el aire va dentro del botón, así que la
+	# separación es 0 y la fila se reparte el hueco de verdad; si no cabe, baja de TIT_H y la pastilla con ella
+	var sep: float = 0.0 if Datos.CAL else roundf(TIT_SEP * us)
+	var h := floorf(minf(48 * _dp(), maxf((hueco - (n - 1) * sep) / n, 0.0)))   # entera: n filas caben o no caben
 	var lista := VBoxContainer.new()
-	lista.add_theme_constant_override("separation", 0 if Datos.CAL else roundi(TIT_SEP * us))
+	lista.add_theme_constant_override("separation", roundi(sep))
 	var fs := roundi(9.5 * us)
 	var cal: bool = Datos.CAL   # 1.57.1 (lo pidió el usuario: «los botones de la UI principal más pequeños, más limpio»): la pastilla
 	# se dibuja más pequeña (TIT_WV × TIT_HV) en el centro de su botón, que se sigue tocando en 48 dp de alto
-	var hv := minf(h, TIT_HV * us) if cal else h
+	var hv := minf(TIT_HV * us, maxf(2 * us, h - 2 * us)) if cal else h
 	var wv := roundf((TIT_WV if cal else TIT_W) * us)
 	if cal:
 		fs = roundi(7 * us)
@@ -2000,7 +2079,8 @@ func _menu_titulo() -> void:
 			while tw > hx and fs2 > maxi(5, roundi(5 * us)):
 				fs2 -= 1
 				tw = negrita.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs2).x
-			var y := roundf(r.position.y + (r.size.y + negrita.get_ascent(fs2) - negrita.get_descent(fs2)) / 2)
+			var cp := _tinta_cap(negrita, fs2)
+			var y := roundf(r.position.y + (r.size.y - (cp.y - cp.x)) / 2 - cp.x)
 			var col := Color("#10301c") if sel else Color("#e8f8ec")
 			b.draw_string(negrita, Vector2(roundf((r.size.x - tw) / 2), y), txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs2, col)
 			if sel:
@@ -2184,26 +2264,39 @@ func _pm_fila(it: Dictionary, k: int, lh: float, fs: float, ic_w: float, nc: int
 		e2.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		pon_letra(e2, letra, fs * .8, GRIS)
 		f.add_child(e2)
-	var l := Label.new()
-	l.text = String(it.label).substr(2) if Datos.CAL and ic_w > 0 and String(it.label).begins_with("▸ ") else it.label
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	pon_letra(l, letra, fs, DIS if it.get("disabled") else INK)
+	var fs2 := roundi(fs)
+	var cp := _tinta_cap(letra, fs2)
+	var l := TxtFila.new()
+	l.txt = String(it.label).substr(2) if Datos.CAL and ic_w > 0 and String(it.label).begins_with("▸ ") else it.label
+	l.f = letra
+	l.fs = fs2
+	l.cp = cp
+	l.col = DIS if it.get("disabled") else INK
+	l.sombra = SOMBRA
+	l.set_meta("fila_txt", true)
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var lw := letra.get_string_size(it.label, HORIZONTAL_ALIGNMENT_LEFT, -1, roundi(fs)).x + 2
+	var lw := letra.get_string_size(it.label, HORIZONTAL_ALIGNMENT_LEFT, -1, fs2).x + 2
 	var rw := 0.0
-	var r: Label = null
+	var r: TxtFila = null
 	if it.get("right") != null:
-		r = Label.new()
-		r.text = str(it.right)
-		r.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		pon_letra(r, letra, fs, GRIS)
-		rw = letra.get_string_size(r.text, HORIZONTAL_ALIGNMENT_LEFT, -1, roundi(fs)).x + 2 + 10 * us
+		r = TxtFila.new()
+		r.txt = str(it.right)
+		r.f = letra
+		r.fs = fs2
+		r.cp = cp
+		r.col = GRIS
+		r.sombra = SOMBRA
+		r.set_meta("fila_txt", true)
+		r.custom_minimum_size.x = roundf(letra.get_string_size(r.txt, HORIZONTAL_ALIGNMENT_LEFT, -1, fs2).x) + 2
+		rw = r.custom_minimum_size.x + 10 * us
 	if nc > 0:
 		f.custom_minimum_size.x = celda
+		l.custom_minimum_size.x = lw
 	elif full or lw + rw + 22 * us > maxw:
-		l.clip_text = true
-		l.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		l.custom_minimum_size = Vector2(minf(lw, maxf(20 * us, maxw - rw - 22 * us - (12 * us if it.get("ic") or it.get("sw") else 0.0))), 0)
+		l.clip = true
+		l.custom_minimum_size.x = minf(lw, maxf(20 * us, maxw - rw - 22 * us - (12 * us if it.get("ic") or it.get("sw") else 0.0)))
+	else:
+		l.custom_minimum_size.x = lw
 	f.add_child(l)
 	if r:
 		var e := Control.new()
@@ -2374,7 +2467,8 @@ func _coloca() -> void:
 				menu_box.size = menu_box.custom_minimum_size
 			menu_box.position = R.position + Vector2(3 * us, 3 * us)
 		elif cls == "battle":
-			menu_box.custom_minimum_size = Vector2(118 * us, 44 * us)
+			# 1.60 (lo dijo el usuario: el aire de más que quedaba abajo): la caja, del alto de sus filas y su margen, no de 44 u fijas
+			menu_box.custom_minimum_size = Vector2(118 * us, 0)
 			menu_box.reset_size()
 			menu_box.position = Vector2(R.end.x - 3 * us - menu_box.size.x, R.end.y - 3 * us - menu_box.size.y)
 		else:
@@ -2384,7 +2478,8 @@ func _coloca() -> void:
 			elif cls == "centro":   # 0.52: la rejilla (el cumpleaños), en el centro
 				menu_box.position = (R.get_center() - menu_box.size / 2).round()
 			elif cls == "titulo":   # 1.35: centrados, abajo, sin subir del lema
-				menu_box.position = Vector2(roundf(R.get_center().x - menu_box.size.x / 2), maxf(_tit_fin() + 4 * us, R.end.y - 6 * us - menu_box.size.y))
+				var tope: float = maxf(_tit_fin() + 4 * us, tit_fila.end.y + 4 * us)
+				menu_box.position = Vector2(roundf(R.get_center().x - menu_box.size.x / 2), maxf(tope, R.end.y - 6 * us - menu_box.size.y))
 			else:
 				# 0.72: el menú de una pregunta, justo encima del diálogo, no a 49 u fijas del suelo: con el busto la caja mide unas
 				# 70 u y el menú le caía encima, tapando lo que se pregunta
@@ -2810,6 +2905,37 @@ func _tit_fin() -> float:
 	var s2 := roundi(8.5 * u)
 	return titulo.get_global_rect().position.y + tt + _tit_alto() + 6 * u + negrita.get_height(s2) + 2 * u
 
+# 1.61.1 (lo pidió el usuario: «CRÉDITOS se sale de la pantalla»): el bloque del título —rótulo, lema, la fila de START
+# y SONIDO y las n filas del menú— cabe en la escena. Si no, el rótulo sube sobre el cielo: la escena mide 180 u y el
+# lienzo del título 160, así que hay 20 u de arriba. Devuelve true si lo ha movido
+func _tit_cabe(n: int) -> bool:
+	if not en_titulo or n <= 0:
+		return false
+	var hf: float = minf(48 * _dp(), TIT_H * us)
+	var abajo: float = _tit_fin() + 10 * us + tit_fila.size.y + 4 * us + n * hf + 6 * us
+	if abajo <= scr.end.y:
+		return false
+	var antes := tt
+	tt = maxf(scr.position.y + 2 * us - titulo.get_global_rect().position.y, tt - (abajo - scr.end.y))
+	if tt == antes:
+		return false
+	titulo.queue_redraw()
+	return true
+
+# la fila de START y SONIDO, centrada bajo el lema (1.62); la usan ajusta() y _menu_titulo()
+func _tit_fila_pon() -> void:
+	if not en_titulo:
+		return
+	var sw: Vector2 = botones.START.size
+	var so2: Vector2 = botones.SONIDO.size
+	var gap: float = roundf(6 * us)
+	var tot: float = sw.x + gap + so2.x
+	var bx: float = roundf(scr.position.x + scr.size.x / 2 - tot / 2)
+	var by: float = maxf(_tit_fin() + 10 * us, scr.position.y + 4 * us)
+	_pon(botones.START, Vector2(bx, by), sw)
+	_pon(botones.SONIDO, Vector2(bx + sw.x + gap, by), so2)
+	tit_fila = Rect2(bx, by, tot, sw.y)
+
 func _pinta_titulo() -> void:
 	var c := titulo
 	var w := c.size.x
@@ -2842,15 +2968,12 @@ func _pinta_titulo() -> void:
 	var s2 := roundi(8.5 * u)
 	var y := tt + _tit_alto() + 6 * u + negrita.get_ascent(s2)
 	x = (w - negrita.get_string_size(LEMA, HORIZONTAL_ALIGNMENT_LEFT, -1, s2).x) / 2
-	c.draw_string(negrita, Vector2(x + u, y + u), LEMA, HORIZONTAL_ALIGNMENT_LEFT, -1, s2, Color("#10301c"))
-	c.draw_string(negrita, Vector2(x, y), LEMA, HORIZONTAL_ALIGNMENT_LEFT, -1, s2, Color("#9cf0a8"))
-	if not menu_box.visible and not dlg.visible and int(M.reloj / 500) % 2 == 0:
-		var s4 := roundi(9.5 * u)
-		var t4 := "P U L S A   S T A R T"
-		var y4 := c.size.y - 14 * u
-		x = (w - negrita.get_string_size(t4, HORIZONTAL_ALIGNMENT_LEFT, -1, s4).x) / 2
-		c.draw_string(negrita, Vector2(x + u, y4 + u), t4, HORIZONTAL_ALIGNMENT_LEFT, -1, s4, Color.BLACK)
-		c.draw_string(negrita, Vector2(x, y4), t4, HORIZONTAL_ALIGNMENT_LEFT, -1, s4, Color.WHITE)
+	# 1.61.1 (lo pidió el usuario: «subí el contraste… del lema»): el lema, más claro y con contorno oscuro, que
+	# lo separa de la hierba clara del fondo (3,3:1 sin él) y del cielo. 1.61.2: una sola pasada, centrada en el glifo
+	# (la segunda, desplazada 1 u, dejaba el borde más gordo abajo y a la derecha); el grosor sube un poco para pesar igual
+	var co := maxi(2, roundi(1.5 * u))
+	c.draw_string_outline(negrita, Vector2(x, y), LEMA, HORIZONTAL_ALIGNMENT_LEFT, -1, s2, co, Color("#10301c"))
+	c.draw_string(negrita, Vector2(x, y), LEMA, HORIZONTAL_ALIGNMENT_LEFT, -1, s2, Color("#eaffee"))
 
 # ---------- carta final (.endcard): [título, línea, …] ----------
 var endcard_t := []
