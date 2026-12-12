@@ -179,6 +179,7 @@ func new_day() -> void:
 	cup_aviso()   # MAESTRO [5]: la CannaCup
 	if es_cumple(S.day) and int(S.get("cumpleY", 0)) != int(Datos.fecha(S.day).y):   # i18n-no
 		queue("cumple", cumple_event)
+	autoguarda()   # 1.61 (lo pidió el usuario): el día nuevo, guardado
 
 # ---------- MAESTRO [4]: la botritis (BOTRITIS, con Datos.CAL) ----------
 # Al amanecer, cada planta en flor de una carpa puede coger botritis: con lluvia o tormenta fuera (si la carpa no está sellada) y con la

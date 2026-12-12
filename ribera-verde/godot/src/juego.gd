@@ -257,21 +257,49 @@ static func escribe_partida(t: String) -> bool:
 			return false
 	return DirAccess.rename_absolute(tmp, GUARDADO) == OK
 
-# E2: solo una partida válida (partida_valida); si no, la .bak
+# 1.61 (lo pidió el usuario): al cambiar de día se guarda sola, para no perder la tarde de cultivo si se cierra la app.
+# En las pruebas (oraculo) no escribe: cada una mira su archivo cuando le toca
+func autoguarda() -> bool:
+	if S == null or oraculo:
+		return false
+	return save()
+
+var aviso_carga := ""   # "" | "bak" | "arreglada" | "rota": lo que pasó al leer la partida (el título lo dice)
+var aviso_visto := false
+
+func aviso_carga_txt() -> String:
+	match aviso_carga:
+		"bak":
+			return K("La partida guardada estaba dañada. Se ha recuperado la copia del día anterior.")
+		"arreglada":
+			return K("La partida venía de otra versión. Se ha arreglado lo que no encajaba.")
+		"rota":
+			return K("La partida guardada no se ha podido leer. Queda una copia en partida.rota.json y se empieza de cero.")
+	return ""
+
+# E2: solo una partida válida (partida_valida); si no, la .bak. 1.61: dice qué pasó (aviso_carga) y la que no se puede
+# leer también se copia (antes, un JSON cortado se saltaba sin copia)
 func load_save():
+	aviso_carga = ""
 	for r in [GUARDADO, GUARDADO + ".bak"]:
 		if not FileAccess.file_exists(r):
 			continue
 		var js := JSON.new()   # (JSON.parse_string avisa en la consola si no es JSON)
 		if js.parse(FileAccess.get_file_as_string(r)) != OK or not js.data is Dictionary:
+			guarda_rota(r)
+			aviso_carga = "rota"
 			continue
 		var j = Datos.enteros(js.data)
 		if partida_valida(j):
+			if r != GUARDADO:
+				aviso_carga = "bak"
 			return j
 		j = repara_partida(j)   # 0.51: la de una versión con otro tipo en alguna clave se arregla, no se tira
 		if partida_valida(j):
+			aviso_carga = "arreglada"
 			return j
 		guarda_rota(r)
+		aviso_carga = "rota"
 	return null
 
 # 0.51 (lo pidió el usuario: «no coge la partida anterior»): cada clave de new_state() con el tipo cambiado vuelve a su valor de
@@ -370,6 +398,11 @@ func migrate() -> void:
 	for k in d.items:
 		if not S.items.has(k):
 			S.items[k] = 0
+	if int(S.get("colv", 0)) < 1:   # 1.60: cada club con su planta (lo pidió el usuario), así que lo ordenado en las salas viejas vuelve a su sitio
+		if S.get("coloca") is Dictionary:
+			for k in ["club-rv", "club-muelle", "club-puerto", "club-valde", "club-ibar", "club-ens", "club-ens-2"]:
+				S.coloca.erase(k)
+		S.colv = 1
 	if sin_mis:   # 1.11: las de capítulos pasados, hechas y sin regalo
 		for m in D.MISIONES:
 			if m.ch < S.ch:
@@ -470,6 +503,7 @@ func _play_sin_setas() -> void:
 # ---------- título y partida nueva ----------
 func show_title() -> void:
 	mode = "title"
+	mandos_titulo(true)
 	if not oraculo:
 		titulo.show()
 	update_hud()
@@ -508,6 +542,9 @@ func _title_press() -> void:
 	var ult := ""
 	while true:
 		var sv = load_save()
+		if aviso_carga != "" and not aviso_visto:   # 1.61: si la partida venía dañada, se dice (y qué se ha hecho)
+			aviso_visto = true
+			await say(aviso_carga_txt())
 		var ops := ([K("CONTINUAR")] if sv else []) + [K("NUEVA PARTIDA"), K("OPCIONES"), K("CRÉDITOS")]
 		if Datos.CAL and not sv:   # sin partida guardada, recuperarla a la vista (docs/MIGRACION-BETA.md), no dentro de OPCIONES
 			ops.insert(1, K("RECUPERAR PARTIDA"))
@@ -1012,6 +1049,7 @@ func objetivo_xy() -> Vector2i:
 
 func enter_game() -> void:
 	mode = "world"
+	mandos_titulo(false)
 	enter_map(S.map, S.x, S.y, S.dir)
 	var cl := casilla_libre(MAPS[S.map], P.x, P.y)   # partidas viejas: la casilla puede ser ahora una carpa o un mueble (E3: la libre más cercana)
 	if cl != Vector2i(P.x, P.y):
