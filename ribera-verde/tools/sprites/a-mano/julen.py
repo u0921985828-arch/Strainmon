@@ -9,6 +9,9 @@
 import os, sys, glob
 from PIL import Image
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from procesado import carpeta  # noqa: E402
+
 RAIZ = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'art', 'procesado')
 ORIGEN, NUEVO, ANIMS = 'kiko', 'julen', ('base', 'idle')
 PELO = {'#d8a868': '#7a5236', '#c8a068': '#684430', '#e6bc80': '#8e6442', '#a8805a': '#523424'}
@@ -22,7 +25,7 @@ P, C, T = tabla(PELO), tabla(CAMISETA), tabla(PANTALON)
 if __name__ == '__main__':
     n = 0
     for a in ANIMS:
-        for f in sorted(glob.glob(os.path.join(RAIZ, ORIGEN, a, '*', '*.png'))):
+        for f in sorted(glob.glob(os.path.join(carpeta(ORIGEN, RAIZ), a, '*', '*.png'))):
             im = Image.open(f).convert('RGBA'); px = im.load()
             ys = [y for y in range(im.height) if any(px[x, y][3] for x in range(im.width))]
             t, b = ys[0], ys[-1]; alto = b - t + 1
@@ -34,6 +37,6 @@ if __name__ == '__main__':
                     c = p[:3]
                     d = C.get(c) or (P.get(c) if r < CUELLO else T.get(c) if r >= CINTURA else None)
                     if d: px[x, y] = d + (p[3],)
-            out = f.replace(os.sep + ORIGEN + os.sep, os.sep + NUEVO + os.sep)
+            out = os.path.join(carpeta(NUEVO, RAIZ), os.path.relpath(f, carpeta(ORIGEN, RAIZ)))
             os.makedirs(os.path.dirname(out), exist_ok=True); im.save(out); n += 1
     print(NUEVO, n, 'fotogramas')

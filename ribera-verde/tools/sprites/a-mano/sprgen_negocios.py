@@ -12,8 +12,8 @@
 # Después: node tools/sprites/procesar.js negocios-pl-alto negocios-pl-ancho negocios-pl-coche --atlas --atlas-dir godot/arte
 import os, sys, glob
 from PIL import Image
-RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')
-P = lambda *a: os.path.join(RAIZ, *a)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lienzo import P, ROOT as RAIZ  # noqa: E402
 SRC = P('tools', 'sprites', 'sprgen-negocios')
 
 # 1.49 (lo pidió el usuario: «recuerda cómo deben ser los sprites», con la skill del director de sprites y fotos de la lavandería y de
@@ -102,7 +102,7 @@ if __name__ == '__main__':
     junta.paste(mueble, ((junta.width - mueble.width) // 2, hc - 1), mueble)
     junta.paste(cafe, ((junta.width - cafe.width) // 2, 0), cafe)
     sale('negocios-pl-alto', 'cafeT', en_celda(junta, 1))
-    el = Image.open(P('art', 'procesado', 'negocios-coche', 'elevT', 'unica', '00.png')).convert('RGBA')
+    el = Image.open(P('art', 'procesado', 'interiores', 'negocios-coche', 'elevT', 'unica', '00.png')).convert('RGBA')
     px = el.load()
     for y in range(el.height):
         for x in range(el.width):

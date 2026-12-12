@@ -8,7 +8,7 @@
 import os, sys, glob
 from PIL import Image
 
-RAIZ = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'art', 'procesado', 'player')
+RAIZ = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'art', 'procesado', 'personajes', 'player')
 CAMISETA = {(200, 56, 56), (160, 48, 48)}
 OSCURO, CLARO = (74, 42, 42), (122, 90, 58)
 PELO = {OSCURO: (74, 42, 43), CLARO: (122, 90, 59)}

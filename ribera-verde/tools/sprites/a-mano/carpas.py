@@ -10,10 +10,10 @@
 #    primera del tramo), para que no se note la costura.
 # Sale a art/crudo/carpas-medias-mapa/carpa-<p80|m120>-mapa/unica/00.png y art/crudo/carpas-medias-vista/carpa-<p80|m120>-vista/
 # unica/00.png (después, node tools/sprites/procesar.js carpas-medias-mapa carpas-medias-vista --atlas)
-import os
+import os, sys
 from PIL import Image
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')
-P = lambda *a: os.path.join(ROOT, *a)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lienzo import P, ROOT  # noqa: E402
 
 def columnas(im, cols):
     """im con las columnas de `cols` (índices del original, en orden)"""
@@ -44,20 +44,20 @@ def guarda(im, *ruta):
 
 def main():
     # piso: p60 (10 × 31) = poste A, tela B, puerta 2-7, sombra 8, poste 9; techo 0-4 (borde de luz en la 4), frente 5-30
-    p = lee('art/procesado/carpas-mapa/carpa-p60-mapa/unica/00.png')
+    p = lee('art/procesado/cultivo/carpas-mapa/carpa-p60-mapa/unica/00.png')
     p = columnas(p, [0, 1, 1, 2, 3, 4, 5, 6, 7, 8, 8, 8, 9])
     p = filas(p, [0, 1, 2, 2] + list(range(3, 22)) + [21] * 3 + list(range(22, 31)))
     guarda(p, 'art/crudo/carpas-medias-mapa/carpa-p80-mapa/unica/00.png')
     # m100 (16 × 39) = poste, tela 1-3, puerta 4-11, sombra 12-14, poste 15; techo 0-6 (borde de luz en la 6)
-    m = lee('art/procesado/carpas-mapa/carpa-m100-mapa/unica/00.png')
+    m = lee('art/procesado/cultivo/carpas-mapa/carpa-m100-mapa/unica/00.png')
     m = columnas(m, list(range(0, 13)) + [12, 13, 13, 14, 14, 15])
     m = filas(m, [0, 1, 2, 3, 3] + list(range(4, 39)))
     guarda(m, 'art/crudo/carpas-medias-mapa/carpa-m120-mapa/unica/00.png')
     # por dentro
-    v = lee('art/procesado/carpas-vista/carpa-p60-vista/unica/00.png')
+    v = lee('art/procesado/cultivo/carpas-vista/carpa-p60-vista/unica/00.png')
     v = filas(columnas(v, tramo(v.width, 12, 13)), tramo(v.height, 28, 14))
     guarda(v, 'art/crudo/carpas-medias-vista/carpa-p80-vista/unica/00.png')
-    w = lee('art/procesado/carpas-vista/carpa-m100-vista/unica/00.png')
+    w = lee('art/procesado/cultivo/carpas-vista/carpa-m100-vista/unica/00.png')
     w = columnas(w, tramo(w.width, 45, 12))
     guarda(w, 'art/crudo/carpas-medias-vista/carpa-m120-vista/unica/00.png')
 

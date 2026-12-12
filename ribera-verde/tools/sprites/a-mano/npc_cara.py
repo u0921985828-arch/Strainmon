@@ -11,6 +11,8 @@
 # art/crudo, hay que pasar otra vez este script.
 import os, sys, glob
 from PIL import Image
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from procesado import carpeta  # noqa: E402
 
 RAIZ = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'art', 'procesado')
 GRUPOS = ('baltasar', 'begona', 'cliente1', 'cliente2', 'cliente3', 'cliente4', 'cliente5', 'cliente6', 'cop', 'darko', 'inaki',
@@ -28,7 +30,7 @@ def pieza(im):   # la cabeza: {(x, y): color} de la coronilla (y = 0) a la fila 
     return {(x, y - t): im.getpixel((x, y)) for y in range(t, c) for x in range(im.width) if im.getpixel((x, y))[3]}, c - t
 
 def respira(g, d, base):   # idle: base en la primera mitad; en la segunda, la cabeza 1 px más abajo (sobre la primera fila del cuerpo)
-    fs = sorted(glob.glob(os.path.join(RAIZ, g, 'idle', d, '*.png')))
+    fs = sorted(glob.glob(os.path.join(carpeta(g, RAIZ), 'idle', d, '*.png')))
     t, b = alto(base); s = t + round((b - t + 1) * CUELLO); baja = base.copy()
     for y in range(s, 0, -1):
         for x in range(base.width):
@@ -54,10 +56,10 @@ def pega(f, T, h):   # la cabeza T (h filas) en el paso f: donde más casa con l
 
 for g in GRUPOS:
     for d in ('south', 'east', 'north', 'west'):
-        bf = os.path.join(RAIZ, g, 'base', d, '00.png')
+        bf = os.path.join(carpeta(g, RAIZ), 'base', d, '00.png')
         if not os.path.exists(bf): continue
         base = abre(bf); T, h = pieza(base); r = []
-        ws = sorted(glob.glob(os.path.join(RAIZ, g, 'walk', d, '*.png')))
+        ws = sorted(glob.glob(os.path.join(carpeta(g, RAIZ), 'walk', d, '*.png')))
         if ws: r.append(('walk', [pega(f, T, h) for f in ws]))
-        if os.path.isdir(os.path.join(RAIZ, g, 'idle', d)): r.append(('idle', respira(g, d, base)))
+        if os.path.isdir(os.path.join(carpeta(g, RAIZ), 'idle', d)): r.append(('idle', respira(g, d, base)))
         if r: print(g, d, r)

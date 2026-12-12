@@ -12,7 +12,7 @@ FILAS = range(67, 95)         # planta baja, del friso al zócalo (la última fi
 VENT = [(13, 41, -DX), (53, 81, DX)]   # columnas de cada ventana (con su sombra) y hacia dónde va
 
 def main():
-    base = Image.open(os.path.join(ROOT, 'art/procesado/edificio-gray/base/unica/00.png')).convert('RGBA')
+    base = Image.open(os.path.join(ROOT, 'art/procesado/edificios/edificio-gray/base/unica/00.png')).convert('RGBA')
     p = base.load()
     out = base.copy()
     q = out.load()

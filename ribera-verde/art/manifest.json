@@ -11502,16 +11502,18 @@
    "celda": "mueble_escala",
    "max_colores": 32,
    "origen": "dibujado a mano, sin el generador de sprites: python3 -I tools/sprites/a-mano/ocio.py",
-   "descripcion": "1.47: El humidificador de puros y el expositor giratorio del papel del estanco.",
+   "descripcion": "1.47: El humidificador de puros y el expositor giratorio del papel del estanco. 1.60.0: el ascensor de los clubs (ascensorP).",
    "estilo_ref": "los muebles de los locales (locales-ancho) y los iconos del equipo",
    "notas": "1.47, lo pidió el usuario: «Tiene que haber estanco también, uno en cada pueblo, para comprar, tabaco, papel y eso. La demás parafernalias o pipas y demás para fumar, se comprar en el grow, hay exposición en vitrinas», «la discoteca tiene que ser más grande, el piso de arriba reservado» y «las mesas de los sofás de los clubs, que no están en la misma vista que los sofás o el billar». De frente a 3/4, nunca en isométrica.",
    "cubre": [
     "obj:humidor",
-    "obj:papelE"
+    "obj:papelE",
+    "obj:ascensorP"
    ],
    "ajuste_por_sprite": {
     "humidor": "exacto",
-    "papelE": "exacto"
+    "papelE": "exacto",
+    "ascensorP": "exacto"
    }
   },
   {

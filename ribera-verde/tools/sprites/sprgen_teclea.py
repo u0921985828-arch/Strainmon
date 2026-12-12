@@ -7,8 +7,10 @@
 # Salida: art/crudo/<grupo>/teclea/north/00.png y, ya encajado, art/procesado/<grupo>/teclea/north/00.png: los pies en la fila de los
 # de su fotograma base de espaldas y el centro en el del lienzo (como lo encaja procesar.js), sin pasar por procesar.js (al grupo
 # entero ya le pasaron player_cara.py, player_pelo.py y player_ropa.py). Después: node tools/sprites/procesar.js --atlas --atlas-dir godot/arte
-import os
+import os, sys
 from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from procesado import carpeta  # noqa: E402
 
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 CRUDO = {'player': 'player-6.png', 'player-f': 'player-f-22.png'}
@@ -66,9 +68,9 @@ for g, f in CRUDO.items():
     if g == 'player':
         im = pelo(im)
     for k in ('crudo', 'procesado'):
-        d = os.path.join(R, 'art', k, g, 'teclea', 'north')
+        d = os.path.join(carpeta(g, R), 'teclea', 'north') if k == 'procesado' else os.path.join(R, 'art', 'crudo', g, 'teclea', 'north')
         os.makedirs(d, exist_ok=True)
         if k == 'procesado':
-            im = encaja(im, Image.open(os.path.join(R, 'art', 'procesado', g, 'base', 'north', '00.png')).convert('RGBA'))
+            im = encaja(im, Image.open(os.path.join(carpeta(g, R), 'base', 'north', '00.png')).convert('RGBA'))
         im.save(os.path.join(d, '00.png'))
     print(g, im.getbbox())

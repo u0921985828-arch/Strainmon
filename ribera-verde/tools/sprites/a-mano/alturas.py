@@ -8,10 +8,10 @@
 # Sale a art/crudo/props-altura/<counter|barcounter>/unica/00.png, art/crudo/prop-farola-alta/lamp/unica/00.png y
 # art/crudo/prop-gramola-alta/jukebox/unica/00.png (después, node tools/sprites/procesar.js props-altura prop-farola-alta
 # prop-gramola-alta --atlas)
-import os
+import os, sys
 from PIL import Image
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')
-P = lambda *a: os.path.join(ROOT, *a)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lienzo import P, ROOT  # noqa: E402
 
 def alarga(im, filas, alto):
     """im con las filas de `filas` (lista de índices del original, en orden) apiladas desde abajo en un lienzo del ancho de im y
@@ -26,14 +26,14 @@ def guarda(im, *ruta):
     im.save(P(*ruta))
 
 def main():
-    c = Image.open(P('art/procesado/props-16/counter/unica/00.png')).convert('RGBA')        # tapa 5-10, frente 11-15
+    c = Image.open(P('art/procesado/tiles/props-16/counter/unica/00.png')).convert('RGBA')        # tapa 5-10, frente 11-15
     guarda(alarga(c, list(range(5, 14)) + [13] * 5 + [14, 15], 16), 'art/crudo/props-altura/counter/unica/00.png')
-    b = Image.open(P('art/procesado/props-16/barcounter/unica/00.png')).convert('RGBA')     # tapa 5-9, frente 10-15 (tablas 11-14)
+    b = Image.open(P('art/procesado/tiles/props-16/barcounter/unica/00.png')).convert('RGBA')     # tapa 5-9, frente 10-15 (tablas 11-14)
     guarda(alarga(b, list(range(5, 13)) + [12] * 5 + [13, 14, 15], 16), 'art/crudo/props-altura/barcounter/unica/00.png')
-    f = Image.open(P('art/procesado/prop-farola/lamp/unica/00.png')).convert('RGBA')        # farol 5-10, poste 11-28, base 29-31
+    f = Image.open(P('art/procesado/objetos/prop-farola/lamp/unica/00.png')).convert('RGBA')        # farol 5-10, poste 11-28, base 29-31
     filas = list(range(5, 21)) + [20] * 15 + list(range(21, 29)) + [28] * 14 + [29, 30, 31]
     guarda(alarga(f, filas, 64), 'art/crudo/prop-farola-alta/lamp/unica/00.png')
-    g = Image.open(P('art/procesado/props-16/jukebox/unica/00.png')).convert('RGBA')          # arco 0-8, panel 9-12, base 13-15
+    g = Image.open(P('art/procesado/tiles/props-16/jukebox/unica/00.png')).convert('RGBA')          # arco 0-8, panel 9-12, base 13-15
     lienzo = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
     lienzo.paste(alarga(g, list(range(0, 11)) + [10] * 8 + list(range(11, 16)), 24), (8, 8))
     guarda(lienzo, 'art/crudo/prop-gramola-alta/jukebox/unica/00.png')

@@ -78,8 +78,8 @@ def espejo_grifo(im):
     return out
 
 def main():
-    tq = Image.open(P('art', 'procesado', 'locales-alto', 'tanqueN', 'unica', '00.png')).convert('RGBA')   # 32 × 32, de la fila 5 a la 31
-    rg = Image.open(P('art', 'procesado', 'locales-alto', 'riegoN', 'unica', '00.png')).convert('RGBA')   # de la 6 a la 31
+    tq = Image.open(P('art', 'procesado', 'interiores', 'locales-alto', 'tanqueN', 'unica', '00.png')).convert('RGBA')   # 32 × 32, de la fila 5 a la 31
+    rg = Image.open(P('art', 'procesado', 'interiores', 'locales-alto', 'riegoN', 'unica', '00.png')).convert('RGBA')   # de la 6 a la 31
     J = json.load(open(P('godot', 'arte', 'kaia_pl.json'), encoding='utf-8'))
     x, y, w, h = J['r']['o-drenKS']
     dr = Image.open(P('godot', 'arte', 'kaia_pl.png')).convert('RGBA').crop((x, y, x + w, y + h))         # de la fila 2 a la 29
@@ -90,7 +90,7 @@ def main():
     r = filas(rg, list(range(6, 11)) + list(range(13, 18)) + list(range(21, 25)) + [30, 31])
     # el depósito: el tubo de entrada y el de la bomba (2-3), la tapa (7-10) y el cuerpo con la mirilla y la bomba (19-28)
     d = filas(dr, [2, 3] + list(range(7, 11)) + list(range(19, 29)))
-    bd = Image.open(P('art', 'procesado', 'huerta-mej', 'bidonA', 'unica', '00.png')).convert('RGBA')   # de la 31 a la 47
+    bd = Image.open(P('art', 'procesado', 'cultivo', 'huerta-mej', 'bidonA', 'unica', '00.png')).convert('RGBA')   # de la 31 a la 47
     assert bd.size == (32, 48) and bd.getbbox()[1] == 31, bd.getbbox()
     # el bidón: la tapa (31-35) y el cuerpo sin la fila 36, que repite la 35, con el grifo y las patas (37-47)
     b = filas(bd, list(range(31, 36)) + list(range(37, 48)))

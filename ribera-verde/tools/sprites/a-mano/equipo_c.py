@@ -69,7 +69,7 @@ def quita(im, cols, filas):
     for j, y in enumerate(ys):
         for i, x in enumerate(xs): o.putpixel((i, j), im.getpixel((x, y)))
     return o
-cfl = Image.open(P('art', 'procesado', 'carpa-c-focos-cfl', 'foco-c-cfl-36', 'unica', '00.png')).convert('RGBA').crop((7, 0, 41, 16))
+cfl = Image.open(P('art', 'procesado', 'cultivo', 'carpa-c-focos-cfl', 'foco-c-cfl-36', 'unica', '00.png')).convert('RGBA').crop((7, 0, 41, 16))
 c25 = quita(cfl, {3, 5, 8, 10, 23, 25, 27, 29, 31}, {2, 5, 8})
 L = Lienzo(48, 16); o = Image.new('RGBA', (48, 16), (0, 0, 0, 0)); o.alpha_composite(c25, ((48 - c25.width) // 2, 16 - c25.height)); L.im = o; L.px = o.load()
 sale('carpa-c-focos-led', 'foco-c-cfl-25', L)
@@ -130,7 +130,7 @@ sale('carpa-c-macetas-b', 'maceta-c-tela11-20', tela(20, 22, GRIS, 2))
 sale('carpa-c-macetas-b', 'maceta-c-tela25-27', tela(27, 26, BEIS, 3))
 # la de 35 L (Ø 40 × 30 cm, Godot con CAL): la carpa de 150 × 100 y las de KAIA; la pega en godot/arte/carpa.png tools/maceta35.py
 sale('carpa-c-macetas-b', 'maceta-c-tela35-28', tela(28, 30, VERDE, 4))
-m7 = Image.open(P('art', 'procesado', 'carpa-c-macetas', 'maceta-c-22', 'unica', '00.png')).convert('RGBA').crop((5, 5, 27, 32))   # 22 × 27
+m7 = Image.open(P('art', 'procesado', 'cultivo', 'carpa-c-macetas', 'maceta-c-22', 'unica', '00.png')).convert('RGBA').crop((5, 5, 27, 32))   # 22 × 27
 sale('carpa-c-macetas-b', 'maceta-c-plastico18-26', estira(m7, 26, 31, [7, 14, 16, 5], [14, 18, 22, 16]))
 sale('carpa-c-macetas-b', 'maceta-c-plastico18-23', estira(m7, 23, 29, [14], [14, 18]))
 

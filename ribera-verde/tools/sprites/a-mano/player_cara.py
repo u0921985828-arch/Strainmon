@@ -23,7 +23,7 @@
 import os, sys, glob
 from PIL import Image
 
-RAIZ = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'art', 'procesado', 'player')
+RAIZ = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'art', 'procesado', 'personajes', 'player')
 ANIMS = ('base', 'walk', 'run')
 ACCIONES = ('cosechar', 'oler', 'plantar', 'regar', 'telefono', 'vender')
 DIRS = ('south', 'east', 'west')

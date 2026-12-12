@@ -6,9 +6,10 @@
            grupo  = id de un asset del manifiesto (o de uno de sus items)
            sprite = nombre de animación ("base" = rotaciones) o clave del tile/objeto que sustituye
            dir    = south | north | east | west | unica
-  Salida   art/procesado/<grupo>/<sprite>/<dir>/<NN>.png   (tamaño exacto de la celda)
-           art/procesado/<grupo>/informe.json
+  Salida   art/procesado/<categoría>/<grupo>/<sprite>/<dir>/<NN>.png   (tamaño exacto de la celda)
+           art/procesado/<categoría>/<grupo>/informe.json
            con --atlas: assets/sprites/atlas.png + assets/sprites/atlas.json
+           La categoría de cada grupo sale de art/procesado/categorias.json (lo escribe tools/ordena_arte.py).
 
   Pasos por grupo
    1. Alfa binario (≥128 opaco, el resto transparente).
@@ -38,6 +39,8 @@ const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] :
 const MAN = opt('--manifiesto', path.join(ROOT, 'art', 'manifest.json'));
 const CRUDO = opt('--crudo', path.join(ROOT, 'art', 'crudo'));
 const SALIDA = opt('--salida', path.join(ROOT, 'art', 'procesado'));
+const CATS = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'art', 'procesado', 'categorias.json'), 'utf8')); } catch { return {}; } })();
+const dirGrupo = id => CATS[id] ? path.join(SALIDA, CATS[id], id) : path.join(SALIDA, id);
 const ATLAS_DIR = opt('--atlas-dir', path.join(ROOT, 'assets', 'sprites'));
 const M = JSON.parse(fs.readFileSync(MAN, 'utf8'));
 const PAL = JSON.parse(fs.readFileSync(path.join(ROOT, M.estilo.paleta_json), 'utf8'));
@@ -210,18 +213,30 @@ function processGroup(id) {
   }
   if (rep.colores_finales > maxc) rep.errores.push(`${rep.colores_finales} colores (máximo ${maxc})`);
   if (!rep.errores.length) {
-    fs.rmSync(path.join(SALIDA, id), { recursive: true, force: true });
-    for (const o of out) { const f = path.join(SALIDA, o.rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, PNG.sync.write(o.png)); }
+    fs.rmSync(dirGrupo(id), { recursive: true, force: true });
+    for (const o of out) { const f = path.join(SALIDA, CATS[id] || '', o.rel); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, PNG.sync.write(o.png)); }
   }
-  fs.mkdirSync(path.join(SALIDA, id), { recursive: true });
-  fs.writeFileSync(path.join(SALIDA, id, 'informe.json'), JSON.stringify(rep, null, 2) + '\n');
+  fs.mkdirSync(dirGrupo(id), { recursive: true });
+  fs.writeFileSync(path.join(dirGrupo(id), 'informe.json'), JSON.stringify(rep, null, 2) + '\n');
   return rep;
 }
 
 function buildAtlas() {
   const frames = [];
   const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
-  for (const f of walk(SALIDA)) if (f.endsWith('.png')) { const key = path.relative(SALIDA, f).replace(/\\/g, '/').replace(/\.png$/, ''); frames.push({ key, png: readPNG(f) }); }
+  // la clave es <grupo>/<sprite>/<dir>/<NN>, sin la categoría: cada grupo se recorre en su carpeta
+  const ids = new Set(Object.keys(CATS));
+  const cats = new Set(Object.values(CATS));
+  for (const e of fs.readdirSync(SALIDA, { withFileTypes: true })) {
+    if (!e.isDirectory()) continue;
+    if (cats.has(e.name)) for (const g of fs.readdirSync(path.join(SALIDA, e.name), { withFileTypes: true })) { if (g.isDirectory()) ids.add(g.name); }
+    else ids.add(e.name);   // un grupo sin categoría (todavía sin pasar por ordena_arte.py)
+  }
+  for (const id of ids) {
+    const dir = dirGrupo(id);
+    if (!fs.existsSync(dir)) continue;
+    for (const f of walk(dir)) if (f.endsWith('.png')) { const key = id + '/' + path.relative(dir, f).replace(/\\/g, '/').replace(/\.png$/, ''); frames.push({ key, png: readPNG(f) }); }
+  }
   frames.sort((a, b) => b.png.height - a.png.height || a.key.localeCompare(b.key));
   // Fotogramas repetidos: los que tienen los mismos píxeles (contando como igual todo lo transparente) comparten su sitio en
   // el atlas; su clave apunta al mismo rectángulo. Así no se pegan dos veces ni ocupan dos veces en la GPU.

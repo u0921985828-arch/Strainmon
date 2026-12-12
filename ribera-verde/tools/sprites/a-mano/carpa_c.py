@@ -13,10 +13,10 @@
 #  · carpa-c-luz-led: la de los LED de barras, de la misma, sin el cono (los haces de cada barra los pinta el motor, vcLuzLed) y
 #    con un charco más ancho en el suelo.
 # Sale a art/crudo/carpa-c-fondo/carpa-c-<pared|luz|luz-led>/unica/00.png (después, node tools/sprites/procesar.js carpa-c-fondo --atlas)
-import os
+import os, sys
 from PIL import Image
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')
-P_ = lambda *a: os.path.join(ROOT, *a)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lienzo import P as P_, ROOT  # noqa: E402
 W, H = 240, 160
 N0, N1, N2 = (30, 31, 35), (42, 43, 48), (58, 60, 68)                 # armazón negro
 P = [(108, 116, 130), (126, 134, 148), (162, 169, 182), (178, 184, 196), (200, 204, 214), (242, 244, 248), (248, 248, 248)]
@@ -86,7 +86,7 @@ def guarda(im, capa):
     os.makedirs(os.path.dirname(f), exist_ok=True); im.save(f)
 
 guarda(im, 'pared')
-luz = Image.open(P_('art', 'procesado', 'carpa-c-fondo', 'carpa-c-luz', 'unica', '00.png')).convert('RGBA'); q = luz.load()
+luz = Image.open(P_('art', 'procesado', 'fondos', 'carpa-c-fondo', 'carpa-c-luz', 'unica', '00.png')).convert('RGBA'); q = luz.load()
 for y in range(141):
     for x in list(range(0, 44)) + list(range(196, 240)): q[x, y] = (0, 0, 0, 0)
 for y in range(141, H):                                                    # y los restos de las cortinas junto al suelo, fuera de la bandeja

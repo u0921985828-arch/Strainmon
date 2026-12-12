@@ -8,8 +8,9 @@
 # Después: node tools/sprites/procesar.js escala-alto escala-ancho --atlas --atlas-dir godot/arte
 import os, sys, glob
 from PIL import Image
-RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')
-P = lambda *a: os.path.join(RAIZ, *a)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lienzo import P, ROOT  # noqa: E402
+RAIZ = ROOT
 
 # sprite: (grupo de origen, filas que se añaden, columnas que se quitan, medida real que se busca[, la fila que se repite])
 ALTO = {

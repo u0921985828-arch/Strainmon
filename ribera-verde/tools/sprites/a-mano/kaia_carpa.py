@@ -195,7 +195,7 @@ SOMBRA_SALA = 112             # la de sala: el lado de sombra, pasada la puerta 
 NIVELES = {'kcs': (2, 2), 'kcm': (4, 2), 'kcl': (4, 4)}   # ancho y fondo (m), 2 m de alto
 
 if __name__ == '__main__':
-    g = lee('art/procesado/carpas-mapa/carpa-g150-mapa/unica/00.png')
+    g = lee('art/procesado/cultivo/carpas-mapa/carpa-g150-mapa/unica/00.png')
     assert g.size == (24, 40), g.size
     for v in ([] if os.environ.get('SALE') else glob.glob(P('art', 'crudo', 'kaia-carpa', 'kc*'))):   # las de antes (abiertas, kcs-<n>…), fuera
         shutil.rmtree(v)

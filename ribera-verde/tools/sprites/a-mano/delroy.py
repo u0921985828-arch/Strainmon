@@ -11,6 +11,9 @@
 import os, sys, glob
 from PIL import Image
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from procesado import carpeta  # noqa: E402
+
 RAIZ = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'art', 'procesado')
 ORIGEN, NUEVO, ANIMS = 'kiko', 'delroy', ('base', 'idle', 'fumar')
 PIEL = {'#d49a74': '#8a5a3c', '#6c4632': '#5a3626'}
@@ -101,7 +104,7 @@ def rastas(im, t, frente=False):
 if __name__ == '__main__':
     n = 0
     for a in ANIMS:
-        for f in sorted(glob.glob(os.path.join(RAIZ, ORIGEN, a, '*', '*.png'))):
+        for f in sorted(glob.glob(os.path.join(carpeta(ORIGEN, RAIZ), a, '*', '*.png'))):
             im = viste(Image.open(f).convert('RGBA'), os.path.basename(os.path.dirname(f)) == 'south')
             out = f.replace(os.sep + ORIGEN + os.sep, os.sep + NUEVO + os.sep)
             os.makedirs(os.path.dirname(out), exist_ok=True); im.save(out); n += 1

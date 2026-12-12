@@ -7,8 +7,10 @@
 # dibujar nada nuevo: misma paleta). Donde encima de la puerta hay un rótulo en la planta
 # baja (el bar, el club del Ensanche, GAUA), la fachada entera sube con ella: se repite la misma fila en la fachada y en la puerta y se
 # pierden otras tantas del tejado. Se puede volver a pasar: lo que ya mide lo pedido no se toca.
-import json, os
+import json, os, sys
 from PIL import Image
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+from procesado import carpeta  # noqa: E402
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')
 PROC = os.path.join(ROOT, 'art/procesado')
 CRUDO = os.path.join(ROOT, 'art/crudo')
@@ -28,14 +30,14 @@ ABRE = {'nave'}
 RECORTA = {'casco-pu': 24}
 
 def lee(k):
-    return Image.open(os.path.join(PROC, k + '.png')).convert('RGBA')
+    return Image.open(carpeta(k) + '.png').convert('RGBA')
 
 def guarda(k, im):
     # en procesado y, si el crudo era la misma imagen, también en el crudo (así volver a procesar no lo deshace)
     pc = os.path.join(CRUDO, k + '.png')
     if os.path.exists(pc) and Image.open(pc).convert('RGBA').tobytes() == lee(k).tobytes():
         im.save(pc)
-    im.save(os.path.join(PROC, k + '.png'))
+    im.save(carpeta(k) + '.png')
 
 def hueco(fs):
     # lo que cambia de la cerrada a cualquiera de las otras (la hoja que se abre también es del hueco)

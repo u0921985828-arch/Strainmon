@@ -9,6 +9,9 @@
 import os, sys, glob
 from PIL import Image
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from procesado import carpeta  # noqa: E402
+
 RAIZ = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'art', 'procesado')
 NUEVOS = {
     'miren': ('cliente5', {'#7a2626': '#b8b8c0', '#4a1028': '#84848e', '#f8f8f8': '#5a9a6a+', '#bca69c': '#3e7a50+'}),
@@ -20,7 +23,7 @@ CUELLO = .42
 
 for nuevo, (origen, cambios) in NUEVOS.items():
     tb = {rgb(a): (rgb(b), b.endswith('+')) for a, b in cambios.items()}; n = 0
-    for f in sorted(glob.glob(os.path.join(RAIZ, origen, '*', '*', '*.png'))):
+    for f in sorted(glob.glob(os.path.join(carpeta(origen, RAIZ), '*', '*', '*.png'))):
         im = Image.open(f).convert('RGBA'); px = im.load()
         ys = [y for y in range(im.height) if any(px[x, y][3] for x in range(im.width))]
         cu = ys[0] + round((ys[-1] - ys[0] + 1) * CUELLO) if ys else 0
@@ -28,6 +31,6 @@ for nuevo, (origen, cambios) in NUEVOS.items():
             for x in range(im.width):
                 p = px[x, y]
                 if p[3] and p[:3] in tb and (y >= cu or not tb[p[:3]][1]): px[x, y] = tb[p[:3]][0] + (255,)
-        o = os.path.join(RAIZ, nuevo, os.path.relpath(f, os.path.join(RAIZ, origen)))
+        o = os.path.join(carpeta(nuevo, RAIZ), os.path.relpath(f, carpeta(origen, RAIZ)))
         os.makedirs(os.path.dirname(o), exist_ok=True); im.save(o); n += 1
     print(nuevo, n, 'fotogramas')

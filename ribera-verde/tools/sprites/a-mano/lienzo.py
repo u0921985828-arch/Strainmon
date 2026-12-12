@@ -1,10 +1,24 @@
 # Utilidades de dibujo para el arte a mano del mundo (mundo.py). Python 3 + Pillow.
 # Un Lienzo es una imagen RGBA con alfa binario (0 o 255) y unas cuantas primitivas de píxel: nada se escala ni se suaviza.
-import math, os
+import math, os, sys
 from PIL import Image
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')
-P = lambda *a: os.path.join(ROOT, *a)
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from procesado import categorias as _categorias  # noqa: E402  (el mapa grupo → categoría)
+_CATS = tuple(sorted(set(_categorias().values())))
+
+
+def _resuelve(a):
+    """En `art/procesado/<grupo>/...`, mete la categoría del grupo: `art/procesado/<categoría>/<grupo>/...`."""
+    if len(a) >= 3 and a[0] == 'art' and a[1] == 'procesado' and a[2] not in _CATS:
+        c = _categorias().get(a[2])
+        if c:
+            return (a[0], a[1], c) + tuple(a[2:])
+    return a
+
+
+P = lambda *a: os.path.join(ROOT, *_resuelve(a))
 
 
 def rgb(h):

@@ -12,6 +12,8 @@
 # node tools/sprites/procesar.js --atlas.
 import os, sys, glob
 from PIL import Image
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from procesado import carpeta  # noqa: E402
 
 RAIZ = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'art', 'procesado')
 h = lambda s: tuple(int(s[i:i + 2], 16) for i in (1, 3, 5))
@@ -50,7 +52,7 @@ def pieza(k, ms, t, b):
 if __name__ == '__main__':
     for g, P in PIEZAS.items():
         n = 0
-        for f in sorted(glob.glob(os.path.join(RAIZ, g, '*', '*', '*.png'))):
+        for f in sorted(glob.glob(os.path.join(carpeta(g, RAIZ), '*', '*', '*.png'))):
             im = Image.open(f).convert('RGBA'); px = im.load(); W, H = im.size
             ys = [y for y in range(H) if any(px[x, y][3] for x in range(W))]
             if not ys: continue

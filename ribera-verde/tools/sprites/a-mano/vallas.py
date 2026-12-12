@@ -107,8 +107,8 @@ def baranda(m, base):
 
 
 SPRITES = {
-    'fence': lambda b=None: [M.sale(fence(m, carga('art', 'procesado', 'props-16', 'fence', 'unica', '00.png')), 'vallas', 'fence-%d' % m) for m in range(16)],
-    'baranda': lambda b=None: [M.sale(baranda(m, carga('art', 'procesado', 'props-bilbao', 'baranda', 'unica', '00.png')), 'vallas', 'baranda-%d' % m) for m in range(16)],
+    'fence': lambda b=None: [M.sale(fence(m, carga('art', 'procesado', 'tiles', 'props-16', 'fence', 'unica', '00.png')), 'vallas', 'fence-%d' % m) for m in range(16)],
+    'baranda': lambda b=None: [M.sale(baranda(m, carga('art', 'procesado', 'objetos', 'props-bilbao', 'baranda', 'unica', '00.png')), 'vallas', 'baranda-%d' % m) for m in range(16)],
 }
 
 if __name__ == '__main__':

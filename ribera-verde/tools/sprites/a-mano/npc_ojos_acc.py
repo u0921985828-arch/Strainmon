@@ -14,6 +14,9 @@ from collections import Counter
 from PIL import Image
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(AQUI, '..'))
+from procesado import carpeta  # noqa: E402
+
 RAIZ = sys.argv[1] if len(sys.argv) > 1 else os.path.join(AQUI, '..', '..', '..', 'art', 'procesado')
 spec = importlib.util.spec_from_file_location('npc_ojos', os.path.join(AQUI, 'npc_ojos.py'))
 O = importlib.util.module_from_spec(spec); spec.loader.exec_module(O)
@@ -71,16 +74,16 @@ def parecido(F, old, new):
 
 if __name__ == '__main__':
     for g in O.GRUPOS:
-        if not os.path.isdir(os.path.join(RAIZ, g)): continue
-        for a in sorted(os.listdir(os.path.join(RAIZ, g))):
-            if a in ('base', 'idle', 'walk') or not os.path.isdir(os.path.join(RAIZ, g, a)): continue
-            for d in sorted(os.listdir(os.path.join(RAIZ, g, a))):
+        if not os.path.isdir(carpeta(g, RAIZ)): continue
+        for a in sorted(os.listdir(carpeta(g, RAIZ))):
+            if a in ('base', 'idle', 'walk') or not os.path.isdir(os.path.join(carpeta(g, RAIZ), a)): continue
+            for d in sorted(os.listdir(os.path.join(carpeta(g, RAIZ), a))):
                 k = f'{g}/{a}/{d}'; old = git(f'{g}/base/{d}/00.png')
                 if old is None: continue
-                new = abre(os.path.join(RAIZ, g, 'base', d, '00.png')); M = A_MANO.get(k, {}); r = []
-                for f in sorted(os.listdir(os.path.join(RAIZ, g, a, d))):
+                new = abre(os.path.join(carpeta(g, RAIZ), 'base', d, '00.png')); M = A_MANO.get(k, {}); r = []
+                for f in sorted(os.listdir(os.path.join(carpeta(g, RAIZ), a, d))):
                     if not f.endswith('.png'): continue
-                    p = os.path.join(RAIZ, g, a, d, f); F = abre(p)
+                    p = os.path.join(carpeta(g, RAIZ), a, d, f); F = abre(p)
                     if any(O.IRIS == F.getpixel((x, y)) for y in range(F.height) for x in range(F.width)): r.append(f[:2] + '='); continue
                     if f[:2] in M: a_mano(F, M[f[:2]]); hecho = 'm'
                     elif k not in NO and parecido(F, old, new): hecho = 'p'

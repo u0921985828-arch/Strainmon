@@ -3,7 +3,7 @@
  "imagen": "atlas.png",
  "tamano": [
   1024,
-  6141
+  6189
  ],
  "frames": {
   "edificio-torreBBVA/base/unica/00": {
@@ -18293,6 +18293,12 @@
    "y": 6127,
    "w": 10,
    "h": 4
+  },
+  "ocio-alto/ascensorP/unica/00": {
+   "x": 0,
+   "y": 6141,
+   "w": 32,
+   "h": 48
   }
  },
  "celdas": {
@@ -30269,6 +30275,15 @@
       "ocio-alto/papelE/unica/00"
      ]
     }
+   },
+   "ascensorP": {
+    "fps": 0,
+    "bucle": false,
+    "dirs": {
+     "unica": [
+      "ocio-alto/ascensorP/unica/00"
+     ]
+    }
    }
   },
   "ocio-ancho": {
@@ -39831,7 +39846,8 @@
   "tile:rotoT": "tiles-firmes",
   "tile:rotoB": "tiles-firmes",
   "tile:mat": "tiles-interior-extra",
-  "misc:detalles": "detalles-hierba"
+  "misc:detalles": "detalles-hierba",
+  "obj:ascensorP": "ocio-alto"
  },
  "ambiente": {
   "baltasar": {

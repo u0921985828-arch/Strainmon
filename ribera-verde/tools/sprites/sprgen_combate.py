@@ -13,6 +13,8 @@ import glob
 import os
 import sys
 from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from procesado import carpeta  # noqa: E402
 
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 W = H = 64
@@ -139,7 +141,7 @@ def grupo(g):
             cx, cy = (b[0] + b[2]) // 2, (b[1] + b[3]) // 2
             return lambda x, y: y >= cy and (x < cx) == (top >= cx)
         ims = [sin_sueltos(a_paleta(im, f, pie(im))) for im in ims]
-        out = os.path.join(R, 'art', 'procesado', g + '-combate-r', a, d)
+        out = os.path.join(carpeta(g + '-combate-r', R), a, d)
         os.makedirs(out, exist_ok=True)
         for n in os.listdir(out):
             os.remove(os.path.join(out, n))

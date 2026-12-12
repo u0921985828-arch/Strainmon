@@ -12,6 +12,8 @@
 import os, sys, colorsys
 from collections import Counter
 from PIL import Image
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from procesado import carpeta  # noqa: E402
 
 RAIZ = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'art', 'procesado')
 GRUPOS = ('baltasar', 'begona', 'cliente1', 'cliente2', 'cliente3', 'cliente4', 'cliente5', 'cliente6', 'cop', 'darko', 'inaki',
@@ -98,7 +100,7 @@ def ojos(im, d, F0=None):   # F0: la piel de la cabeza de frente (de lado, el pe
 
 if __name__ == '__main__':
     for g in GRUPOS:
-        ruta = lambda d: os.path.join(RAIZ, g, 'base', d, '00.png')
+        ruta = lambda d: os.path.join(carpeta(g, RAIZ), 'base', d, '00.png')
         if not os.path.exists(ruta('south')): continue
         M = A_MANO.get(g, {})
         im = Image.open(ruta('south')).convert('RGBA'); F0 = a_mano(im, 'south', M['south']) if 'south' in M else ojos(im, 'south')

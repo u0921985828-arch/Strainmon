@@ -34,6 +34,7 @@ const OUT = path.join(ROOT, 'art', 'referencias');
     const ground = new Set(), objects = new Set();
     for (const m of Object.values(MAPS)) for (let y = 0; y < m.h; y++) for (let x = 0; x < m.w; x++) { ground.add(m.g[y][x]); if (m.o[y][x]) objects.add(m.o[y][x]); }
     Object.keys(MUEBLES).filter(k => !MUEBLES[k].suelo).forEach(k => objects.add(k));   // los muebles que se compran (1.10, 1.16), aunque no estén montados
+    objects.add('ascensorP');   // lo pone montar_accesos en los clubs (1.60.0): no está en MAPS al cargar
     Object.keys(TILES).filter(k => /^(floor|iwT_home|iwB_home)-\d$|^alf\d[a-d]/.test(k)).forEach(k => ground.add(k));   // el suelo y las paredes de las reformas y la alfombra (1.27), aunque no estén puestos
     const files = {};
     for (const [k, frames] of Object.entries(TILES)) {

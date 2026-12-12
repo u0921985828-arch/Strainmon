@@ -1,6 +1,6 @@
 {
  "generado": "tools/sprites/catalogo.js",
- "claves": 375,
+ "claves": 452,
  "catalogo": {
   "look:player": [
    {
@@ -362,6 +362,60 @@
     "depende_de": []
    }
   ],
+  "look:billarista": [
+   {
+    "asset": "cliente1",
+    "familia": "personaje",
+    "herramienta": "create_character",
+    "fase": "F3",
+    "depende_de": []
+   }
+  ],
+  "npc:billarista": [
+   {
+    "asset": "cliente1",
+    "familia": "personaje",
+    "herramienta": "create_character",
+    "fase": "F3",
+    "depende_de": []
+   }
+  ],
+  "look:navero1": [
+   {
+    "asset": "cliente1",
+    "familia": "personaje",
+    "herramienta": "create_character",
+    "fase": "F3",
+    "depende_de": []
+   }
+  ],
+  "npc:nv0": [
+   {
+    "asset": "cliente1",
+    "familia": "personaje",
+    "herramienta": "create_character",
+    "fase": "F3",
+    "depende_de": []
+   }
+  ],
+  "look:baila3": [
+   {
+    "asset": "cliente1",
+    "familia": "personaje",
+    "herramienta": "create_character",
+    "fase": "F3",
+    "depende_de": []
+   }
+  ],
+  "npc:baila3": [
+   {
+    "asset": "cliente1",
+    "familia": "personaje",
+    "herramienta": "create_character",
+    "fase": "F3",
+    "depende_de": []
+   }
+  ],
   "look:cliente2": [
    {
     "asset": "cliente2",
@@ -416,6 +470,42 @@
     "depende_de": []
    }
   ],
+  "look:navero2": [
+   {
+    "asset": "cliente2",
+    "familia": "personaje",
+    "herramienta": "create_character",
+    "fase": "F3",
+    "depende_de": []
+   }
+  ],
+  "npc:nv1": [
+   {
+    "asset": "cliente2",
+    "familia": "personaje",
+    "herramienta": "create_character",
+    "fase": "F3",
+    "depende_de": []
+   }
+  ],
+  "look:gorila": [
+   {
+    "asset": "cliente2",
+    "familia": "personaje",
+    "herramienta": "create_character",
+    "fase": "F3",
+    "depende_de": []
+   }
+  ],
+  "npc:gorila": [
+   {
+    "asset": "cliente2",
+    "familia": "personaje",
+    "herramienta": "create_character",
+    "fase": "F3",
+    "depende_de": []
+   }
+  ],
   "look:cliente3": [
    {
     "asset": "cliente3",
@@ -443,6 +533,60 @@
     "depende_de": []
    }
   ],
+  "look:socio": [
+   {
+    "asset": "cliente3",
+    "familia": "personaje",
+    "herramienta": "create_character",
+    "fase": "F3",
+    "depende_de": []
+   }
+  ],
+  "npc:socio": [
+   {
+    "asset": "cliente3",
+    "familia": "personaje",
+    "herramienta": "create_character",
+    "fase": "F3",
+    "depende_de": []
+   }
+  ],
+  "look:dj": [
+   {
+    "asset": "cliente3",
+    "familia": "personaje",
+    "herramienta": "create_character",
+    "fase": "F3",
+    "depende_de": []
+   }
+  ],
+  "npc:dj": [
+   {
+    "asset": "cliente3",
+    "familia": "personaje",
+    "herramienta": "create_character",
+    "fase": "F3",
+    "depende_de": []
+   }
+  ],
+  "look:baila1": [
+   {
+    "asset": "cliente3",
+    "familia": "personaje",
+    "herramienta": "create_character",
+    "fase": "F3",
+    "depende_de": []
+   }
+  ],
+  "npc:baila1": [
+   {
+    "asset": "cliente3",
+    "familia": "personaje",
+    "herramienta": "create_character",
+    "fase": "F3",
+    "depende_de": []
+   }
+  ],
   "look:cliente4": [
    {
     "asset": "cliente4",
@@ -462,6 +606,51 @@
    }
   ],
   "npc:ane": [
+   {
+    "asset": "cliente4",
+    "familia": "personaje",
+    "herramienta": "create_character",
+    "fase": "F3",
+    "depende_de": []
+   }
+  ],
+  "look:billarista2": [
+   {
+    "asset": "cliente4",
+    "familia": "personaje",
+    "herramienta": "create_character",
+    "fase": "F3",
+    "depende_de": []
+   }
+  ],
+  "look:navero3": [
+   {
+    "asset": "cliente4",
+    "familia": "personaje",
+    "herramienta": "create_character",
+    "fase": "F3",
+    "depende_de": []
+   }
+  ],
+  "npc:nv2": [
+   {
+    "asset": "cliente4",
+    "familia": "personaje",
+    "herramienta": "create_character",
+    "fase": "F3",
+    "depende_de": []
+   }
+  ],
+  "look:rrpp": [
+   {
+    "asset": "cliente4",
+    "familia": "personaje",
+    "herramienta": "create_character",
+    "fase": "F3",
+    "depende_de": []
+   }
+  ],
+  "npc:rrpp": [
    {
     "asset": "cliente4",
     "familia": "personaje",
@@ -524,6 +713,24 @@
     "depende_de": []
    }
   ],
+  "look:camarera": [
+   {
+    "asset": "cliente5",
+    "familia": "personaje",
+    "herramienta": "create_character",
+    "fase": "F3",
+    "depende_de": []
+   }
+  ],
+  "npc:camarera": [
+   {
+    "asset": "cliente5",
+    "familia": "personaje",
+    "herramienta": "create_character",
+    "fase": "F3",
+    "depende_de": []
+   }
+  ],
   "look:miren": [
    {
     "asset": "miren",
@@ -554,6 +761,24 @@
   "npc:julen": [
    {
     "asset": "julen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F3",
+    "depende_de": []
+   }
+  ],
+  "look:delroy": [
+   {
+    "asset": "delroy",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F3",
+    "depende_de": []
+   }
+  ],
+  "npc:delroy": [
+   {
+    "asset": "delroy",
     "familia": "importado",
     "herramienta": "importado",
     "fase": "F3",
@@ -605,6 +830,51 @@
     "depende_de": []
    }
   ],
+  "look:socia": [
+   {
+    "asset": "cliente6",
+    "familia": "personaje",
+    "herramienta": "create_character",
+    "fase": "F3",
+    "depende_de": []
+   }
+  ],
+  "look:navero4": [
+   {
+    "asset": "cliente6",
+    "familia": "personaje",
+    "herramienta": "create_character",
+    "fase": "F3",
+    "depende_de": []
+   }
+  ],
+  "npc:nv3": [
+   {
+    "asset": "cliente6",
+    "familia": "personaje",
+    "herramienta": "create_character",
+    "fase": "F3",
+    "depende_de": []
+   }
+  ],
+  "look:baila2": [
+   {
+    "asset": "cliente6",
+    "familia": "personaje",
+    "herramienta": "create_character",
+    "fase": "F3",
+    "depende_de": []
+   }
+  ],
+  "npc:baila2": [
+   {
+    "asset": "cliente6",
+    "familia": "personaje",
+    "herramienta": "create_character",
+    "fase": "F3",
+    "depende_de": []
+   }
+  ],
   "combate:espalda:player": [
    {
     "asset": "player-combate",
@@ -613,6 +883,26 @@
     "fase": "F6",
     "depende_de": [
      "player"
+    ]
+   }
+  ],
+  "look:player-f": [
+   {
+    "asset": "player-f",
+    "familia": "personaje",
+    "herramienta": "create_character",
+    "fase": "MAESTRO-1",
+    "depende_de": []
+   }
+  ],
+  "combate:espalda:player-f": [
+   {
+    "asset": "player-f-combate",
+    "familia": "personaje",
+    "herramienta": "create_character",
+    "fase": "MAESTRO-1",
+    "depende_de": [
+     "player-f"
     ]
    }
   ],
@@ -1486,15 +1776,6 @@
    }
   ],
   "tile:wall_marinera2": [
-   {
-    "asset": "edificio-marinera2",
-    "familia": "importado",
-    "herramienta": "importado",
-    "fase": "F4",
-    "depende_de": []
-   }
-  ],
-  "tile:win_marinera2": [
    {
     "asset": "edificio-marinera2",
     "familia": "importado",
@@ -2482,6 +2763,24 @@
     "depende_de": []
    }
   ],
+  "misc:foco-c-led720-75": [
+   {
+    "asset": "carpa-c-focos-led-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:foco-c-led720-36": [
+   {
+    "asset": "carpa-c-focos-led-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
   "misc:maceta-c-tela11-26": [
    {
     "asset": "carpa-c-macetas-b",
@@ -3265,6 +3564,15 @@
     "depende_de": []
    }
   ],
+  "misc:tierra": [
+   {
+    "asset": "tierra-detalles",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
   "tile:roofT_caserio3": [
    {
     "asset": "edificio-caserio3",
@@ -3649,6 +3957,7195 @@
     "familia": "importado",
     "herramienta": "importado",
     "fase": "F4",
+    "depende_de": []
+   }
+  ],
+  "tile:door_marinera2": [
+   {
+    "asset": "edificio-club-itsaso",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:door_fabrica": [
+   {
+    "asset": "edificio-club-fundicion",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:door_casco": [
+   {
+    "asset": "edificio-club-kalea",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:door_casco3": [
+   {
+    "asset": "edificio-asociacion",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   },
+   {
+    "asset": "edificio-bajo-setas",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:door_bloque2": [
+   {
+    "asset": "edificio-club-ensanche",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:door_bloque": [
+   {
+    "asset": "edificio-disco",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorC": [
+   {
+    "asset": "interior-locales",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwT_club": [
+   {
+    "asset": "interior-locales",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwB_club": [
+   {
+    "asset": "interior-locales",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorN": [
+   {
+    "asset": "interior-locales",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwT_nave": [
+   {
+    "asset": "interior-locales",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwB_nave": [
+   {
+    "asset": "interior-locales",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorD": [
+   {
+    "asset": "interior-locales",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwT_disco": [
+   {
+    "asset": "interior-locales",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwB_disco": [
+   {
+    "asset": "interior-locales",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorC_kalea": [
+   {
+    "asset": "interior-locales",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwT_club_kalea": [
+   {
+    "asset": "interior-locales",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwB_club_kalea": [
+   {
+    "asset": "interior-locales",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorC_itsaso": [
+   {
+    "asset": "interior-locales",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwT_club_itsaso": [
+   {
+    "asset": "interior-locales",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwB_club_itsaso": [
+   {
+    "asset": "interior-locales",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorC_fundicion": [
+   {
+    "asset": "interior-locales",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwT_club_fundicion": [
+   {
+    "asset": "interior-locales",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwB_club_fundicion": [
+   {
+    "asset": "interior-locales",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorC_ensanche": [
+   {
+    "asset": "interior-locales",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwT_club_ensanche": [
+   {
+    "asset": "interior-locales",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwB_club_ensanche": [
+   {
+    "asset": "interior-locales",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorSe": [
+   {
+    "asset": "interior-locales",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwT_bajo": [
+   {
+    "asset": "interior-locales",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwB_bajo": [
+   {
+    "asset": "interior-locales",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorG": [
+   {
+    "asset": "interior-locales",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwT_grow": [
+   {
+    "asset": "interior-locales",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwB_grow": [
+   {
+    "asset": "interior-locales",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorK": [
+   {
+    "asset": "interior-locales",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwT_conce": [
+   {
+    "asset": "interior-locales",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwB_conce": [
+   {
+    "asset": "interior-locales",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:baile": [
+   {
+    "asset": "interior-baile",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:vitrina": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:tarros": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:pizarra": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:cartelC": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:tacos": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:mesita": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:barraD": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:neon": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:mesaV": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:cordon": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:cordonF": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:extrN": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:extrG": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:filtroN": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:ctrlN": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:focoN": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:fotoK": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:ojoBuey": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:timon": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:red": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:diana": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:engranaje": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:neonH": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:copas": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:humidS": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:tuboS": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:cuboS": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:sacos": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:macetasP": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:botesW": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:neonG": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:semillero": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:rotuloL": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:preciosK": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:ruedasK": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:catalogoK": [
+   {
+    "asset": "locales-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:estanteN": [
+   {
+    "asset": "locales-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:secadero": [
+   {
+    "asset": "locales-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:altavoz": [
+   {
+    "asset": "locales-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:tanqueN": [
+   {
+    "asset": "locales-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:riegoN": [
+   {
+    "asset": "locales-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:libreria": [
+   {
+    "asset": "locales-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:baldaS": [
+   {
+    "asset": "locales-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:secaS": [
+   {
+    "asset": "locales-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:cajero": [
+   {
+    "asset": "locales-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:cafeK": [
+   {
+    "asset": "locales-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:banderaK": [
+   {
+    "asset": "locales-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:trim": [
+   {
+    "asset": "extraccion-piso",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:prensaM": [
+   {
+    "asset": "extraccion-piso",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:tamizM": [
+   {
+    "asset": "extraccion-piso",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:mallas": [
+   {
+    "asset": "extraccion-piso",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:lavadora": [
+   {
+    "asset": "extraccion-piso",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:staticM": [
+   {
+    "asset": "extraccion-piso",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-caja": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-nevera": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-panel": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-tarro": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-tarro-s": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-bote": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-mas": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-guardar": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-fajo": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-ic-thc": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-ic-cu": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-ic-mc": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-ic-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-ic-eur": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-tarro-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-tarro-s-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-bote-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-mas-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-fajo-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-etiqueta": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-etiqueta-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-cog-p-1": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-cog-s-1": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-rosin-1": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-rosin-cu-1": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-seco-1": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-ice-1": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-charas-1": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-hash-1": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-moon-1": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-stat-1": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-cog-p-2": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-cog-s-2": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-rosin-2": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-rosin-cu-2": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-seco-2": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-ice-2": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-charas-2": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-hash-2": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-moon-2": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-stat-2": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-cog-p-3": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-cog-s-3": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-rosin-3": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-rosin-cu-3": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-seco-3": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-ice-3": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-charas-3": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-hash-3": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-moon-3": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-stat-3": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-cog-p-4": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-cog-s-4": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-rosin-4": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-rosin-cu-4": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-seco-4": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-ice-4": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-charas-4": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-hash-4": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-moon-4": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-stat-4": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-cog-p-1-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-cog-s-1-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-rosin-1-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-rosin-cu-1-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-seco-1-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-ice-1-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-charas-1-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-hash-1-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-moon-1-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-stat-1-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-cog-p-2-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-cog-s-2-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-rosin-2-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-rosin-cu-2-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-seco-2-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-ice-2-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-charas-2-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-hash-2-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-moon-2-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-stat-2-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-cog-p-3-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-cog-s-3-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-rosin-3-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-rosin-cu-3-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-seco-3-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-ice-3-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-charas-3-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-hash-3-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-moon-3-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-stat-3-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-cog-p-4-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-cog-s-4-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-rosin-4-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-rosin-cu-4-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-seco-4-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-ice-4-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-charas-4-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-hash-4-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-moon-4-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-x-stat-4-g": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-camarote": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-tarro-xl": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-tarro-xl-s": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-mas-xl": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-ic-hr": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-cog-p-1-xl": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-cog-s-1-xl": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-cog-p-2-xl": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-cog-s-2-xl": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-cog-p-3-xl": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-cog-s-3-xl": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-cog-p-4-xl": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:alm-cog-s-4-xl": [
+   {
+    "asset": "almacen",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:billar": [
+   {
+    "asset": "locales-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:sofaF": [
+   {
+    "asset": "locales-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:sofaV": [
+   {
+    "asset": "locales-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:sofaB": [
+   {
+    "asset": "locales-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:cabina": [
+   {
+    "asset": "locales-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:escritorio": [
+   {
+    "asset": "locales-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:mesaN": [
+   {
+    "asset": "locales-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:fotoMaite": [
+   {
+    "asset": "locales-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:carpaM": [
+   {
+    "asset": "locales-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:carpaK0": [
+   {
+    "asset": "locales-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:carpaK1": [
+   {
+    "asset": "locales-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:carpaK2": [
+   {
+    "asset": "locales-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:carpaDemo": [
+   {
+    "asset": "locales-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:rotuloK": [
+   {
+    "asset": "locales-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:mesaK": [
+   {
+    "asset": "locales-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:clonN": [
+   {
+    "asset": "locales-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:mesaKC": [
+   {
+    "asset": "locales-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:expoU": [
+   {
+    "asset": "conce-expo",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:expoM": [
+   {
+    "asset": "conce-expo",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:expoS": [
+   {
+    "asset": "conce-expo",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:expoMo": [
+   {
+    "asset": "conce-expo",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorCam": [
+   {
+    "asset": "camarote-tiles",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwT_cam": [
+   {
+    "asset": "camarote-tiles",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwT_camV": [
+   {
+    "asset": "camarote-tiles",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwB_cam": [
+   {
+    "asset": "camarote-tiles",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:trampC": [
+   {
+    "asset": "camarote-tiles",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:estanteC": [
+   {
+    "asset": "camarote-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:escaleraC": [
+   {
+    "asset": "camarote-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:deshumC": [
+   {
+    "asset": "camarote-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:monD": [
+   {
+    "asset": "despacho-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:cajaD": [
+   {
+    "asset": "despacho-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:armS": [
+   {
+    "asset": "bajo-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:mesaS": [
+   {
+    "asset": "bajo-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:deshidS": [
+   {
+    "asset": "bajo-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:amasaP": [
+   {
+    "asset": "negocios-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:aspiraL": [
+   {
+    "asset": "negocios-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:barrilT": [
+   {
+    "asset": "negocios-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:cajaL": [
+   {
+    "asset": "negocios-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:cambioL": [
+   {
+    "asset": "negocios-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:compT": [
+   {
+    "asset": "negocios-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:fichasL": [
+   {
+    "asset": "negocios-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:fregona": [
+   {
+    "asset": "negocios-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:lavaL": [
+   {
+    "asset": "negocios-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:mesaC": [
+   {
+    "asset": "negocios-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:neumT": [
+   {
+    "asset": "negocios-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:prensaQ": [
+   {
+    "asset": "negocios-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:secaL": [
+   {
+    "asset": "negocios-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:almC": [
+   {
+    "asset": "negocios-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:armR": [
+   {
+    "asset": "negocios-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:curaQ": [
+   {
+    "asset": "negocios-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:panP": [
+   {
+    "asset": "negocios-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:prodL": [
+   {
+    "asset": "negocios-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:recambT": [
+   {
+    "asset": "negocios-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:tabique": [
+   {
+    "asset": "negocios-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:diagT": [
+   {
+    "asset": "negocios-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:equiT": [
+   {
+    "asset": "negocios-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:bancoT": [
+   {
+    "asset": "negocios-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:cubaQ": [
+   {
+    "asset": "negocios-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:doblaL": [
+   {
+    "asset": "negocios-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hornoP": [
+   {
+    "asset": "negocios-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:mostrP": [
+   {
+    "asset": "negocios-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:mostrQ": [
+   {
+    "asset": "negocios-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:elevT": [
+   {
+    "asset": "negocios-coche",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:fosoT": [
+   {
+    "asset": "negocios-coche",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:boxL": [
+   {
+    "asset": "negocios-coche",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:e-barcounter": [
+   {
+    "asset": "escala-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:e-barraD": [
+   {
+    "asset": "escala-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:e-barrilT": [
+   {
+    "asset": "escala-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:e-bench": [
+   {
+    "asset": "escala-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:e-btable": [
+   {
+    "asset": "escala-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:e-cajaL": [
+   {
+    "asset": "escala-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:e-cambioL": [
+   {
+    "asset": "escala-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:e-counter": [
+   {
+    "asset": "escala-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:e-display": [
+   {
+    "asset": "escala-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:e-jukebox": [
+   {
+    "asset": "escala-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:e-lab": [
+   {
+    "asset": "escala-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:e-lab2": [
+   {
+    "asset": "escala-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:e-lavaL": [
+   {
+    "asset": "escala-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:e-mesaC": [
+   {
+    "asset": "escala-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:e-mesita": [
+   {
+    "asset": "escala-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:e-pc": [
+   {
+    "asset": "escala-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:e-secaL": [
+   {
+    "asset": "escala-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:e-table": [
+   {
+    "asset": "escala-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:e-vitrina": [
+   {
+    "asset": "escala-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:e-sofaB": [
+   {
+    "asset": "escala-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:e-sofaF": [
+   {
+    "asset": "escala-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:e-sofaV": [
+   {
+    "asset": "escala-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorLv": [
+   {
+    "asset": "interior-negocios",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorPa": [
+   {
+    "asset": "interior-negocios",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorTa": [
+   {
+    "asset": "interior-negocios",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorTb": [
+   {
+    "asset": "interior-negocios",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwB_lav": [
+   {
+    "asset": "interior-negocios",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwB_pan": [
+   {
+    "asset": "interior-negocios",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwB_tab": [
+   {
+    "asset": "interior-negocios",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwB_taller": [
+   {
+    "asset": "interior-negocios",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwT_lav": [
+   {
+    "asset": "interior-negocios",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwT_pan": [
+   {
+    "asset": "interior-negocios",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwT_tab": [
+   {
+    "asset": "interior-negocios",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwT_taller": [
+   {
+    "asset": "interior-negocios",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:aceiteT": [
+   {
+    "asset": "negocios-pl-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:cafeT": [
+   {
+    "asset": "negocios-pl-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:cajasT": [
+   {
+    "asset": "negocios-pl-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:carroT": [
+   {
+    "asset": "negocios-pl-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:cestaL": [
+   {
+    "asset": "negocios-pl-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:e-stool": [
+   {
+    "asset": "negocios-pl-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:kioskL": [
+   {
+    "asset": "negocios-pl-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:lavaN": [
+   {
+    "asset": "negocios-pl-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:mesaT": [
+   {
+    "asset": "negocios-pl-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:rackP": [
+   {
+    "asset": "negocios-pl-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:secaN": [
+   {
+    "asset": "negocios-pl-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:barraN": [
+   {
+    "asset": "negocios-pl-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:botN": [
+   {
+    "asset": "negocios-pl-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:doblaN": [
+   {
+    "asset": "negocios-pl-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:e-recambT": [
+   {
+    "asset": "negocios-pl-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:estP": [
+   {
+    "asset": "negocios-pl-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hornoN": [
+   {
+    "asset": "negocios-pl-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:mesaP": [
+   {
+    "asset": "negocios-pl-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:mostrN": [
+   {
+    "asset": "negocios-pl-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:e-elevT": [
+   {
+    "asset": "negocios-pl-coche",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorE": [
+   {
+    "asset": "interior-estanco",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwT_est": [
+   {
+    "asset": "interior-estanco",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwB_est": [
+   {
+    "asset": "interior-estanco",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorV": [
+   {
+    "asset": "interior-estanco",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:estanteE": [
+   {
+    "asset": "ocio-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:mostrE": [
+   {
+    "asset": "ocio-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:vitrinaP": [
+   {
+    "asset": "ocio-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:escaleraD": [
+   {
+    "asset": "ocio-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:escaleraDB": [
+   {
+    "asset": "ocio-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:humidor": [
+   {
+    "asset": "ocio-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:papelE": [
+   {
+    "asset": "ocio-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:ascensorP": [
+   {
+    "asset": "ocio-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:rotuloE": [
+   {
+    "asset": "ocio-16",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:mv-movil": [
+   {
+    "asset": "movil",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:mv-llamar": [
+   {
+    "asset": "movil",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:mv-kiko": [
+   {
+    "asset": "movil",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:mv-sms": [
+   {
+    "asset": "movil",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:mv-gente": [
+   {
+    "asset": "movil",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:mv-plantilla": [
+   {
+    "asset": "movil",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:mv-banca": [
+   {
+    "asset": "movil",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:mv-tienda": [
+   {
+    "asset": "movil",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:mv-cal": [
+   {
+    "asset": "movil",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:mv-mapa": [
+   {
+    "asset": "movil",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:mv-pisos": [
+   {
+    "asset": "movil",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:bajS1": [
+   {
+    "asset": "sotano-tiles",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:bajS2": [
+   {
+    "asset": "sotano-tiles",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:bajS3": [
+   {
+    "asset": "sotano-tiles",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:bajS4": [
+   {
+    "asset": "sotano-tiles",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:escS": [
+   {
+    "asset": "sotano-tiles",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:puertaI": [
+   {
+    "asset": "sotano-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:puertaM": [
+   {
+    "asset": "sotano-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:perchero": [
+   {
+    "asset": "sotano-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:barcoT": [
+   {
+    "asset": "puerto-barcoT",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:barcoP": [
+   {
+    "asset": "puerto-barcoP",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:barcoA": [
+   {
+    "asset": "puerto-barcoA",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:noray": [
+   {
+    "asset": "puerto-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:redes": [
+   {
+    "asset": "puerto-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:nasas": [
+   {
+    "asset": "puerto-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:dockR": [
+   {
+    "asset": "muelle-tiles",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-bicho": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-billete": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-billete-m": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-bolsita": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-bolsita-c": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-bong": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-botella-0": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-botella-1": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-brote": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-bruma-0": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-bruma-1": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-bruma-2": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-burbuja": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-cola": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-cola-p": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-dormido-0": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-dormido-1": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-esqueje": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-f-calle": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-f-cama-d": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-f-cama-n": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-f-carpa": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-f-cuarto": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-f-mesa": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-fajo": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-gota": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-hojita": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-humo-0": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-humo-1": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-humo-2": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-maceta": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-maceta-m": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-mano": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-mano-billete": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-mechero-0": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-mechero-1": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-pincel": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-pipa": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-planta-f": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-planta-v": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-porro": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-spray-0": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-spray-1": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-tijeras-0": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-tijeras-1": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-vapo-0": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-vapo-1": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-vaso": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-z": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-semilla": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-rev-mano": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-rev-mano-i": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-rev-pulgar": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-rev-pulgar-i": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-pinza-0": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-pinza-1": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-regar": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:acc-llave-0": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:acc-llave-1": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:acc-llave-v0": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:acc-llave-v1": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:acc-llave-portal-0": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:acc-llave-portal-1": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:acc-llave-local-0": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:acc-llave-local-1": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:acc-llave-club-0": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:acc-llave-club-1": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:acc-llave-franco-0": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:acc-llave-franco-1": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:acc-llave-nave-v0": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:acc-llave-nave-v1": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:acc-llave-setas-v0": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:acc-llave-setas-v1": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:acc-dedo": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gm-spray": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gm-abono": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gm-tij-a": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gm-tij-c": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gm-semilla": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gm-vacia": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gm-porro": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gm-pipa": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gm-vapo": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gm-billete": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gm-bolsita": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gm-pincel": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gm-billete-i": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gm-bolsita-i": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gm-mech1-ab": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gm-mech0-ab": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gm-regar": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:acc-f-portal": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:acc-f-local": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:acc-f-club": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:acc-f-franco": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:acc-f-nave": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:acc-f-setas": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-f-huerta": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-tierra": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-tierra-m": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "misc:gs-f-revista": [
+   {
+    "asset": "gestos",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorTc": [
+   {
+    "asset": "interior-taller",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorTc2": [
+   {
+    "asset": "interior-taller",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorTc3": [
+   {
+    "asset": "interior-taller",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorTcR": [
+   {
+    "asset": "interior-taller",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorTcT": [
+   {
+    "asset": "interior-taller",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorTd": [
+   {
+    "asset": "interior-taller",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorTg": [
+   {
+    "asset": "interior-taller",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorTr": [
+   {
+    "asset": "interior-taller",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:mangT": [
+   {
+    "asset": "taller-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:calT": [
+   {
+    "asset": "taller-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:lavabT": [
+   {
+    "asset": "taller-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:rackT": [
+   {
+    "asset": "taller-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:extinT": [
+   {
+    "asset": "taller-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:bidonT": [
+   {
+    "asset": "taller-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:gatoT": [
+   {
+    "asset": "taller-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:gruaT": [
+   {
+    "asset": "taller-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:cajonT": [
+   {
+    "asset": "taller-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:sillaT": [
+   {
+    "asset": "taller-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:cafeM": [
+   {
+    "asset": "taller-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:gS": [
+   {
+    "asset": "garaje-coche",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:garrafasG": [
+   {
+    "asset": "garaje-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:grifoG": [
+   {
+    "asset": "garaje-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorGl": [
+   {
+    "asset": "garaje-suelo",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hp0-1": [
+   {
+    "asset": "huerto-pl",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hp0-2": [
+   {
+    "asset": "huerto-pl",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hp0-3": [
+   {
+    "asset": "huerto-pl",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hp0-4": [
+   {
+    "asset": "huerto-pl",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hp0-5": [
+   {
+    "asset": "huerto-pl",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hp1-1": [
+   {
+    "asset": "huerto-pl",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hp1-2": [
+   {
+    "asset": "huerto-pl",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hp1-3": [
+   {
+    "asset": "huerto-pl",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hp1-4": [
+   {
+    "asset": "huerto-pl",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hp1-5": [
+   {
+    "asset": "huerto-pl",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hp2-1": [
+   {
+    "asset": "huerto-pl",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hp2-2": [
+   {
+    "asset": "huerto-pl",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hp2-3": [
+   {
+    "asset": "huerto-pl",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hp2-4": [
+   {
+    "asset": "huerto-pl",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hp2-5": [
+   {
+    "asset": "huerto-pl",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:bidonA": [
+   {
+    "asset": "huerta-mej",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:ibcD-0": [
+   {
+    "asset": "huerta-mej",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:ibcD-1": [
+   {
+    "asset": "huerta-mej",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:ibcD-2": [
+   {
+    "asset": "huerta-mej",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:ibcD-3": [
+   {
+    "asset": "huerta-mej",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:ibcD-4": [
+   {
+    "asset": "huerta-mej",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:herrH": [
+   {
+    "asset": "huerta-mej",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:motoA": [
+   {
+    "asset": "huerta-mej",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:bombaS": [
+   {
+    "asset": "huerta-mej",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hg-i-1": [
+   {
+    "asset": "huerta-pl",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hg-i-2": [
+   {
+    "asset": "huerta-pl",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hg-i-3": [
+   {
+    "asset": "huerta-pl",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hg-i-4": [
+   {
+    "asset": "huerta-pl",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hg-i-5": [
+   {
+    "asset": "huerta-pl",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hg-h-1": [
+   {
+    "asset": "huerta-pl",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hg-h-2": [
+   {
+    "asset": "huerta-pl",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hg-h-3": [
+   {
+    "asset": "huerta-pl",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hg-h-4": [
+   {
+    "asset": "huerta-pl",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hg-h-5": [
+   {
+    "asset": "huerta-pl",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hg-s-1": [
+   {
+    "asset": "huerta-pl",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hg-s-2": [
+   {
+    "asset": "huerta-pl",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hg-s-3": [
+   {
+    "asset": "huerta-pl",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hg-s-4": [
+   {
+    "asset": "huerta-pl",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:hg-s-5": [
+   {
+    "asset": "huerta-pl",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:mesaTb": [
+   {
+    "asset": "taberna-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:sillaTs": [
+   {
+    "asset": "taberna-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:sillaTn": [
+   {
+    "asset": "taberna-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:taburTb": [
+   {
+    "asset": "taberna-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:cafeTb": [
+   {
+    "asset": "taberna-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:barrilTb": [
+   {
+    "asset": "taberna-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:barraTb": [
+   {
+    "asset": "taberna-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:botTb": [
+   {
+    "asset": "taberna-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:setoV": [
+   {
+    "asset": "seto-huerta",
+    "familia": "importado",
+    "herramienta": "create_image_pro",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:setoV2": [
+   {
+    "asset": "seto-huerta",
+    "familia": "importado",
+    "herramienta": "create_image_pro",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:setoV0": [
+   {
+    "asset": "seto-huerta",
+    "familia": "importado",
+    "herramienta": "create_image_pro",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:setoL": [
+   {
+    "asset": "seto-huerta",
+    "familia": "importado",
+    "herramienta": "create_image_pro",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:setoH": [
+   {
+    "asset": "seto-huerta",
+    "familia": "importado",
+    "herramienta": "create_image_pro",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:setoH2": [
+   {
+    "asset": "seto-huerta",
+    "familia": "importado",
+    "herramienta": "create_image_pro",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:setoHd": [
+   {
+    "asset": "seto-huerta",
+    "familia": "importado",
+    "herramienta": "create_image_pro",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:setoU": [
+   {
+    "asset": "seto-huerta",
+    "familia": "importado",
+    "herramienta": "create_image_pro",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:setoVb": [
+   {
+    "asset": "seto-huerta",
+    "familia": "importado",
+    "herramienta": "create_image_pro",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:setoVd": [
+   {
+    "asset": "seto-huerta",
+    "familia": "importado",
+    "herramienta": "create_image_pro",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:setoVd2": [
+   {
+    "asset": "seto-huerta",
+    "familia": "importado",
+    "herramienta": "create_image_pro",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:setoV0d": [
+   {
+    "asset": "seto-huerta",
+    "familia": "importado",
+    "herramienta": "create_image_pro",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:setoR": [
+   {
+    "asset": "seto-huerta",
+    "familia": "importado",
+    "herramienta": "create_image_pro",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:setoHi": [
+   {
+    "asset": "seto-huerta",
+    "familia": "importado",
+    "herramienta": "create_image_pro",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_torreZ": [
+   {
+    "asset": "edificio-torreZ",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_torreZ": [
+   {
+    "asset": "edificio-torreZ",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_torreZ": [
+   {
+    "asset": "edificio-torreZ",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_torreZ": [
+   {
+    "asset": "edificio-torreZ",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_torreZ2": [
+   {
+    "asset": "edificio-torreZ2",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_torreZ2": [
+   {
+    "asset": "edificio-torreZ2",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_torreZ2": [
+   {
+    "asset": "edificio-torreZ2",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_torreZ2": [
+   {
+    "asset": "edificio-torreZ2",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_ensB": [
+   {
+    "asset": "edificio-ensB",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_ensB": [
+   {
+    "asset": "edificio-ensB",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_ensB": [
+   {
+    "asset": "edificio-ensB",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_ensB": [
+   {
+    "asset": "edificio-ensB",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_ensB2": [
+   {
+    "asset": "edificio-ensB2",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_ensB2": [
+   {
+    "asset": "edificio-ensB2",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_ensB2": [
+   {
+    "asset": "edificio-ensB2",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_ensB2": [
+   {
+    "asset": "edificio-ensB2",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_estacion": [
+   {
+    "asset": "edificio-estacion",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_estacion": [
+   {
+    "asset": "edificio-estacion",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_estacion": [
+   {
+    "asset": "edificio-estacion",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_estacion": [
+   {
+    "asset": "edificio-estacion",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_catedral": [
+   {
+    "asset": "edificio-catedral",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_catedral": [
+   {
+    "asset": "edificio-catedral",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_catedral": [
+   {
+    "asset": "edificio-catedral",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_catedral": [
+   {
+    "asset": "edificio-catedral",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_teatro": [
+   {
+    "asset": "edificio-teatro",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_teatro": [
+   {
+    "asset": "edificio-teatro",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_teatro": [
+   {
+    "asset": "edificio-teatro",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_teatro": [
+   {
+    "asset": "edificio-teatro",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_mercado": [
+   {
+    "asset": "edificio-mercado",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_mercado": [
+   {
+    "asset": "edificio-mercado",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_mercado": [
+   {
+    "asset": "edificio-mercado",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_mercado": [
+   {
+    "asset": "edificio-mercado",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_grua": [
+   {
+    "asset": "edificio-grua",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_grua": [
+   {
+    "asset": "edificio-grua",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_grua": [
+   {
+    "asset": "edificio-grua",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_grua": [
+   {
+    "asset": "edificio-grua",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:via": [
+   {
+    "asset": "tiles-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:viaV": [
+   {
+    "asset": "tiles-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:viaX": [
+   {
+    "asset": "tiles-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:viaXV": [
+   {
+    "asset": "tiles-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:viaE": [
+   {
+    "asset": "tiles-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:viaEX": [
+   {
+    "asset": "tiles-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:viaEV": [
+   {
+    "asset": "tiles-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:viaEF": [
+   {
+    "asset": "tiles-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:viaEFN": [
+   {
+    "asset": "tiles-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:viaEFS": [
+   {
+    "asset": "tiles-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:andenN": [
+   {
+    "asset": "tiles-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:andenO": [
+   {
+    "asset": "tiles-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:andenE": [
+   {
+    "asset": "tiles-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:adoq": [
+   {
+    "asset": "tiles-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:muelleP": [
+   {
+    "asset": "tiles-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:puenteV": [
+   {
+    "asset": "tiles-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:baranda": [
+   {
+    "asset": "props-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:papelera": [
+   {
+    "asset": "props-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:bolardo": [
+   {
+    "asset": "props-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:platano": [
+   {
+    "asset": "props-bilbao-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:estatua": [
+   {
+    "asset": "props-bilbao-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:metroB": [
+   {
+    "asset": "props-bilbao-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:contenedores": [
+   {
+    "asset": "props-bilbao-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:escZ": [
+   {
+    "asset": "props-bilbao-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:ascensorZ": [
+   {
+    "asset": "props-bilbao-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_sanNicolas": [
+   {
+    "asset": "edificio-sanNicolas",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_sanNicolas": [
+   {
+    "asset": "edificio-sanNicolas",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_sanNicolas": [
+   {
+    "asset": "edificio-sanNicolas",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_sanNicolas": [
+   {
+    "asset": "edificio-sanNicolas",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_kiosko": [
+   {
+    "asset": "edificio-kiosko",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_kiosko": [
+   {
+    "asset": "edificio-kiosko",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_kiosko": [
+   {
+    "asset": "edificio-kiosko",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_kiosko": [
+   {
+    "asset": "edificio-kiosko",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_plazaN": [
+   {
+    "asset": "edificio-plazaN",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_plazaN": [
+   {
+    "asset": "edificio-plazaN",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_plazaN": [
+   {
+    "asset": "edificio-plazaN",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_plazaN": [
+   {
+    "asset": "edificio-plazaN",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_plazaS": [
+   {
+    "asset": "edificio-plazaS",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_plazaS": [
+   {
+    "asset": "edificio-plazaS",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_plazaS": [
+   {
+    "asset": "edificio-plazaS",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_plazaS": [
+   {
+    "asset": "edificio-plazaS",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_plazaL": [
+   {
+    "asset": "edificio-plazaL",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_plazaL": [
+   {
+    "asset": "edificio-plazaL",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_plazaL": [
+   {
+    "asset": "edificio-plazaL",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_plazaL": [
+   {
+    "asset": "edificio-plazaL",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_plazaR": [
+   {
+    "asset": "edificio-plazaR",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_plazaR": [
+   {
+    "asset": "edificio-plazaR",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_plazaR": [
+   {
+    "asset": "edificio-plazaR",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_plazaR": [
+   {
+    "asset": "edificio-plazaR",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_cascoB": [
+   {
+    "asset": "edificio-cascoB",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_cascoB": [
+   {
+    "asset": "edificio-cascoB",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_cascoB": [
+   {
+    "asset": "edificio-cascoB",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_cascoB": [
+   {
+    "asset": "edificio-cascoB",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_cascoB2": [
+   {
+    "asset": "edificio-cascoB2",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_cascoB2": [
+   {
+    "asset": "edificio-cascoB2",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_cascoB2": [
+   {
+    "asset": "edificio-cascoB2",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_cascoB2": [
+   {
+    "asset": "edificio-cascoB2",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_mercadoR": [
+   {
+    "asset": "edificio-mercadoR",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_mercadoR": [
+   {
+    "asset": "edificio-mercadoR",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_mercadoR": [
+   {
+    "asset": "edificio-mercadoR",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_mercadoR": [
+   {
+    "asset": "edificio-mercadoR",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_sanAnton": [
+   {
+    "asset": "edificio-sanAnton",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_sanAnton": [
+   {
+    "asset": "edificio-sanAnton",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_sanAnton": [
+   {
+    "asset": "edificio-sanAnton",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_sanAnton": [
+   {
+    "asset": "edificio-sanAnton",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_chavarri": [
+   {
+    "asset": "edificio-chavarri",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_chavarri": [
+   {
+    "asset": "edificio-chavarri",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_chavarri": [
+   {
+    "asset": "edificio-chavarri",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_chavarri": [
+   {
+    "asset": "edificio-chavarri",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_carlton": [
+   {
+    "asset": "edificio-carlton",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_carlton": [
+   {
+    "asset": "edificio-carlton",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_carlton": [
+   {
+    "asset": "edificio-carlton",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_carlton": [
+   {
+    "asset": "edificio-carlton",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_diputacion": [
+   {
+    "asset": "edificio-diputacion",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_diputacion": [
+   {
+    "asset": "edificio-diputacion",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_diputacion": [
+   {
+    "asset": "edificio-diputacion",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_diputacion": [
+   {
+    "asset": "edificio-diputacion",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_camposE": [
+   {
+    "asset": "edificio-camposE",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_camposE": [
+   {
+    "asset": "edificio-camposE",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_camposE": [
+   {
+    "asset": "edificio-camposE",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_camposE": [
+   {
+    "asset": "edificio-camposE",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_torreBBVA": [
+   {
+    "asset": "edificio-torreBBVA",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_torreBBVA": [
+   {
+    "asset": "edificio-torreBBVA",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_torreBBVA": [
+   {
+    "asset": "edificio-torreBBVA",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_torreBBVA": [
+   {
+    "asset": "edificio-torreBBVA",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_abandoE": [
+   {
+    "asset": "edificio-abandoE",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_abandoE": [
+   {
+    "asset": "edificio-abandoE",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_abandoE": [
+   {
+    "asset": "edificio-abandoE",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_abandoE": [
+   {
+    "asset": "edificio-abandoE",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_concordia": [
+   {
+    "asset": "edificio-concordia",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_concordia": [
+   {
+    "asset": "edificio-concordia",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_concordia": [
+   {
+    "asset": "edificio-concordia",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_concordia": [
+   {
+    "asset": "edificio-concordia",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_milagrosa": [
+   {
+    "asset": "edificio-milagrosa",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_milagrosa": [
+   {
+    "asset": "edificio-milagrosa",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_milagrosa": [
+   {
+    "asset": "edificio-milagrosa",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_milagrosa": [
+   {
+    "asset": "edificio-milagrosa",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_iglesiaZ": [
+   {
+    "asset": "edificio-iglesiaZ",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_iglesiaZ": [
+   {
+    "asset": "edificio-iglesiaZ",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_iglesiaZ": [
+   {
+    "asset": "edificio-iglesiaZ",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_iglesiaZ": [
+   {
+    "asset": "edificio-iglesiaZ",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_apeadero": [
+   {
+    "asset": "edificio-apeadero",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_apeadero": [
+   {
+    "asset": "edificio-apeadero",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_apeadero": [
+   {
+    "asset": "edificio-apeadero",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_apeadero": [
+   {
+    "asset": "edificio-apeadero",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_molino": [
+   {
+    "asset": "edificio-molino",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_molino": [
+   {
+    "asset": "edificio-molino",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_molino": [
+   {
+    "asset": "edificio-molino",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_molino": [
+   {
+    "asset": "edificio-molino",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_bloqueZ": [
+   {
+    "asset": "edificio-bloqueZ",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_bloqueZ": [
+   {
+    "asset": "edificio-bloqueZ",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_bloqueZ": [
+   {
+    "asset": "edificio-bloqueZ",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_bloqueZ": [
+   {
+    "asset": "edificio-bloqueZ",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofT_bloqueZ2": [
+   {
+    "asset": "edificio-bloqueZ2",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:roofB_bloqueZ2": [
+   {
+    "asset": "edificio-bloqueZ2",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:wall_bloqueZ2": [
+   {
+    "asset": "edificio-bloqueZ2",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:win_bloqueZ2": [
+   {
+    "asset": "edificio-bloqueZ2",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:alfombraI": [
+   {
+    "asset": "interior-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:escalonI": [
+   {
+    "asset": "interior-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:escalonT": [
+   {
+    "asset": "interior-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorIg": [
+   {
+    "asset": "interior-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorMe": [
+   {
+    "asset": "interior-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorTeat": [
+   {
+    "asset": "interior-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwB_ig": [
+   {
+    "asset": "interior-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwB_me": [
+   {
+    "asset": "interior-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwB_teat": [
+   {
+    "asset": "interior-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwB_teatF": [
+   {
+    "asset": "interior-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwB_teatP": [
+   {
+    "asset": "interior-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwT_ig": [
+   {
+    "asset": "interior-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwT_me": [
+   {
+    "asset": "interior-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwT_teat": [
+   {
+    "asset": "interior-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:presbI": [
+   {
+    "asset": "interior-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:tablado": [
+   {
+    "asset": "interior-bilbao",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:bancoI": [
+   {
+    "asset": "interior-bilbao-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:butaca": [
+   {
+    "asset": "interior-bilbao-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:cajasMe": [
+   {
+    "asset": "interior-bilbao-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:cartelT": [
+   {
+    "asset": "interior-bilbao-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:cartelT2": [
+   {
+    "asset": "interior-bilbao-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:cepilloI": [
+   {
+    "asset": "interior-bilbao-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:cirioI": [
+   {
+    "asset": "interior-bilbao-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:columnaI": [
+   {
+    "asset": "interior-bilbao-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:maquinaE": [
+   {
+    "asset": "interior-bilbao-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:pilaI": [
+   {
+    "asset": "interior-bilbao-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:plantaT": [
+   {
+    "asset": "interior-bilbao-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:taburMe": [
+   {
+    "asset": "interior-bilbao-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:telonD": [
+   {
+    "asset": "interior-bilbao-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:telonI": [
+   {
+    "asset": "interior-bilbao-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:velasI": [
+   {
+    "asset": "interior-bilbao-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:altarI": [
+   {
+    "asset": "interior-bilbao-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:barraMe": [
+   {
+    "asset": "interior-bilbao-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:confesI": [
+   {
+    "asset": "interior-bilbao-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:cruzZ": [
+   {
+    "asset": "interior-bilbao-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:decoT": [
+   {
+    "asset": "interior-bilbao-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:palcoT": [
+   {
+    "asset": "interior-bilbao-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:panelE": [
+   {
+    "asset": "interior-bilbao-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:puestoCa": [
+   {
+    "asset": "interior-bilbao-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:puestoEs": [
+   {
+    "asset": "interior-bilbao-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:puestoFl": [
+   {
+    "asset": "interior-bilbao-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:puestoFr": [
+   {
+    "asset": "interior-bilbao-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:puestoPa": [
+   {
+    "asset": "interior-bilbao-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:puestoPe": [
+   {
+    "asset": "interior-bilbao-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:puestoQu": [
+   {
+    "asset": "interior-bilbao-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:puestoVe": [
+   {
+    "asset": "interior-bilbao-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:retabloB": [
+   {
+    "asset": "interior-bilbao-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:retabloI": [
+   {
+    "asset": "interior-bilbao-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:ruedaM": [
+   {
+    "asset": "interior-bilbao-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:taquillaT": [
+   {
+    "asset": "interior-bilbao-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:btFichero": [
+   {
+    "asset": "banco-tia",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:btCamara": [
+   {
+    "asset": "banco-tia",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:btArchivo": [
+   {
+    "asset": "banco-tia",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:btLab": [
+   {
+    "asset": "banco-tia",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:btMostrador": [
+   {
+    "asset": "banco-tia",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:btCata": [
+   {
+    "asset": "banco-tia",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:btTapado": [
+   {
+    "asset": "banco-tia",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:btPlaca": [
+   {
+    "asset": "banco-tia",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorLab": [
+   {
+    "asset": "interior-lab",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:floorLabL": [
+   {
+    "asset": "interior-lab",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwT_lab": [
+   {
+    "asset": "interior-lab",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "tile:iwB_lab": [
+   {
+    "asset": "interior-lab",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:labNormas": [
+   {
+    "asset": "lab-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:labBotiquin": [
+   {
+    "asset": "lab-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:labLavaojos": [
+   {
+    "asset": "lab-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:labExtintor": [
+   {
+    "asset": "lab-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:labPercha": [
+   {
+    "asset": "lab-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:labPila": [
+   {
+    "asset": "lab-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:labDucha": [
+   {
+    "asset": "lab-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:labAutoclave": [
+   {
+    "asset": "lab-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:labEstufa": [
+   {
+    "asset": "lab-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:labNevera": [
+   {
+    "asset": "lab-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:labResiduos": [
+   {
+    "asset": "lab-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:labTaburete": [
+   {
+    "asset": "lab-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:puertaLab": [
+   {
+    "asset": "lab-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:puertaLabP": [
+   {
+    "asset": "lab-alto",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:labFlujo": [
+   {
+    "asset": "lab-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:labMicro": [
+   {
+    "asset": "lab-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:labBalanza": [
+   {
+    "asset": "lab-ancho",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:carpaKS0": [
+   {
+    "asset": "kaia-carpa",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:carpaKS1": [
+   {
+    "asset": "kaia-carpa",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:carpaKS2": [
+   {
+    "asset": "kaia-carpa",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:carpaKS3": [
+   {
+    "asset": "kaia-carpa",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:carpaKM0": [
+   {
+    "asset": "kaia-carpa",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:carpaKM1": [
+   {
+    "asset": "kaia-carpa",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:carpaKL0": [
+   {
+    "asset": "kaia-carpa",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:carpaKX": [
+   {
+    "asset": "kaia-carpa-sala",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:tanqueKB": [
+   {
+    "asset": "kaia-riego",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:riegoKB": [
+   {
+    "asset": "kaia-riego",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:drenKB": [
+   {
+    "asset": "kaia-riego",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:depK": [
+   {
+    "asset": "kaia-riego",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:depKd": [
+   {
+    "asset": "kaia-riego",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:depKm": [
+   {
+    "asset": "kaia-riego",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:depKmd": [
+   {
+    "asset": "kaia-riego",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:depKl": [
+   {
+    "asset": "kaia-riego",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:depKld": [
+   {
+    "asset": "kaia-riego",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:frioF": [
+   {
+    "asset": "sala-fria",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
+    "depende_de": []
+   }
+  ],
+  "obj:mesaF": [
+   {
+    "asset": "sala-fria",
+    "familia": "importado",
+    "herramienta": "importado",
+    "fase": "F9",
     "depende_de": []
    }
   ]

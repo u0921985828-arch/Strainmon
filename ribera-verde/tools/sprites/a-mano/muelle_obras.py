@@ -115,7 +115,7 @@ def kaia():
 
 def dockR():
     """el pantalán podrido: los tablones de dock con dos rotos y el agua por el hueco"""
-    im = Image.open(P('art', 'procesado', 'tiles-exterior', 'dock', 'unica', '00.png')).convert('RGBA')
+    im = Image.open(P('art', 'procesado', 'tiles', 'tiles-exterior', 'dock', 'unica', '00.png')).convert('RGBA')
     L = Lienzo(16, 16); L.im = im.copy(); L.px = L.im.load()
     for y in range(5, 10):
         for x in range(3, 9):
