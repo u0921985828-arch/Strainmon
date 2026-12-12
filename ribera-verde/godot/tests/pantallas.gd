@@ -1,14 +1,20 @@
-# Ribera Verde (Godot) — C2 de las pantallas: cada escena de godot/tests/pantallas.json (la saca tools/godot-pantallas.js del HTML:
-# el piso, la calle de día, de tarde y la hierba pisada, la tienda, el bar, la vista B de la carpa, la vista C en el lienzo ancho,
-# los combates, el título y la intro) pintada por el juego de verdad (juego.gd → pinta.gd en su SubViewport de SW × SH) y
-# comparada píxel a píxel con html-p-<escena>.png.
-# Lo opaco (casillas, sprites, carpas, macetas, plantas, barras, bocadillos) tiene que salir igual. Lo que el canvas mezcla
-# (sombras, la fila de delante en transparencia, la tarde y la noche, el antialias de los trazos, del agua del título, de la elipse
-# y del cono, y la suma de las farolas y del cono) lo mezcla la GPU en coma flotante y el canvas en 8 bits: cada canal, como mucho
-# a TOL (4; en la carpa, TOL_C, 5: la luz de la vista C, un «overlay», dobla la diferencia de 2 de la sombra de la maceta de
-# delante, translúcida sobre la maceta translúcida, más 1 de su redondeo). Deja godot-p-*.png y dif-p-*.png (rojo: más de 1; amarillo: 1).
+# Ribera Verde (Godot) — C2 de las pantallas: cada escena de godot/tests/pantallas.json (la sacó tools/godot-pantallas.js del
+# HTML: el piso, la calle de día, de tarde y la hierba pisada, la tienda, el bar, la vista B de la carpa, la vista C en el lienzo
+# ancho, los combates, el título y la intro) pintada por el juego de verdad (juego.gd → pinta.gd en su SubViewport de SW × SH)
+# y comparada píxel a píxel con ref-p-<escena>.png.
+# La referencia era el HTML congelado en la 1.37 (html-p-*.png) y dejó de servir: el juego pasó de la 1.37 a la 1.60 y las
+# escenas cambiaron a propósito (las puertas a la medida del protagonista, la placa del tubo encima de la ventana, las salas de
+# los clubs rehechas, las escenas de extracción), así que 22 de 62 no podían salir igual nunca. Desde la 1.60 la referencia es
+# una copia del propio juego: lo que pinta hoy, y la suite avisa si algo cambia sin que nadie lo toque. Para refrescarla, con
+# la misma ventana y la misma tarjeta de vídeo, se corre una vez y sus godot-p-*.png pasan a ser ref-p-*.png:
 #   xvfb-run … $GODOT --path godot --rendering-driver opengl3 --audio-driver Dummy --script res://tests/pantallas.gd --
-#     --sin-arranque --pintar <dir con html-p-*.png> [--pantallas f.json]
+#     --sin-arranque --pintar <dir>
+#   y luego:  cp <dir>/godot-p-*.png tools/ref/pantallas/ref-p-<escena>.png
+# Lo opaco (casillas, sprites, carpas, macetas, plantas, barras, bocadillos) tiene que salir igual. Lo que la GPU dibuja con
+# mezcla (sombras, la fila de delante en transparencia, la tarde y la noche, el antialias de los trazos, del agua del título, de
+# la elipse y del cono, y la suma de las farolas y del cono) puede moverse uno o dos: cada canal, como mucho a TOL (4; en la carpa,
+# TOL_C, 5: la luz de la vista C, un «overlay», dobla la diferencia de 2 de la sombra de la maceta de delante, translúcida sobre
+# la maceta translúcida, más 1 de su redondeo). Deja godot-p-*.png y dif-p-*.png (rojo: más de 1; amarillo: 1).
 #   → «C2 pantallas: N escenas, 0 diferencias»
 extends SceneTree
 
@@ -80,10 +86,10 @@ func _corre() -> void:
 		im.convert(Image.FORMAT_RGBA8)
 		var k: String = e.k
 		im.save_png(dir.path_join("godot-p-%s.png" % k))
-		var ref := Image.load_from_file(dir.path_join("html-p-%s.png" % k))
+		var ref := Image.load_from_file(dir.path_join("ref-p-%s.png" % k))
 		ref.convert(Image.FORMAT_RGBA8)
 		if ref.get_size() != im.get_size():
-			fallos.append("%s: tamaño %s, HTML %s" % [k, im.get_size(), ref.get_size()])
+			fallos.append("%s: tamaño %s, referencia %s" % [k, im.get_size(), ref.get_size()])
 			continue
 		var dif := Image.create(im.get_width(), im.get_height(), false, Image.FORMAT_RGBA8)
 		var n := 0
